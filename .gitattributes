@@ -1,0 +1,8 @@
+* text=auto
+*.py text eol=lf
+*.toml text eol=lf
+*.md text eol=lf
+*.ipynb text eol=lf
+*.lock text eol=lf
+.python-version text eol=lf
+*.pdf binary
