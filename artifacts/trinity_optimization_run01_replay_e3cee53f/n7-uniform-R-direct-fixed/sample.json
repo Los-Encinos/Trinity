@@ -1,0 +1,132 @@
+{
+  "iterations": 14,
+  "history": [
+    [
+      0,
+      1.0
+    ],
+    [
+      10,
+      1.6169415914828725e-09
+    ],
+    [
+      14,
+      2.761167751348952e-13
+    ]
+  ],
+  "converged": true,
+  "passed": true,
+  "revision": "v0.6",
+  "n": 7,
+  "method": "direct",
+  "local_tolerance": 1e-11,
+  "policy": "fixed",
+  "recursive": true,
+  "seconds": 0.06968110000161687,
+  "phases_seconds": {
+    "setup": 0.0021474999957717955,
+    "numeric": 0.01245729994843714,
+    "coordination": 0.015057600154250395,
+    "certification": 0.014788799860980362,
+    "trace": 4.210000770399347e-05,
+    "final": 0.00015779999375808984,
+    "other": 0.025030000040715095
+  },
+  "work": {
+    "local_factorizations": 3,
+    "factor_nonzeros": 42760,
+    "krylov_point_visits": 237699,
+    "global_reductions": 228,
+    "boundary_point_copies": 18422,
+    "local_triangular_nonzero_visits": 598640,
+    "local_solves": 42,
+    "local_iterations": 42,
+    "certificate_nonzero_visits": 68334,
+    "local_certificates": 42,
+    "regional_point_updates": 11382,
+    "operator_nonzero_visits": 33712,
+    "operator_applications": 16,
+    "final_operator_nonzero_visits": 2107,
+    "weighted_visits": 951874
+  },
+  "communication": {
+    "peak_pending": 1,
+    "root_messages": 732,
+    "root_bytes": 120593,
+    "regional_messages": 316,
+    "regional_bytes": 487986
+  },
+  "routes": {
+    "P1>E:WORLD_RESULT": 243,
+    "P2>E:WORLD_RESULT": 243,
+    "P3>E:WORLD_RESULT": 243,
+    "P1>L1:WORK_REQUEST": 14,
+    "L1>P1:WORLD_RESULT": 14,
+    "P1>H:CONTRIBUTION": 58,
+    "H>P2:REGIONAL_RESULT": 44,
+    "P2>L2:WORK_REQUEST": 14,
+    "L2>P2:WORLD_RESULT": 14,
+    "P2>H:CONTRIBUTION": 44,
+    "H>P3:REGIONAL_RESULT": 42,
+    "P3>L3:WORK_REQUEST": 14,
+    "L3>P3:WORLD_RESULT": 14,
+    "P3>H:CONTRIBUTION": 14,
+    "H>P1:REGIONAL_RESULT": 30,
+    "P1>E:PROGRESS": 1,
+    "P2>E:PROGRESS": 1,
+    "P3>E:PROGRESS": 1
+  },
+  "ledger": [
+    [
+      10,
+      "763e93f1cc3b31665643d7031d8333f57c5ed25ce6b30899d60ffafc7b6adb17",
+      "f3366164a8f16d577ebba43281c49d05f03018fd9f33b72bdbcbb4c6ecab2802",
+      []
+    ],
+    [
+      14,
+      "f94b1fc74c89460ced297c56c630d04518ecb2f90442c28b1dc852921f476c29",
+      "b01298e579fc8e17ac84c8d5415830d9dfbfccf657740a58d899f440e944db6c",
+      []
+    ]
+  ],
+  "activations": [],
+  "regional_history": [
+    [
+      [
+        0,
+        1.0
+      ],
+      [
+        10,
+        1.1825590554706504e-09
+      ]
+    ],
+    [
+      [
+        0,
+        1.0
+      ],
+      [
+        10,
+        3.1718732965128323e-09
+      ]
+    ],
+    [
+      [
+        0,
+        1.0
+      ],
+      [
+        10,
+        0.0
+      ]
+    ]
+  ],
+  "structure_passed": true,
+  "module_count": 8,
+  "relative_residual": 2.761167751348952e-13,
+  "peak_rss_bytes": 61435904,
+  "model": "R-direct-fixed",
+  "pid": 46568
+}

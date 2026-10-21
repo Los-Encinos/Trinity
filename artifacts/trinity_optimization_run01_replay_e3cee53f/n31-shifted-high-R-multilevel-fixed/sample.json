@@ -1,0 +1,183 @@
+{
+  "iterations": 38,
+  "history": [
+    [
+      0,
+      1.0
+    ],
+    [
+      10,
+      1.4269431511732594e-05
+    ],
+    [
+      20,
+      1.3571709809712481e-08
+    ],
+    [
+      30,
+      4.224713743952055e-11
+    ],
+    [
+      38,
+      2.350056614549779e-13
+    ]
+  ],
+  "converged": true,
+  "passed": true,
+  "revision": "v0.6",
+  "n": 31,
+  "method": "multilevel",
+  "local_tolerance": 0.5,
+  "policy": "fixed",
+  "recursive": true,
+  "seconds": 1.333287499997823,
+  "phases_seconds": {
+    "setup": 0.0107547000006889,
+    "numeric": 0.4709483001352055,
+    "coordination": 0.18790250000893138,
+    "certification": 0.24738680014706915,
+    "trace": 0.0014745000007678755,
+    "final": 0.0004824999996344559,
+    "other": 0.41433819970552577
+  },
+  "work": {
+    "coarse_factorizations": 3,
+    "factor_nonzeros": 57590,
+    "krylov_point_visits": 72690040,
+    "global_reductions": 807,
+    "boundary_point_copies": 3829386,
+    "local_operator_nonzero_visits": 201954060,
+    "transfer_nonzero_visits": 9131264,
+    "coarse_triangular_nonzero_visits": 4069656,
+    "coarse_solves": 212,
+    "coarse_certificates": 212,
+    "certificate_nonzero_visits": 17016284,
+    "local_solves": 114,
+    "local_iterations": 212,
+    "local_certificates": 114,
+    "regional_point_updates": 2472584,
+    "operator_nonzero_visits": 8516382,
+    "operator_applications": 42,
+    "final_operator_nonzero_visits": 202771,
+    "weighted_visits": 316053041
+  },
+  "communication": {
+    "peak_pending": 1,
+    "root_messages": 2799,
+    "root_bytes": 895814,
+    "regional_messages": 1188,
+    "regional_bytes": 91015642
+  },
+  "routes": {
+    "P1>E:WORLD_RESULT": 888,
+    "P2>E:WORLD_RESULT": 888,
+    "P3>E:WORLD_RESULT": 888,
+    "P1>L1:WORK_REQUEST": 38,
+    "L1>P1:WORLD_RESULT": 38,
+    "P1>H:CONTRIBUTION": 198,
+    "H>P2:REGIONAL_RESULT": 160,
+    "P2>L2:WORK_REQUEST": 38,
+    "L2>P2:WORLD_RESULT": 38,
+    "P2>H:CONTRIBUTION": 160,
+    "H>P3:REGIONAL_RESULT": 198,
+    "P3>L3:WORK_REQUEST": 38,
+    "L3>P3:WORLD_RESULT": 38,
+    "P3>H:CONTRIBUTION": 122,
+    "H>P1:REGIONAL_RESULT": 122,
+    "E>P1:WORK_REQUEST": 42,
+    "E>P2:WORK_REQUEST": 42,
+    "E>P3:WORK_REQUEST": 42,
+    "P1>E:PROGRESS": 3,
+    "P2>E:PROGRESS": 3,
+    "P3>E:PROGRESS": 3
+  },
+  "ledger": [
+    [
+      10,
+      "ff4153dfa18c84685716bbe936f2369cc26a3cf6fa284e2cdb07973608147b97",
+      "a382d0cd24794ec046e517e2728c42e0e7daf324e5e4e01423ad18ea6b67b4fa",
+      []
+    ],
+    [
+      20,
+      "068b968ce59c5c91cc4ae4f52f07c7d91bd02bf6a4f9eff3a06d66116d617755",
+      "ab6ee9bb80075f8c7746cfde61d5f72230c083600e116fa53bcb2c226a13982d",
+      []
+    ],
+    [
+      30,
+      "ca3195aacdbf5c1c91a563ef7dd0178bdc52f1bc32936cee4bce6c6bcbc1a919",
+      "aaee2d508e5f7dd7a8dc073363fff94d81502b3fe50f1a20e7f3d989f1dbb6b2",
+      []
+    ],
+    [
+      38,
+      "d6e11afee2c68439c930d0b50f46b9b85c4941fdf8ff8e9f4af3329b6d3db172",
+      "384c6b14bb962c47e5f38d57a13853fb89254758fd9e4c0c04db96614ded2b52",
+      []
+    ]
+  ],
+  "activations": [],
+  "regional_history": [
+    [
+      [
+        0,
+        1.0
+      ],
+      [
+        10,
+        7.3686790256467544e-06
+      ],
+      [
+        20,
+        7.924731852351426e-09
+      ],
+      [
+        30,
+        2.5028725230056797e-11
+      ]
+    ],
+    [
+      [
+        0,
+        1.0
+      ],
+      [
+        10,
+        0.026597543494824242
+      ],
+      [
+        20,
+        3.421572590950875e-05
+      ],
+      [
+        30,
+        1.0747695954005968e-07
+      ]
+    ],
+    [
+      [
+        0,
+        1.0
+      ],
+      [
+        10,
+        0.008065281307343825
+      ],
+      [
+        20,
+        8.63242981312167e-05
+      ],
+      [
+        30,
+        8.663060817274616e-08
+      ]
+    ]
+  ],
+  "structure_passed": true,
+  "module_count": 8,
+  "relative_residual": 2.3500566145497775e-13,
+  "peak_rss_bytes": 97976320,
+  "model": "R-multilevel-fixed",
+  "pid": 1668
+}

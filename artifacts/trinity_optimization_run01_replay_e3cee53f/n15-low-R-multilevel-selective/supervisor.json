@@ -1,0 +1,167 @@
+{
+  "iterations": 29,
+  "history": [
+    [
+      0,
+      1.0
+    ],
+    [
+      10,
+      7.758654036573103e-05
+    ],
+    [
+      20,
+      2.5827411754520667e-09
+    ],
+    [
+      29,
+      4.2516847593778944e-13
+    ]
+  ],
+  "converged": true,
+  "passed": true,
+  "revision": "v0.6",
+  "n": 15,
+  "method": "multilevel",
+  "local_tolerance": 0.5,
+  "policy": "selective",
+  "recursive": true,
+  "seconds": 0.23122270000021672,
+  "phases_seconds": {
+    "setup": 0.0024374999993597157,
+    "numeric": 0.050144799912231974,
+    "coordination": 0.047919500058924314,
+    "certification": 0.04723120013659354,
+    "trace": 0.00017360000492772087,
+    "final": 0.00036109999928157777,
+    "other": 0.08295499988889787
+  },
+  "work": {
+    "coarse_factorizations": 3,
+    "factor_nonzeros": 53106,
+    "krylov_point_visits": 5545125,
+    "global_reductions": 545,
+    "boundary_point_copies": 345342,
+    "local_operator_nonzero_visits": 10280292,
+    "transfer_nonzero_visits": 452520,
+    "coarse_triangular_nonzero_visits": 1593180,
+    "coarse_solves": 90,
+    "coarse_certificates": 90,
+    "certificate_nonzero_visits": 1595382,
+    "local_solves": 87,
+    "local_iterations": 90,
+    "local_certificates": 87,
+    "regional_point_updates": 219472,
+    "operator_nonzero_visits": 712800,
+    "operator_applications": 32,
+    "final_operator_nonzero_visits": 22275,
+    "weighted_visits": 20421046
+  },
+  "communication": {
+    "peak_pending": 1,
+    "root_messages": 1923,
+    "root_bytes": 359770,
+    "regional_messages": 906,
+    "regional_bytes": 8358468
+  },
+  "routes": {
+    "P1>E:WORLD_RESULT": 607,
+    "P2>E:WORLD_RESULT": 607,
+    "P3>E:WORLD_RESULT": 607,
+    "P1>L1:WORK_REQUEST": 29,
+    "L1>P1:WORLD_RESULT": 29,
+    "P1>H:CONTRIBUTION": 151,
+    "H>P2:REGIONAL_RESULT": 122,
+    "P2>L2:WORK_REQUEST": 29,
+    "L2>P2:WORLD_RESULT": 29,
+    "P2>H:CONTRIBUTION": 122,
+    "H>P3:REGIONAL_RESULT": 151,
+    "P3>L3:WORK_REQUEST": 29,
+    "L3>P3:WORLD_RESULT": 29,
+    "P3>H:CONTRIBUTION": 93,
+    "H>P1:REGIONAL_RESULT": 93,
+    "E>P1:WORK_REQUEST": 32,
+    "E>P2:WORK_REQUEST": 32,
+    "E>P3:WORK_REQUEST": 32,
+    "P1>E:PROGRESS": 2,
+    "P2>E:PROGRESS": 2,
+    "P3>E:PROGRESS": 2
+  },
+  "ledger": [
+    [
+      10,
+      "fff3866ad2c9800a18ad9d1a26e2d2e80873cba79ba9aebb174d48d157404bbf",
+      "7ee5f44abd77ae3e40bebec4afa1da77e63514bba4a9ccc0ab7d9109e082b563",
+      []
+    ],
+    [
+      20,
+      "6b09408652d7034b7bfe3fa81227cff65ff1c256b9a076066248b403e166e675",
+      "de6b26e6cca4ec93425d977634978b59c35c79b52d30c22afe3ae852f63b8b89",
+      []
+    ],
+    [
+      29,
+      "239406a258c9bbbd044da454f4f958032308ea1de5814963d9d00e7aaa5c20b1",
+      "51f8f99bfa2a1120a40b023f254c04987d672137f1f1d5cd4a458daa4cd37f92",
+      []
+    ]
+  ],
+  "activations": [],
+  "regional_history": [
+    [
+      [
+        0,
+        1.0
+      ],
+      [
+        10,
+        6.591101172663355e-05
+      ],
+      [
+        20,
+        2.1461689663886597e-09
+      ]
+    ],
+    [
+      [
+        0,
+        1.0
+      ],
+      [
+        10,
+        9.435939204397036e-05
+      ],
+      [
+        20,
+        3.7541254667674386e-09
+      ]
+    ],
+    [
+      [
+        0,
+        1.0
+      ],
+      [
+        10,
+        8.110480792544053e-05
+      ],
+      [
+        20,
+        4.619030642706483e-09
+      ]
+    ]
+  ],
+  "structure_passed": true,
+  "module_count": 8,
+  "relative_residual": 4.2516847593778934e-13,
+  "peak_rss_bytes": 65634304,
+  "model": "R-multilevel-selective",
+  "pid": 51252,
+  "process_seconds": 1.2745131000046968,
+  "supervised_pid": 51252,
+  "supervisor_peak_rss_bytes": 65662976,
+  "worker_returncode": 0,
+  "error_relative": 1.1785890862381024e-13,
+  "residual_relative": 4.251628219453986e-13
+}

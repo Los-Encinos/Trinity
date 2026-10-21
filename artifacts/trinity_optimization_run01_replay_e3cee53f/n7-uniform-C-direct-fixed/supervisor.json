@@ -1,0 +1,113 @@
+{
+  "iterations": 14,
+  "history": [
+    [
+      0,
+      1.0
+    ],
+    [
+      10,
+      1.6169415914828725e-09
+    ],
+    [
+      14,
+      2.761167751348952e-13
+    ]
+  ],
+  "converged": true,
+  "passed": true,
+  "revision": "v0.6",
+  "n": 7,
+  "method": "direct",
+  "local_tolerance": 1e-11,
+  "policy": "fixed",
+  "recursive": false,
+  "seconds": 0.03099800000200048,
+  "phases_seconds": {
+    "setup": 0.002019899999140762,
+    "numeric": 0.011847299952933099,
+    "coordination": 0.0,
+    "certification": 0.0020226000124239363,
+    "trace": 4.890000127488747e-05,
+    "final": 0.0001680999994277954,
+    "other": 0.0148912000368
+  },
+  "work": {
+    "local_factorizations": 3,
+    "factor_nonzeros": 42760,
+    "krylov_point_visits": 237699,
+    "global_reductions": 228,
+    "boundary_point_copies": 18422,
+    "local_triangular_nonzero_visits": 598640,
+    "local_solves": 42,
+    "local_iterations": 42,
+    "certificate_nonzero_visits": 68334,
+    "local_certificates": 42,
+    "regional_point_updates": 11382,
+    "operator_nonzero_visits": 33712,
+    "operator_applications": 16,
+    "final_operator_nonzero_visits": 2107,
+    "weighted_visits": 951874
+  },
+  "communication": {},
+  "routes": {},
+  "ledger": [
+    [
+      10,
+      "0000000000000000000000000000000000000000000000000000000000000000",
+      "f3366164a8f16d577ebba43281c49d05f03018fd9f33b72bdbcbb4c6ecab2802",
+      []
+    ],
+    [
+      14,
+      "0000000000000000000000000000000000000000000000000000000000000000",
+      "b01298e579fc8e17ac84c8d5415830d9dfbfccf657740a58d899f440e944db6c",
+      []
+    ]
+  ],
+  "activations": [],
+  "regional_history": [
+    [
+      [
+        0,
+        1.0
+      ],
+      [
+        10,
+        1.1825590554706504e-09
+      ]
+    ],
+    [
+      [
+        0,
+        1.0
+      ],
+      [
+        10,
+        3.1718732965128323e-09
+      ]
+    ],
+    [
+      [
+        0,
+        1.0
+      ],
+      [
+        10,
+        0.0
+      ]
+    ]
+  ],
+  "structure_passed": true,
+  "module_count": 8,
+  "relative_residual": 2.761167751348952e-13,
+  "peak_rss_bytes": 61440000,
+  "model": "C-direct-fixed",
+  "pid": 45788,
+  "process_seconds": 0.7259598000018741,
+  "supervised_pid": 45788,
+  "supervisor_peak_rss_bytes": 61464576,
+  "worker_returncode": 0,
+  "error_relative": 6.390403072971011e-14,
+  "residual_relative": 2.7611789586759497e-13
+}

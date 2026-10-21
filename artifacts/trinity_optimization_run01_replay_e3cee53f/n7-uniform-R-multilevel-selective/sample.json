@@ -1,0 +1,136 @@
+{
+  "iterations": 14,
+  "history": [
+    [
+      0,
+      1.0
+    ],
+    [
+      10,
+      1.6169416411889289e-09
+    ],
+    [
+      14,
+      2.760697466358685e-13
+    ]
+  ],
+  "converged": true,
+  "passed": true,
+  "revision": "v0.6",
+  "n": 7,
+  "method": "multilevel",
+  "local_tolerance": 0.5,
+  "policy": "selective",
+  "recursive": true,
+  "seconds": 0.07984859999851324,
+  "phases_seconds": {
+    "setup": 0.0021643000000040047,
+    "numeric": 0.01695139984076377,
+    "coordination": 0.015458000052603893,
+    "certification": 0.015299400125513785,
+    "trace": 3.770001058001071e-05,
+    "final": 0.00015240000357152894,
+    "other": 0.029785399965476245
+  },
+  "work": {
+    "coarse_factorizations": 3,
+    "factor_nonzeros": 42760,
+    "krylov_point_visits": 237699,
+    "global_reductions": 228,
+    "boundary_point_copies": 18422,
+    "local_operator_nonzero_visits": 478338,
+    "transfer_nonzero_visits": 22764,
+    "coarse_triangular_nonzero_visits": 598640,
+    "coarse_solves": 42,
+    "coarse_certificates": 42,
+    "certificate_nonzero_visits": 136668,
+    "local_solves": 42,
+    "local_iterations": 42,
+    "local_certificates": 42,
+    "regional_point_updates": 11382,
+    "operator_nonzero_visits": 33712,
+    "operator_applications": 16,
+    "final_operator_nonzero_visits": 2107,
+    "weighted_visits": 1521310
+  },
+  "communication": {
+    "peak_pending": 1,
+    "root_messages": 732,
+    "root_bytes": 120593,
+    "regional_messages": 316,
+    "regional_bytes": 487986
+  },
+  "routes": {
+    "P1>E:WORLD_RESULT": 243,
+    "P2>E:WORLD_RESULT": 243,
+    "P3>E:WORLD_RESULT": 243,
+    "P1>L1:WORK_REQUEST": 14,
+    "L1>P1:WORLD_RESULT": 14,
+    "P1>H:CONTRIBUTION": 58,
+    "H>P2:REGIONAL_RESULT": 44,
+    "P2>L2:WORK_REQUEST": 14,
+    "L2>P2:WORLD_RESULT": 14,
+    "P2>H:CONTRIBUTION": 44,
+    "H>P3:REGIONAL_RESULT": 42,
+    "P3>L3:WORK_REQUEST": 14,
+    "L3>P3:WORLD_RESULT": 14,
+    "P3>H:CONTRIBUTION": 14,
+    "H>P1:REGIONAL_RESULT": 30,
+    "P1>E:PROGRESS": 1,
+    "P2>E:PROGRESS": 1,
+    "P3>E:PROGRESS": 1
+  },
+  "ledger": [
+    [
+      10,
+      "dbfe4dd43ed86f07474ca7cb29372db44f5e6dfda4f9d8a9b4d9b553c5744bba",
+      "a2bc96d68a3f0533f4a4f7cfca0d6baa38bf07a2ae7653b71234df75278d98f9",
+      []
+    ],
+    [
+      14,
+      "eb5b6910720f251abc88363b6dde2f427529e61a86a49d1c0677062c3907f1e2",
+      "b7ffe46e316c7585cd8c47a5a7d728939d3716d92b398b44460fd2284c4cba2f",
+      []
+    ]
+  ],
+  "activations": [],
+  "regional_history": [
+    [
+      [
+        0,
+        1.0
+      ],
+      [
+        10,
+        1.1825590586200037e-09
+      ]
+    ],
+    [
+      [
+        0,
+        1.0
+      ],
+      [
+        10,
+        3.171873469819993e-09
+      ]
+    ],
+    [
+      [
+        0,
+        1.0
+      ],
+      [
+        10,
+        0.0
+      ]
+    ]
+  ],
+  "structure_passed": true,
+  "module_count": 8,
+  "relative_residual": 2.760697466358685e-13,
+  "peak_rss_bytes": 61558784,
+  "model": "R-multilevel-selective",
+  "pid": 48304
+}

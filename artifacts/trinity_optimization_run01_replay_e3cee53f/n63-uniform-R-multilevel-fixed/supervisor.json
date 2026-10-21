@@ -1,0 +1,343 @@
+{
+  "iterations": 105,
+  "history": [
+    [
+      0,
+      1.0
+    ],
+    [
+      10,
+      0.08701601697355499
+    ],
+    [
+      20,
+      0.004222772923373082
+    ],
+    [
+      30,
+      0.00030503719468396695
+    ],
+    [
+      40,
+      1.566862171447257e-05
+    ],
+    [
+      50,
+      1.1455216163544362e-06
+    ],
+    [
+      60,
+      7.104834933829392e-08
+    ],
+    [
+      70,
+      5.168727654250346e-09
+    ],
+    [
+      80,
+      2.933845105433347e-10
+    ],
+    [
+      90,
+      2.4182301327559094e-11
+    ],
+    [
+      100,
+      1.6996964172256211e-12
+    ],
+    [
+      105,
+      4.842624470340095e-13
+    ]
+  ],
+  "converged": true,
+  "passed": true,
+  "revision": "v0.6",
+  "n": 63,
+  "method": "multilevel",
+  "local_tolerance": 0.5,
+  "policy": "fixed",
+  "recursive": true,
+  "seconds": 42.126544400001876,
+  "phases_seconds": {
+    "setup": 0.12390569999843137,
+    "numeric": 20.659620399572304,
+    "coordination": 3.8704262998944614,
+    "certification": 4.7388524004709325,
+    "trace": 0.029268500016769394,
+    "final": 0.0030992000029073097,
+    "other": 12.70137190004607
+  },
+  "work": {
+    "coarse_factorizations": 3,
+    "factor_nonzeros": 59672,
+    "krylov_point_visits": 1702069929,
+    "global_reductions": 2253,
+    "boundary_point_copies": 86374276,
+    "local_operator_nonzero_visits": 5046322194,
+    "transfer_nonzero_visits": 225724032,
+    "coarse_triangular_nonzero_visits": 12650678,
+    "coarse_solves": 636,
+    "coarse_certificates": 636,
+    "certificate_nonzero_visits": 386016294,
+    "local_solves": 315,
+    "local_iterations": 636,
+    "local_certificates": 315,
+    "regional_point_updates": 56450310,
+    "operator_nonzero_visits": 200275740,
+    "operator_applications": 116,
+    "final_operator_nonzero_visits": 1726515,
+    "weighted_visits": 7631235692
+  },
+  "communication": {
+    "peak_pending": 1,
+    "root_messages": 7803,
+    "root_bytes": 6017245,
+    "regional_messages": 3282,
+    "regional_bytes": 2048748040
+  },
+  "routes": {
+    "P1>E:WORLD_RESULT": 2475,
+    "P2>E:WORLD_RESULT": 2475,
+    "P3>E:WORLD_RESULT": 2475,
+    "P1>L1:WORK_REQUEST": 105,
+    "L1>P1:WORLD_RESULT": 105,
+    "P1>H:CONTRIBUTION": 547,
+    "H>P2:REGIONAL_RESULT": 442,
+    "P2>L2:WORK_REQUEST": 105,
+    "L2>P2:WORLD_RESULT": 105,
+    "P2>H:CONTRIBUTION": 442,
+    "H>P3:REGIONAL_RESULT": 547,
+    "P3>L3:WORK_REQUEST": 105,
+    "L3>P3:WORLD_RESULT": 105,
+    "P3>H:CONTRIBUTION": 337,
+    "H>P1:REGIONAL_RESULT": 337,
+    "E>P1:WORK_REQUEST": 116,
+    "E>P2:WORK_REQUEST": 116,
+    "E>P3:WORK_REQUEST": 116,
+    "P1>E:PROGRESS": 10,
+    "P2>E:PROGRESS": 10,
+    "P3>E:PROGRESS": 10
+  },
+  "ledger": [
+    [
+      10,
+      "90f18faa2f329667baddab6fb6feafa33b3bb8e8ee3eff420c839e0b278a4065",
+      "35dfae5c61e0dbe21d4d182337d6b5add08377fc93ca07f6c5d2bb281d4da426",
+      []
+    ],
+    [
+      20,
+      "ef6b687c1b8f72ca79ad9a2c9c8f668c81509f143e6cfdb13a4791f422294f09",
+      "0cc853b32c304a490667ac491ebef79a738e68ecfbdcd68a35c90ca240d0c81c",
+      []
+    ],
+    [
+      30,
+      "737adbc30f3374597593273a22ebfa5527bf65b5f966175298baf49ef22eba64",
+      "807adf40440062cd2b1fa5f613dc4dd4509f69f9b20c8626004ada8ca8ba3e1f",
+      []
+    ],
+    [
+      40,
+      "b26fbcc7edd5231729b4798d4daf6b69e4af34ec19121abc80c3c0988fe0cafa",
+      "a492b03d0be23dc7edda61676c7545e3a93ee153fd5eacc6a9fea043ff013e98",
+      []
+    ],
+    [
+      50,
+      "3c7dac06f45fbd1b3991fcb08efeee123990120e19c183344300e4539b5acbcd",
+      "fb48b143ad4ed9b6febe5afb92efcb7704a66c37526a8b2db722b3d8b0e4d887",
+      []
+    ],
+    [
+      60,
+      "fdcb9f476f6ce34dc957e37e18e831ea3665cc7e8ccb87ee2f93ec37436c76e8",
+      "0d93bfb80bd272ccf6a6609c6a3f8a5882794d1311c1ccbeeaeddf07d19a579e",
+      []
+    ],
+    [
+      70,
+      "5ff3a0dae225eb403f57bfb6b156c4433d125f7300d5b182094374de6af36870",
+      "48d6d35fe00360e682648c7484e99b5d3a85c87569219b9a1c7e77055c795ea8",
+      []
+    ],
+    [
+      80,
+      "e0110fe0b9fed82d6de6b4a574aeb16de10bfa4cd0eb1e8a65ebff34e6a4cfa7",
+      "42ead04fbf968c885ccdd5922ca4c689a6395bc0bb12b84bd8fc6a7038f69fc3",
+      []
+    ],
+    [
+      90,
+      "85e6fab4cb44a42a2b5436fd2406302425b5a360de43d207a31904e64dacdaa5",
+      "ba41e66d3fa0bfa9c271000b163b92c954e5592a9c7153fee6d419c71ab56832",
+      []
+    ],
+    [
+      100,
+      "0c956a6b05267718da91847b9304243e996e468c48f97bb33b2dee5739f16195",
+      "5a8b1d54a1a1ece8bc5b9d6044f30cf3ea1837e047080fc091d55184ab5bcfbd",
+      []
+    ],
+    [
+      105,
+      "b1fe6b419a1dcc7e91f162f6897be468b157a48146a1061c769158e4d292297d",
+      "d7ad5bc1e0568f4cc80c047278ddf034dbb64ee9d6e2f13d40b35e5d5888e48c",
+      []
+    ]
+  ],
+  "activations": [],
+  "regional_history": [
+    [
+      [
+        0,
+        1.0
+      ],
+      [
+        10,
+        0.039701612560885204
+      ],
+      [
+        20,
+        0.0021005058548219965
+      ],
+      [
+        30,
+        0.00013590743293956958
+      ],
+      [
+        40,
+        9.204255862234401e-06
+      ],
+      [
+        50,
+        5.214084200067543e-07
+      ],
+      [
+        60,
+        4.041269088294647e-08
+      ],
+      [
+        70,
+        2.4157253047639102e-09
+      ],
+      [
+        80,
+        1.7472885487854398e-10
+      ],
+      [
+        90,
+        1.1968408874566514e-11
+      ],
+      [
+        100,
+        9.105121885317794e-13
+      ]
+    ],
+    [
+      [
+        0,
+        1.0
+      ],
+      [
+        10,
+        0.07040399230698094
+      ],
+      [
+        20,
+        0.0038987280217018
+      ],
+      [
+        30,
+        0.00023811289747137997
+      ],
+      [
+        40,
+        1.3669088001932765e-05
+      ],
+      [
+        50,
+        7.880508841748492e-07
+      ],
+      [
+        60,
+        6.23273303628816e-08
+      ],
+      [
+        70,
+        3.5991841490010723e-09
+      ],
+      [
+        80,
+        2.2729787343383975e-10
+      ],
+      [
+        90,
+        1.7148024565116718e-11
+      ],
+      [
+        100,
+        1.2546015674320535e-12
+      ]
+    ],
+    [
+      [
+        0,
+        1.0
+      ],
+      [
+        10,
+        0.06463441175593596
+      ],
+      [
+        20,
+        0.006066965057815584
+      ],
+      [
+        30,
+        0.0004026330855628374
+      ],
+      [
+        40,
+        1.7492011912558716e-05
+      ],
+      [
+        50,
+        1.0090518544225806e-06
+      ],
+      [
+        60,
+        8.496763131184756e-08
+      ],
+      [
+        70,
+        3.6823502844164213e-09
+      ],
+      [
+        80,
+        1.8473445563774714e-10
+      ],
+      [
+        90,
+        1.338833280100464e-11
+      ],
+      [
+        100,
+        1.450644386867009e-12
+      ]
+    ]
+  ],
+  "structure_passed": true,
+  "module_count": 8,
+  "relative_residual": 4.842624470340093e-13,
+  "peak_rss_bytes": 350208000,
+  "model": "R-multilevel-fixed",
+  "pid": 24856,
+  "process_seconds": 43.74819169999682,
+  "supervised_pid": 24856,
+  "supervisor_peak_rss_bytes": 350208000,
+  "worker_returncode": 0,
+  "error_relative": 4.567186450364157e-14,
+  "residual_relative": 4.831724617472565e-13
+}

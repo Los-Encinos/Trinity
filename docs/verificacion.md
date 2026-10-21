@@ -1,5 +1,116 @@
 # Registro de verificación
 
+## Primera generación geométrica R1: 2026-10-17
+
+Corrida de entrega: **trinity_recursion_r1_v0_1_run02**, iniciada
+**2026-10-17T22:39:36+00:00** (UTC), equivalente a 16:39:36 en
+America/Mexico_City. Especificación:
+[Trinity_Protocolo_Recursividad_R1_v0_1.md](Trinity_Protocolo_Recursividad_R1_v0_1.md).
+
+| Comprobación | Resultado observado |
+| --- | --- |
+| `uv run --locked pytest -q` | 168 passed, 45.89 s; incluidos los protocolos anteriores y notebooks |
+| Suite nueva R1 | 49 passed, 12.55 s |
+| CLI tras el ajuste visual final | 1 passed, 7.87 s; exportación, hashes y rechazo de sobrescritura |
+| `uv run --locked ruff check .` | All checks passed |
+| `uv run --locked ruff format --check .` | 43 files already formatted |
+| Corrida R1 | PASS; 28 evaluaciones, 1230 comprobaciones, cero fallos |
+| Mayor error normalizado de referencias | 3.3306690738754696e-16 |
+| Integridad | 7 artefactos y 33 fuentes con hashes coincidentes; ZIP válido |
+
+El ejemplo d/r=1 genera una hija de radio 1/4 L y margen mínimo 1/4 L.
+La configuración de tres esferas genera dos hijas en (-3/4,0,0) y (3/4,0,0),
+ambas de radio 1/8 L y margen 1/8 L; su separación superficial es 5/4 L.
+Se verificaron selección, fronteras, resolución numérica, transformaciones,
+permutación, conservación de linajes coincidentes y cuadratura independiente.
+
+La primera corrida `run01` pasó las comprobaciones numéricas. Su revisión visual
+detectó superposición entre leyenda y pie. Se corrigió la disposición, se revisaron
+ambas figuras PNG y se repitió la prueba de exportación. La corrida `run02` conserva
+el mismo informe numérico y las figuras corregidas; `run01` permanece sin sobrescribir.
+
+Los archivos de entrega están en `results/trinity_recursion_r1_v0_1_run02/`:
+informe, manifiesto, resumen, fuentes y dos figuras en PNG/SVG. El manifiesto
+registra la revisión `05ae8bbc03e94507880270e9b6531be54eb523c8`, los cambios
+pendientes, el intérprete, las versiones y los hashes. Esta nota se añadió
+después de la corrida; no forma parte de su archivo de fuentes. La conclusión
+se limita a una aplicación verificable de la construcción geométrica candidata.
+
+## Protocolo 3Q v0.1: 2026-10-17
+
+Corrida iniciada: **2026-10-17T06:31:08.894934+00:00** (UTC), equivalente a
+00:31:08 del 17 de octubre en America/Mexico_City. Protocolo:
+[Trinity_Protocolo_3Q_v0_1.md](Trinity_Protocolo_3Q_v0_1.md).
+
+| Comprobación | Resultado observado |
+| --- | --- |
+| `uv run --locked pytest -q` | 75 passed, 23.04 s; incluye ambos notebooks desde kernel limpio |
+| `uv run --locked ruff check .` | All checks passed |
+| `uv run --locked ruff format --check .` | 29 files already formatted |
+| `uv run --locked python -m trinity verify-3q --output results/trinity_3q_v0_1_run01` | PASS; 14 evaluaciones, 905 comprobaciones, cero fallos |
+| Procedencia de la corrida | Completa; doctor OK, revisión y cambios pendientes registrados |
+
+Resultados de la configuración nueva, a/r=1.5:
+
+| Cantidad | Valor calculado |
+| --- | ---: |
+| XXI, AB | 0.018111967102280066 |
+| XXI, BA | -5.409316373742785e-19 |
+| Delta_X (AB menos BA) | 0.018111967102280066 |
+| YXZ, AB | -0.1333563787374492 |
+| YXZ, BA | -0.13458070850712622 |
+| Fidelidad | 0.9999176144160754 |
+| Distancia de Frobenius al cuadrado entre densidades | 0.00016477116784949637 |
+| Mayor error absoluto entre referencias comparadas | 4.440892098500626e-16 |
+| Mayor error de unitariedad, normalización, hermiticidad o traza | 6.292635762379801e-16 |
+| Menor autovalor de las densidades verificadas | -1.734723475976807e-18 |
+
+Se verificaron probabilidades y entropías coincidentes entre órdenes, rho3=|0><0|
+y la factorización rho=rho12 tensor |0><0|. Los controles de acoplamiento nulo,
+generadores conmutativos, traslación, rotación y escala concordaron con sus
+predicciones. Se conserva el caso anterior a=r. Las pruebas nuevas comprueban
+además que errores deliberados de signo o geometría no pasan el verificador,
+que se registran fallos y que una corrida existente no se sobrescribe.
+
+Los registros locales están en `results/trinity_3q_v0_1_run01/`: `report.json`,
+`manifest.json` y `summary.md`, ignorados por Git. El manifiesto identifica la
+revisión `05ae8bbc03e94507880270e9b6531be54eb523c8` y los cambios pendientes al
+iniciar la corrida; incluye hashes de las fuentes nuevas sin commit. Esta nota
+se añadió después de la ejecución. Los hashes del bloqueo y del PDF coinciden
+con el registro original. No se agregaron dependencias ni se alteraron los
+notebooks fuente. La conclusión se limita a conformidad numérica con este protocolo.
+
+## Entrelazamiento dependiente del orden 3Q: 2026-10-17
+
+Corrida iniciada: **2026-10-17T18:13:24+00:00** (UTC), equivalente a
+12:13:24 en America/Mexico_City. Protocolo:
+[Trinity_Protocolo_3Q_Entanglement_v0_1.md](Trinity_Protocolo_3Q_Entanglement_v0_1.md).
+
+| Comprobación | Resultado observado |
+| --- | --- |
+| `uv run --locked pytest -q` | 119 passed, 53.11 s; suite completa, incluidos protocolos y artefactos temporales |
+| `uv run --locked ruff check .` | All checks passed |
+| `uv run --locked ruff format --check .` | 37 files already formatted |
+| `git diff --check` | Sin errores de espacios; Git avisó que normalizará CRLF en `docs/verificacion.md` |
+| `uv run --locked python -m trinity verify-3q-entanglement --stage symmetric --output results/trinity_3q_entanglement_v0_1_run01` | PASS; 82 evaluaciones, 9794 comprobaciones, cero fallos |
+| Procedencia y artefactos | Completos; doctor OK, fuentes archivadas, 3 figuras PNG y 3 SVG |
+
+Para la configuración central `x=y=1.5`, `|00+>`, `lambda_A=lambda_B=pi/4`,
+se obtuvo `Delta_XXZ=0.018111967102280063` y fidelidad `0.9999172396702287`.
+El barrido simétrico cubre nueve puntos desde 1.1 hasta 1.9. En todos ellos,
+AB coincide con la predicción analítica de entrelazamiento genuinamente tripartito;
+BA coincide con la factorización analítica 12|3. El diagnóstico numérico de BA
+permanece `unresolved_near_biseparability` porque la clasificación numérica respeta
+su umbral y no afirma separabilidad exacta a partir de autovalores cercanos a cero.
+
+La corrida conserva `report.json`, `manifest.json`, `summary.md`, `sweep.csv`,
+`sources.zip` y las figuras en `results/trinity_3q_entanglement_v0_1_run01/`.
+El manifiesto registra revisión `05ae8bbc03e94507880270e9b6531be54eb523c8`,
+estado Git con cambios pendientes, intérprete CPython 3.12.15, versiones,
+comando de reproducción y hashes de fuentes y artefactos. Esta entrada se añadió
+después de la corrida; la nota no forma parte de las fuentes archivadas en ella.
+La conclusión se limita a conformidad del código con este protocolo y sus elecciones.
+
 ## Núcleo verificable: 2026-10-17
 
 Fecha de registro: **2026-10-17T00:11:57-06:00** (America/Mexico_City).

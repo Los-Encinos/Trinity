@@ -1,0 +1,1826 @@
+% Trinity · edición autoral. Compilar dos veces con LuaLaTeX.
+% Fuentes Michelangelus originales requeridas en fonts/.
+\documentclass[11pt,letterpaper,onecolumn]{article}
+\usepackage[letterpaper,top=2.3cm,bottom=2.4cm,left=2.6cm,right=2.6cm,headheight=14pt,headsep=12pt,footskip=18pt]{geometry}
+\usepackage{fontspec,unicode-math}
+\setmainfont{Michelangelus-Regular.ttf}[Path=fonts/,BoldFont=Michelangelus-Bold.ttf,ItalicFont=Michelangelus-Italic.ttf,BoldItalicFont=Michelangelus-BoldItalic.ttf,Scale=1]
+\setsansfont{TeX Gyre Heros}
+\setmonofont{Latin Modern Mono}[Scale=.86]
+\setmathfont{texgyretermes-math.otf}
+\usepackage[spanish,es-nodecimaldot,es-noquoting]{babel}
+\usepackage{microtype,xcolor,amsmath}
+\usepackage{titlesec,needspace,booktabs,longtable,array,calc}
+\usepackage{enumitem,fancyhdr,caption,fvextra,etoolbox,placeins}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,patterns,calc}
+\usepackage[hidelinks,unicode]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdftitle={Trinity: especificación de comportamiento y organización computacional recursiva},pdfauthor={Germán Uriel Evangelista Martínez y Oved Alvarado Arvizu},pdfsubject={Versión 0.1. Edición Michelangelus autoral},pdfkeywords={Trinity, arquitectura recursiva, mundos, coordinación regional},pageanchor=false}
+\definecolor{negroeditorial}{gray}{0}
+\color{negroeditorial}
+\setcounter{secnumdepth}{-2}
+\setcounter{tocdepth}{1}
+\AtBeginDocument{\renewcommand{\contentsname}{Índice general}\renewcommand{\tablename}{Tabla}}
+\makeatletter
+\renewcommand*\l@part[2]{\addpenalty{-\@highpenalty}\addvspace{9pt}\@dottedtocline{0}{0pt}{0pt}{\bfseries #1}{#2}}
+\renewcommand*\l@section[2]{\@dottedtocline{1}{0pt}{0pt}{#1}{#2}}
+\renewcommand\normalsize{\@setfontsize\normalsize{11}{14}\abovedisplayskip=9pt\belowdisplayskip=9pt\abovedisplayshortskip=9pt\belowdisplayshortskip=9pt}
+\renewcommand\small{\@setfontsize\small{10}{12.5}}
+\renewcommand\footnotesize{\@setfontsize\footnotesize{9}{11.5}}
+\makeatother
+\AtBeginDocument{\normalsize}
+\setlength{\parindent}{.5cm}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\titleformat{\section}{\fontsize{17}{21}\selectfont\bfseries}{}{0pt}{}
+\titleformat{\subsection}{\fontsize{13}{17}\selectfont\bfseries}{}{0pt}{}
+\titleformat{\subsubsection}{\fontsize{11}{14}\selectfont\bfseries\itshape}{}{0pt}{}
+\titlespacing*{\section}{0pt}{24pt}{9pt}
+\titlespacing*{\subsection}{0pt}{18pt}{6pt}
+\titlespacing*{\subsubsection}{0pt}{12pt}{3pt}
+\pretocmd{\section}{\Needspace{10\baselineskip}}{}{}
+\pretocmd{\subsection}{\Needspace{5\baselineskip}}{}{}
+\setlist{topsep=9pt,itemsep=3pt,parsep=0pt,partopsep=0pt,leftmargin=.6cm}
+\providecommand{\tightlist}{}
+\setlength{\tabcolsep}{6pt}
+\setlength{\heavyrulewidth}{.6pt}\setlength{\lightrulewidth}{.4pt}
+\setlength{\extrarowheight}{3pt}
+\setlength{\LTpre}{12pt}\setlength{\LTpost}{12pt}
+\setlength{\textfloatsep}{12pt}\setlength{\intextsep}{12pt}\setlength{\floatsep}{12pt}
+\DeclareCaptionFont{editorial}{\fontsize{9.5}{12}\selectfont}
+\captionsetup{font=editorial,labelfont=bf,labelsep=period,justification=justified,singlelinecheck=false,skip=6pt}
+\DefineVerbatimEnvironment{verbatim}{Verbatim}{fontsize=\fontsize{9.5}{12}\selectfont,breaklines=true,breakanywhere=false,breaksymbolleft={},breaksymbolright={},xleftmargin=0pt}
+\BeforeBeginEnvironment{verbatim}{\par\addvspace{12pt}}
+\AfterEndEnvironment{verbatim}{\par\addvspace{12pt}\noindent}
+\renewenvironment{quote}{\par\addvspace{12pt}\list{}{\leftmargin=.75cm\rightmargin=.75cm}\item\relax\fontsize{10.5}{13.5}\selectfont}{\endlist\par\addvspace{12pt}}
+\newcommand{\EditorialPart}[2]{\par\FloatBarrier\Needspace{22\baselineskip}\addvspace{30pt}\phantomsection\addcontentsline{toc}{part}{Parte #1. #2}{\sffamily\fontsize{9.5}{12}\selectfont PARTE #1\par}\vspace{12pt}{\fontsize{26}{30}\selectfont\bfseries #2\par}\vspace{18pt}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\fontsize{8.5}{11}\selectfont Trinity}
+\fancyhead[R]{\sffamily\fontsize{8.5}{11}\selectfont Especificación de arquitectura · v0.1}
+\fancyfoot[R]{\sffamily\fontsize{8.5}{11}\selectfont\thepage}
+\renewcommand{\headrulewidth}{.4pt}\renewcommand{\footrulewidth}{0pt}
+\begin{document}
+\begin{titlepage}
+\thispagestyle{empty}
+{\sffamily\fontsize{9.5}{12}\selectfont ESPECIFICACIÓN TÉCNICA · ARQUITECTURA COMPUTACIONAL\par}
+\vspace{12pt}\hrule height .5pt\vspace{48pt}
+{\fontsize{38}{42}\selectfont\bfseries Trinity\par}
+\vspace{12pt}
+{\fontsize{32}{36}\selectfont\bfseries\raggedright Especificación de comportamiento\\y organización computacional\\recursiva\par}
+\vspace{12pt}
+{\fontsize{15}{19}\selectfont\itshape Arquitectura modular, coordinación regional, jerarquías interiores y crecimiento adaptativo sobre estructuras esféricas intersectantes\par}
+\vspace{30pt}
+{\sffamily\fontsize{10.5}{14}\selectfont Germán Uriel Evangelista Martínez\par Oved Alvarado Arvizu\par}
+\vspace{18pt}
+{\sffamily\fontsize{9}{12}\selectfont Versión 0.1 · Borrador de arquitectura para revisión\par}
+\vfill
+{\sffamily\fontsize{9}{12}\selectfont Propuesta técnica: implementación y ventaja computacional pendientes de validación.\par}
+\vspace{12pt}
+{\sffamily\fontsize{9}{12}\selectfont 17 de octubre de 2026\par\vspace{3pt}Edición Michelangelus autoral · Negro y blanco\par}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+\pagenumbering{arabic}
+\section{Tesis de diseño}
+Trinity organiza procesamiento en mundos esféricos anidados. Dentro de cada mundo, los módulos cooperan mediante hijas regionales generadas en intersecciones geométricamente admisibles; cada módulo puede contener, a su vez, un subsistema interior. Los resultados se consolidan localmente, pueden participar en la cooperación con módulos del mismo nivel y solo entonces ascienden por la cadena de responsabilidad hasta la envolvente suprema, encargada de presentar la respuesta final.
+\par\addvspace{12pt}
+\noindent\textbf{Familia documental.} Trinity: hacia una arquitectura geométrico-cuántica de operadores definidos por intersecciones y organización multinivel.
+
+\section{Condición documental}\label{condiciuxf3n-documental}
+
+Esta especificación recoge y sistematiza las decisiones discutidas durante la sesión de diseño. \textbf{No} transforma intuiciones en teoremas ni presenta como resueltas decisiones que requieren formalización. Emplea cuatro marcas:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{{[}A{]} Acordado:} principio arquitectónico expresamente establecido durante la sesión.
+\item
+  \textbf{{[}P{]} Propuesto:} definición operativa sugerida aquí para volver implementable el principio.
+\item
+  \textbf{{[}D{]} Por decidir:} comportamiento o parámetro que aún necesita una decisión explícita.
+\item
+  \textbf{{[}V{]} Por verificar:} afirmación geométrica, matemática o empírica pendiente de prueba o comprobación.
+\end{itemize}
+
+Cuando una regla contiene elementos de distinto estado, se indican por separado. \textbf{La geometría y la semántica de mensajes son dominios independientes:} una intersección admisible no impone por sí sola que exista un canal activo; una esfera contenida geométricamente en otra no pasa automáticamente a pertenecer a su mundo interno.
+
+\section{Resumen ejecutivo}\label{resumen-ejecutivo}
+
+Trinity distingue cinco objetos fundamentales: la \textbf{bola geométrica} que ocupa una región de \(\mathbb R^3\); el \textbf{módulo} identificado con ella; el \textbf{mundo interior} que ese módulo puede contener y administrar; la \textbf{hija regional}, generada en una intersección y dedicada potencialmente a la coordinación de sus progenitoras; y la \textbf{envolvente suprema}, raíz de la responsabilidad computacional. Un mismo módulo puede ser participante en un mundo y madre envolvente de otro.
+
+La arquitectura no obliga a activar todas las esferas, usar todos los enlaces ni desplegar una recursión completa. Los módulos pueden solicitar recursos interiores conforme a reglas de admisibilidad geométrica y políticas de necesidad computacional. Una tarea puede pasar por procesamiento interno, cooperación regional horizontal, validación y reporte a la madre; los detalles internos no se transmiten automáticamente. La envolvente suprema presenta el resultado global, pero no supervisa todas las operaciones de los niveles profundos.
+
+El documento especifica estructura, semántica propuesta y escenarios observables. Deja explícitamente abiertas la función exacta de aprendizaje, los protocolos definitivos, el algoritmo óptimo de crecimiento, la representación funcional de estados y cualquier implementación cuántica.
+
+\clearpage\tableofcontents\clearpage
+
+\EditorialPart{I}{Fundamentos y modelo estructural}\label{parte-i-fundamentos-y-modelo-estructural}
+
+\section{1. Introducción, propósito y alcance}\label{introducciuxf3n-propuxf3sito-y-alcance}
+
+\subsection{1.1. Antecedente}\label{antecedente}
+
+Trinity surge de una construcción de esferas tridimensionales organizada mediante retículas hexagonales, rotaciones de conjuntos e intersecciones recursivas. La etapa geométrica proporciona entidades espaciales y reglas candidatas para generar bolas interiores. La presente etapa se pregunta \textbf{cómo se comportaría una arquitectura computacional construida sobre ellas}. No confunde representación geométrica con comportamiento inteligente: especifica condiciones bajo las cuales módulos, estados y mensajes podrían producir una computación.
+
+El ejemplo motivador consiste en descomponer un problema en varias tareas ---por ejemplo, dieciséis módulos principales---, permitir que cada módulo resuelva o subdivida su parte, coordinar sus resultados mediante hijas regionales y consolidar una respuesta en la envolvente de ese mundo. El número dieciséis \textbf{es ilustrativo}, no una cardinalidad universal ni una consecuencia de la geometría.
+
+\subsection{1.2. Objetivo general}\label{objetivo-general}
+
+Establecer un contrato arquitectónico coherente para módulos esféricos recursivos: qué entidades existen, qué relaciones poseen, cómo se crean descendientes válidos, cómo cooperan dentro de un Tier, cómo se comunican entre Tiers y qué invariantes deben satisfacer sus transiciones de estado.
+
+\subsection{1.3. Objetivos específicos}\label{objetivos-especuxedficos}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Mantener separadas geometría, genealogía, pertenencia a mundos y comunicación activa.
+\item
+  Formalizar \textbf{Tier} (profundidad contextual) y \textbf{generación} (historia de descendencia regional) como nociones independientes.
+\item
+  Describir la doble condición de un módulo: participante del mundo exterior y envolvente de un mundo interior.
+\item
+  Definir a las hijas regionales como entidades geométricas reales, obtenidas por una regla de intersección admisible, con funciones computacionales configurables.
+\item
+  Permitir cooperación intranivel antes de reportar resultados ascendentes.
+\item
+  Restringir el crecimiento a la creación recursiva hacia el interior; no modificar radios ni posiciones de las esferas existentes.
+\item
+  Especificar desvinculación operativa sin romper la genealogía ni las relaciones de otros participantes.
+\item
+  Identificar casos normales, límites, fallas, preguntas abiertas y pruebas verificables.
+\end{enumerate}
+
+\subsection{1.4. Fuera del alcance de esta versión}\label{fuera-del-alcance-de-esta-versiuxf3n}
+
+Esta versión \textbf{no} define una red neuronal entrenada, un algoritmo universal de resolución, un lenguaje completo de operadores ni un hardware determinado. No promete inteligencia emergente, aceleración cuántica, paralelismo cuántico ni una ventaja frente a solucionadores convencionales. Tampoco prescribe movilidad de centros o redimensionamiento de esferas ya creadas. La posible variación de los \emph{radios de nuevas hijas} proviene únicamente de las reglas de generación, no de cambios posteriores a esferas existentes.
+
+\subsection{1.5. Criterio de suficiencia de la especificación}\label{criterio-de-suficiencia-de-la-especificaciuxf3n}
+
+Un implementador debe poder distinguir las relaciones estructurales de las computacionales, simular la creación de un mundo interior, construir una hija regional válida, registrar su progenitura, hacer pasar una tarea por sus estados, desconectar a una progenitora sin destruir la coordinación restante y verificar que la salida final se presenta por la envolvente suprema. Los algoritmos concretos de los módulos pueden continuar siendo intercambiables.
+
+\section{2. Fundamentos geométricos heredados de Trinity}\label{fundamentos-geomuxe9tricos-heredados-de-trinity}
+
+\subsection{2.1. Entidades geométricas}\label{entidades-geomuxe9tricas}
+
+Se trabaja en un espacio euclídeo tridimensional. Una \textbf{superficie esférica} de centro \(\mathbf c\) y radio \(r>0\) es:
+
+\[
+S(\mathbf c,r)=\{\mathbf x\in\mathbb R^3:\|\mathbf x-\mathbf c\|=r\}.
+\]
+
+Una \textbf{bola cerrada} ---en este documento, también «esfera» cuando el contexto computacional lo permite--- incluye su interior:
+
+\[
+B(\mathbf c,r)=\{\mathbf x\in\mathbb R^3:\|\mathbf x-\mathbf c\|\le r\}.
+\]
+
+La generación por contención se define sobre \textbf{bolas}, no únicamente sobre superficies. El renderizado mediante paralelos y meridianos es una representación visual; no cambia el objeto sólido usado en las desigualdades de contención.
+
+En la figura \ref{fig:bola-superficie} se comparan ambos objetos.
+
+\begin{figure}[!htbp]
+\centering
+
+\begin{tikzpicture}[x=1cm,y=1cm,font=\fontsize{10}{12}\selectfont]
+\begin{scope}[shift={(-3.3,0)}]
+\draw[thick] (0,0) circle (1.45);
+\draw (0,0) ellipse (1.45 and .34);
+\draw[dashed] (0,0) ellipse (.46 and 1.45);
+\fill (0,0) circle (1.3pt);
+\draw[-{Stealth}] (0,0)--(1.025,1.025) node[midway,above left] {$r$};
+\node[below left] at (0,0) {$\mathbf c$};
+\node[align=center] at (0,-2) {Superficie $S(\mathbf c,r)$\\$\|\mathbf x-\mathbf c\|=r$};
+\end{scope}
+\begin{scope}[shift={(3.3,0)}]
+\path[pattern=north east lines,pattern color=black] (0,0) circle (1.45);
+\draw[thick] (0,0) circle (1.45);
+\fill[white] (-.75,-.22) rectangle (.8,.22);
+\node at (0,0) {Interior incluido};
+\node[align=center] at (0,-2) {Bola $B(\mathbf c,r)$\\$\|\mathbf x-\mathbf c\|\le r$};
+\end{scope}
+\end{tikzpicture}
+\caption{Superficie y bola cerrada. A la izquierda se representa la frontera mediante meridianos; a la derecha, una sección central de la bola. El rayado indica inclusión del interior, no un estado computacional. Elaboración para esta edición a partir de la sección 2.1.}
+\label{fig:bola-superficie}
+\end{figure}
+\FloatBarrier
+
+\subsection{2.2. Geometría base documentada}\label{geometruxeda-base-documentada}
+
+La especificación visual \emph{Esferas Cartesianas de la Vida en 3D}, v2.0 (17-10-2026), define una retícula hexagonal local de rango tres con 37 centros, proyectada sobre siete conjuntos de orientación. La cifra \(7\times37=259\) describe \textbf{instancias generadas por esos conjuntos}, no demuestra por sí sola que existan 259 bolas de centro y radio distintos; coincidencias adicionales requieren deduplicación geométrica si se interpretan como un único objeto.
+
+Esta semilla es una configuración de referencia, no una obligación de instanciar todas las esferas en todo problema o Tier. La arquitectura de comportamiento debe poder trabajar también con subconjuntos admisibles y estructuras interiores parciales.
+
+\textbf{Nota de trazabilidad {[}V{]}.} En el texto visual de referencia se denomina \(A=3r\) a la cota de los centros de la retícula. Esa cota \textbf{no} delimita todas las bolas de radio \(r\): una bola cuyo centro está a \(3r\) del origen puede alcanzar \(4r\). La envolvente de cualquier semilla debe verificarse considerando \textbf{centro más radio}. Este documento señala la diferencia sin modificar silenciosamente la especificación fuente.
+
+\subsection{2.3. Intersección y contención}\label{intersecciuxf3n-y-contenciuxf3n}
+
+Para bolas progenitoras \(B_i=B(\mathbf c_i,r_i)\), su región común se expresa como:
+
+\[
+\Omega_P=\bigcap_{i\in P}B_i,\qquad |P|\ge 2.
+\]
+
+Una hija \(H=B(\mathbf c_H,r_H)\) está garantizadamente contenida en todas las progenitoras cuando:
+
+\[
+\boxed{\|\mathbf c_H-\mathbf c_i\|+r_H\le r_i\quad\text{para todo }i\in P.}
+\]
+
+Esta condición es necesaria y suficiente para la inclusión de una bola cerrada en cada bola progenitora. La mera tangencia o una intersección sin interior tridimensional no autoriza crear una hija de radio positivo.
+
+\subsection{2.4. Construcción interior de primera generación}\label{construcciuxf3n-interior-de-primera-generaciuxf3n}
+
+En el ejemplo geométrico de Trinity (sección 8.3 de la propuesta previa), dos progenitoras con \(r_1=r_2=1\) y separación \(d=1\) poseen un centroide simétrico \(\mathbf m_{12}=(\mathbf c_1+\mathbf c_2)/2\). La holgura hasta cada superficie es \(\delta_{\{1,2\}}=1/2\). Aplicando \(\eta=1/2\):
+
+\[
+\mathbf c_H=\mathbf m_{12},\qquad r_H=\eta\,\delta_{\{1,2\}}=\frac14.
+\]
+
+Por tanto, \(\|\mathbf c_H-\mathbf c_i\|+r_H=3/4\le1\). La hija está contenida en la lente común. \textbf{La hija no es la lente completa}: es una bola interior de esta. El ejemplo demuestra contención, no una ganancia informacional o cuántica.
+
+La figura \ref{fig:hija-interior} representa esta construcción en una sección central.
+
+\begin{figure}[!htbp]
+\centering
+
+\begin{tikzpicture}[x=2.3cm,y=2.3cm,font=\fontsize{10}{12}\selectfont]
+\begin{scope}
+\clip (-.5,0) circle (1);
+\path[pattern=north east lines] (.5,0) circle (1);
+\end{scope}
+\draw[thick] (-.5,0) circle (1);
+\draw[thick] (.5,0) circle (1);
+\fill[white] (0,0) circle (.25);
+\draw[very thick] (0,0) circle (.25);
+\fill (-.5,0) circle (.7pt) (.5,0) circle (.7pt);
+\node[above left] at (-.5,0) {$\mathbf c_1$};
+\node[above right] at (.5,0) {$\mathbf c_2$};
+\node at (0,0) {$H$};
+\node[fill=white,inner sep=2pt] at (-1.12,.55) {$B_1$};
+\node[fill=white,inner sep=2pt] at (1.12,.55) {$B_2$};
+\draw[<->] (-.5,-1.18)--(.5,-1.18) node[midway,fill=white] {$d=1$};
+\draw[-{Stealth}] (0,0)--(.177,.177);
+\draw (0,.25)--(.15,.75)--(1.15,1.1) node[right,align=left] {$r_H=1/4$\\$\eta=1/2$};
+\node[align=center] at (0,-1.65) {$r_1=r_2=1,\quad \delta=1/2$\\$\|\mathbf c_H-\mathbf c_i\|+r_H=3/4\le 1$};
+\end{tikzpicture}
+\caption{Sección por los centros del ejemplo de primera generación. La hija es una bola de radio 1/4 contenida en la lente común; no ocupa toda la intersección. La sección conserva las distancias y radios del ejemplo 2.4. Elaboración para esta edición.}
+\label{fig:hija-interior}
+\end{figure}
+\FloatBarrier
+
+\subsection{2.5. Candidato general de construcción para varias progenitoras {[}P{]}}\label{candidato-general-de-construcciuxf3n-para-varias-progenitoras-p}
+
+Si \(\Omega_P\) tiene interior no vacío, puede buscarse un centro candidato \(\mathbf m_P\) dentro de él y definir una holgura:
+
+\[
+\delta_P(\mathbf m_P)=\min_{i\in P}\bigl(r_i-\|\mathbf m_P-\mathbf c_i\|\bigr).
+\]
+
+Si \(\delta_P>0\), la regla candidata \(r_H=\eta\delta_P\), con \(0<\eta<1\), satisface la contención. La elección concreta de \(\mathbf m_P\) para tres o más esferas ---centroide volumétrico, centro de una bola interior máxima u otro punto interior--- \textbf{permanece abierta}; no es legítimo asumir que el punto medio de centros generaliza a cualquier caso.
+
+La opción \(\eta<1\) deja margen estricto; no se toma como un parámetro que permita redimensionar después una hija creada.
+
+\subsection{2.6. Invariabilidad de las esferas existentes {[}A{]}}\label{invariabilidad-de-las-esferas-existentes-a}
+
+La construcción de una nueva hija \textbf{no mueve ni cambia de radio} a sus progenitoras. La geometría individual, una vez registrada, permanece fija en este modelo. La creación de más módulos modifica la colección de objetos, no la identidad geométrica de los anteriores.
+
+\subsection{2.7. Diferencia entre contención e incorporación a un mundo}\label{diferencia-entre-contenciuxf3n-e-incorporaciuxf3n-a-un-mundo}
+
+Una hija H de A y B puede estar simultáneamente contenida en ambas; ello \textbf{no} obliga a colocarla dentro del mundo privado de A ni del mundo privado de B. La hija regional se registra en el mundo común donde A y B cooperan. Esta separación de pertenencia lógica y contención física evita clasificar erróneamente a H en un Tier más profundo.
+
+\section{3. Identidad, naturaleza y estados de los módulos}\label{identidad-naturaleza-y-estados-de-los-muxf3dulos}
+
+\subsection{3.1. Definición de módulo}\label{definiciuxf3n-de-muxf3dulo}
+
+Un módulo es una entidad identificable vinculada a una bola geométrica y dotada de una interfaz computacional. Se denota \(M_i\). Su geometría es \(\gamma_i=(\mathbf c_i,r_i)\), y su estado lógico puede variar en el tiempo:
+
+\[
+M_i(t)=\bigl(\mathrm{id}_i,\gamma_i,\tau_i,g_i,w_i,h_i(t),q_i(t),\rho_i(t)\bigr).
+\]
+
+Aquí \(\tau_i\) es Tier, \(g_i\) generación, \(w_i\) mundo de pertenencia, \(h_i\) estado computacional, \(q_i\) estado operativo y \(\rho_i\) metadatos de responsabilidad y recursos. La geometría \(\gamma_i\) \textbf{no} depende de \(t\) en la versión actual.
+
+\subsection{3.2. Capacidades y funciones emergentes}\label{capacidades-y-funciones-emergentes}
+
+\textbf{{[}A{]}} Una esfera no recibe por definición una función permanente como «sumar» o «verificar». Puede desempeñar operaciones variables según su estado, contexto y mecanismo implementado. \textbf{{[}D{]}} El sistema concreto de aprendizaje o especialización no está definido. Una implementación inicial puede utilizar operadores deterministas asignados para validar la arquitectura, sin confundir esa decisión experimental con la esencia de Trinity.
+
+\subsection{3.3. Diferenciar identidad, actividad y ocupación}\label{diferenciar-identidad-actividad-y-ocupaciuxf3n}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Existente:} su identidad y geometría están registradas.
+\item
+  \textbf{Inactiva:} no ejecuta trabajo, aunque puede conservar estado y genealogía.
+\item
+  \textbf{Disponible:} puede aceptar una tarea según las políticas del mundo.
+\item
+  \textbf{Activa:} procesa o coordina operaciones actualmente.
+\item
+  \textbf{Suspendida:} conserva identidad, pero no progresa hasta reanudación o resolución.
+\item
+  \textbf{Finalizada para una tarea:} ha cumplido el contrato de una tarea; puede continuar existiendo.
+\end{itemize}
+
+Estas categorías no constituyen necesariamente una enumeración exclusiva: una entidad puede estar «existente y disponible» y, simultáneamente, haber finalizado una tarea anterior. Un modelo de implementación deberá usar máquinas de estados para cada dimensión relevante.
+
+\subsection{3.4. Estado interno y memoria}\label{estado-interno-y-memoria}
+
+El estado \(h_i\) es abstracto: puede contener números, vectores, tensores, estructuras simbólicas, campos o resultados, siempre que la representación posea una semántica definida. No se impone que el vector central determine por sí mismo dirección, confianza y memoria. Esos significados corresponden a variables y operadores diferentes, aunque una implementación pueda combinarlos.
+
+La persistencia más allá de una tarea, el aprendizaje de parámetros y la cesión de información entre mundos son \textbf{{[}D{]}}. Ninguna esfera puede reclamar automáticamente todos los datos de sus progenitoras por el mero hecho de encontrarse dentro de su volumen.
+
+\subsection{3.5. Identidad propia de una hija regional}\label{identidad-propia-de-una-hija-regional}
+
+Una hija regional H posee identificador, geometría y estado propios. Puede coordinar, transformar, integrar o transmitir información de sus progenitoras. No es únicamente una arista pasiva; tampoco adquiere automáticamente autoridad sobre los mundos interiores de sus progenitoras.
+
+\section{4. Jerarquía recursiva y sistema de Tiers}\label{jerarquuxeda-recursiva-y-sistema-de-tiers}
+
+\subsection{4.1. Mundo interior}\label{mundo-interior}
+
+Una \textbf{esfera madre} A es un módulo que puede albergar un mundo interior \(\mathcal W(A)\): una colección de módulos, hijas regionales, tareas y relaciones que opera bajo la envolvente A. A actúa hacia fuera como un módulo de su Tier y hacia dentro como interfaz y coordinadora de su mundo.
+
+Esta doble condición se puede expresar conceptualmente como:
+
+\[
+\underbrace{A\in \mathcal W(P)}_{\text{participante exterior}},\qquad
+\underbrace{\mathcal W(A)\subseteq B_A}_{\text{estructura interior}}.
+\]
+
+La inclusión de un \emph{mundo} en una bola es una abreviatura: son las geometrías de sus miembros las que deben quedar contenidas en la envolvente A. El hecho de que un mundo sea autónomo no significa que sus resultados sean completamente independientes de los datos recibidos del exterior.
+
+\subsection{4.2. Qué mide un Tier}\label{quuxe9-mide-un-tier}
+
+\textbf{{[}A{]}} Un Tier representa la profundidad del \textbf{contexto de mundo}, no el orden de nacimiento de una esfera ni el número de bolas que la contienen físicamente. En esta convención, la envolvente suprema es Tier 0 como raíz de referencia; los módulos principales son Tier 1; el mundo interior de un Tier 1 contiene módulos Tier 2; y así sucesivamente.
+
+\[
+\tau(M)=\tau(\mathrm{envolvente\ de\ su\ mundo})+1.
+\]
+
+Si A es Tier 1, A puede tener un mundo de Tier 2 y al mismo tiempo cooperar con B, también Tier 1. Una hija regional H generada por A y B pertenece al \textbf{mismo mundo de cooperación y Tier} que ambos, aunque sea geométricamente más pequeña y esté contenida en ellos.
+
+\subsection{4.3. Generación genealógica}\label{generaciuxf3n-genealuxf3gica}
+
+La variable \(g\) registra generaciones dentro de un contexto por descendencia regional. Para una semilla de módulos puede adoptarse \(g=0\); si H nace de progenitoras con generaciones definidas, una convención posible es:
+
+\[
+g(H)=1+\max_{i\in P(H)}g(i).
+\]
+
+\textbf{{[}P{]}} Esta convención no constituye por sí misma una regla geométrica; sirve para construir un orden genealógico sin ciclos. Los módulos que inician un mundo interior reciben una generación local inicial, independiente de la generación externa de su envolvente.
+
+\subsection{4.4. Dos operaciones que no deben confundirse}\label{dos-operaciones-que-no-deben-confundirse}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Descendencia regional intranivel.} Progenitoras A y B del mismo Tier y mundo generan una hija H dentro de su intersección; H permanece en ese contexto de Tier y posee progenitura múltiple.
+\item
+  \textbf{Despliegue de un mundo interior.} El módulo A activa o construye una colección interna de Tier siguiente, toda ella contenida en A. A no necesita una intersección con una progenitora externa para abrir su propio mundo.
+\end{enumerate}
+
+La creación de la semilla interior requiere una regla de incrustación geométrica validada ---por ejemplo, una copia escalada que quepa completa---; \textbf{no} se presume que todas las hijas regionales, por existir, desplieguen automáticamente sus mundos interiores.
+
+\subsection{4.5. Relatividad contextual de la maternidad}\label{relatividad-contextual-de-la-maternidad}
+
+No existe un único significado universal de «madre»:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Madre envolvente:} módulo anfitrión que coordina un mundo interior.
+\item
+  \textbf{Progenitora geométrica:} módulo que participa en la intersección creadora de H.
+\end{itemize}
+
+A puede ser madre envolvente de su mundo Tier 2 y progenitora de una hija regional Tier 1 al colaborar con B. Son funciones concurrentes, no contradictorias.
+
+\subsection{4.6. Envolvente suprema}\label{envolvente-suprema}
+
+La raíz \(M_\star\) delimita el universo de ejecución y administra la salida final. No es «progenitora por intersección» de todos los módulos: su maternidad respecto al mundo principal es de \textbf{envolvente y responsabilidad}, no de intersección constructiva. Puede ofrecer estado global resumido, presupuestos y contratos de tareas sin intervenir en cada conversación local.
+
+\Needspace{29\baselineskip}
+\subsection{4.7. Diagramación formal}\label{diagramaciuxf3n-formal}
+
+\begin{figure}[!htbp]
+\centering
+
+\begin{tikzpicture}[font=\fontsize{10}{12}\selectfont,box/.style={draw,align=center,minimum height=.85cm,text width=3.25cm},arr/.style={-{Stealth},thick}]
+\node[box] (S) at (0,0) {Envolvente suprema\\Tier 0};
+\node[box,text width=4cm] (W) at (0,-1.65) {Mundo principal\\Tier 1};
+\node[box] (A) at (-3,-3.3) {Módulo A\\Tier 1 · generación 0};
+\node[box] (B) at (3,-3.3) {Módulo B\\Tier 1 · generación 0};
+\node[box] (H) at (3,-5.3) {Hija regional H\\Tier 1 · generación 1};
+\node[box] (WA) at (-3,-5.3) {Mundo interior de A\\Tier 2};
+\node[box,text width=2.3cm] (A1) at (-4.4,-7.2) {Submódulo A1\\Tier 2};
+\node[box,text width=2.3cm] (A2) at (-1.5,-7.2) {Submódulo A2\\Tier 2};
+\draw[arr,dashed] (S)--node[right]{envuelve} (W);
+\draw[arr,dashed] (W)--(A);
+\draw[arr,dashed] (W)--(B);
+\draw[arr] (A.south east)--node[above,sloped]{progenitura} (H.north west);
+\draw[arr] (B)--(H);
+\draw[arr,dashed] (A)--node[left]{envuelve} (WA);
+\draw[arr,dashed] (WA)--(A1);
+\draw[arr,dashed] (WA)--(A2);
+\draw[thick] (-5.6,-8.3)--(-4.9,-8.3) node[right]{progenitura geométrica};
+\draw[thick,dashed] (.5,-8.3)--(1.2,-8.3) node[right]{organización de mundos};
+\end{tikzpicture}
+\caption{Tier y generación describen relaciones distintas. H mantiene el Tier de A y B; desplegar el mundo de A sí introduce el Tier siguiente. Los trazos distinguen la genealogía de la organización contextual. Redibujo del diagrama original de la sección 4.7; la pertenencia de H al mundo principal se expresa en su rótulo.}
+\label{fig:jerarquia}
+\end{figure}
+\FloatBarrier
+
+Este diagrama combina relaciones de tipos diferentes únicamente para ilustrar su coexistencia. Una implementación debe almacenarlas como estructuras distintas.
+
+\section{5. Genealogía y relaciones estructurales}\label{genealoguxeda-y-relaciones-estructurales}
+
+\subsection{5.1. Relación de progenitura}\label{relaciuxf3n-de-progenitura}
+
+Para cada hija regional H existe un conjunto de progenitoras \(P(H)\) con al menos dos elementos, cuando H procede de una intersección:
+
+\[
+P(H)=\{M_{i_1},\ldots,M_{i_k}\},\qquad k\ge2.
+\]
+
+\textbf{{[}A{]}} La progenitura no equivale a una relación activa de comunicación. Una hija puede tener tres progenitoras aunque solo dos la utilicen actualmente.
+
+\subsection{5.2. Multiparentalidad e intersecciones comunes}\label{multiparentalidad-e-intersecciones-comunes}
+
+Tres o más progenitoras pueden compartir una hija \textbf{solo si existe una región común} donde quepa una bola de radio positivo. No basta con que todas las parejas de progenitoras se intersecten. El registro \(P(H)\) es una relación de orden superior; no debe perderse al sustituirla únicamente por aristas binarias.
+
+\subsection{5.3. Genealogía inmutable y comunicación mutable}\label{genealoguxeda-inmutable-y-comunicaciuxf3n-mutable}
+
+El nacimiento de H añade una relación histórica estable. Desactivar \(A\leftrightarrow H\) no borra \(A\in P(H)\). De igual manera, una esfera en el volumen de A por contención no se convierte retrospectivamente en hija genética de A si no fue generada mediante esa operación.
+
+\subsection{5.4. Prohibición arquitectónica de progenitura con un ancestro directo}\label{prohibiciuxf3n-arquitectuxf3nica-de-progenitura-con-un-ancestro-directo}
+
+\textbf{{[}A, formulación de diseño{]}} Una esfera hija regional no debe producir una nueva hija regional tomando como coprogenitora a una de sus propias antecesoras directas, porque esa construcción mezcla una relación de herencia existente con una nueva relación generativa que Trinity quiere distinguir. La prohibición es \textbf{arquitectónica}, no un teorema que declare geométricamente imposible toda intersección de una bola con su contenedora.
+
+En la implementación propuesta, la generación regional requiere progenitoras \textbf{pares de un mismo mundo y Tier}, sin relación ancestro-descendiente entre sí. Las interacciones computacionales entre madre e hija \textbf{sí} están permitidas, pero no crean nuevas progenituras regionales de ese par.
+
+\subsection{5.5. Consistencia de la ascendencia}\label{consistencia-de-la-ascendencia}
+
+La relación de nacimiento se orienta desde progenitoras hacia hijas. Se prohíbe crear retroactivamente una arista que haga a un módulo ancestro de sí mismo. Los identificadores y eventos de creación permiten comprobar aciclicidad. La genealogía múltiple forma, por tanto, un grafo dirigido acíclico de generación (y puede representarse mediante hiperaristas dirigidas para conservar grupos de progenitoras).
+
+\subsection{5.6. Distinción de relaciones}\label{distinciuxf3n-de-relaciones}
+
+\begingroup\fontsize{10}{12.5}\selectfont
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2200}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2300}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2300}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3200}}@{}}
+\caption{Relaciones estructurales y operativas}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Relación}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Condición}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Cambia durante el cálculo}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Lectura}
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\caption*{\textbf{\tablename~\thetable\ (continuación)}}\\
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Relación}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Condición}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Cambia durante el cálculo}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Lectura}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Intersección & Geometría de las bolas & No & Pueden compartir región espacial \\
+Progenitura & Evento de generación & No & Participaron en el nacimiento de H \\
+Pertenencia a mundo & Registro organizativo & {[}D{]} No en v0.1 & Actúa en un contexto concreto \\
+Envolvencia & Responsabilidad de mundo & No en v0.1 & Administra una estructura interior \\
+Comunicación activa & Política y autorización & Sí & Intercambio operativo actual \\
+Delegación de tarea & Contrato de ejecución & Sí & Responsable de un trabajo particular \\
+\end{longtable}\endgroup
+
+\EditorialPart{II}{Dinámica y comunicación computacional}\label{parte-ii-dinuxe1mica-y-comunicaciuxf3n-computacional}
+
+\section{6. Estados regionales y coordinación por intersecciones}\label{estados-regionales-y-coordinaciuxf3n-por-intersecciones}
+
+\subsection{6.1. Función de una hija regional}\label{funciuxf3n-de-una-hija-regional}
+
+Una hija regional H existe geométricamente dentro de la intersección de sus progenitoras. En el plano computacional puede actuar como \textbf{coordinadora de una relación local}: recibir resultados parciales, solicitar aclaraciones, combinar estados, ejecutar comprobaciones, mediar desacuerdos o sostener cooperación repetida. El operador concreto no está fijado por la geometría.
+
+\subsection{6.2. El estado regional no es global}\label{el-estado-regional-no-es-global}
+
+Sea \(P(H)=\{A,B,C\}\). La memoria o estado \(z_H\) caracteriza el ámbito que H coordina; no contiene necesariamente todo lo que ocurre dentro de los mundos particulares de A, B y C. Una expresión general es:
+
+\[
+z_H(t+1)=F_H\bigl(z_H(t),m_{A\to H},m_{B\to H},m_{C\to H}\bigr).
+\]
+
+Los mensajes pueden ser omitidos o estar ausentes si uno de los participantes no desea cooperar. La regla \(F_H\) debe soportar conjuntos cambiantes de participantes; su definición específica es \textbf{{[}D{]}}.
+
+\subsection{6.3. Una relación regional no es propiedad exclusiva de una progenitora}\label{una-relaciuxf3n-regional-no-es-propiedad-exclusiva-de-una-progenitora}
+
+H es un módulo independiente con identidad propia y genealogía multiparental. Si A deja de usar H, B y C pueden continuar colaborando. El estado regional no se destruye automáticamente por la retirada de un participante; las políticas de limpieza, expiración de datos o reactivación se discutirán por separado.
+
+\subsection{6.4. Comportamientos admitidos}\label{comportamientos-admitidos}
+
+La arquitectura admite como \textbf{clases de comportamiento}, no como mecanismos obligatorios, la consulta puntual, transferencia de mensajes, estado compartido, combinación de resultados, coordinación persistente, selección de participantes y ponderación de interacciones. Una misma H puede aplicar protocolos diferentes a distintas tareas siempre que no viole las invariantes de seguridad y pertenencia.
+
+\subsection{6.5. Coordinación entre más de dos progenitoras}\label{coordinaciuxf3n-entre-muxe1s-de-dos-progenitoras}
+
+Una hija H con progenitoras A, B y C puede efectuar una operación genuinamente ternaria sobre sus contribuciones. No debe asumirse que tres mensajes binarios equivalen a una relación triple: el operador de H puede depender del conjunto de participantes y de la región común \(B_A\cap B_B\cap B_C\).
+
+\subsection{6.6. La comunicación no nace automáticamente con la geometría}\label{la-comunicaciuxf3n-no-nace-automuxe1ticamente-con-la-geometruxeda}
+
+Aunque H sea hija de A y B, se requieren \textbf{permisos, activación o acuerdo de cooperación} según un protocolo. El nacimiento registra que H es geométricamente admisible y que puede servir de coordinadora; no declara que A y B deban compartir información privada de inmediato.
+
+\section{7. Sistema de comunicación inteligente}\label{sistema-de-comunicaciuxf3n-inteligente}
+
+\subsection{7.1. Principio de doble circulación}\label{principio-de-doble-circulaciuxf3n}
+
+En Trinity hay dos recorridos conceptualmente distintos:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Circulación intramundo:} módulos del mismo Tier colaboran a través de hijas regionales de su mundo; pueden intercambiar resultados parciales, revisar decisiones o volver a trabajar.
+\item
+  \textbf{Circulación entre mundos:} una esfera madre delega tareas a su subsistema interior y recibe de este un resultado consolidado; el módulo resultante puede usarlo horizontalmente antes de reportar a la envolvente que lo contiene.
+\end{itemize}
+
+\textbf{{[}A{]}} Un resultado interior de A \textbf{no} asciende automáticamente a la madre de A. Primero puede ser compartido con B, por medio de una hija regional H, para satisfacer una tarea conjunta del Tier. La envolvente superior recibe la solución correspondiente cuando se satisface el contrato del mundo.
+
+\subsection{7.2. Regla de paso entre mundos}\label{regla-de-paso-entre-mundos}
+
+La interfaz natural entre un mundo y su exterior es la esfera que lo envuelve. Por ello, un módulo de Tier 100 no necesita comunicar cada interacción a Tier 1: resuelve su operación en su mundo, coopera con sus pares por hijas regionales y entrega su resultado a la madre inmediata conforme al contrato vigente. El proceso recursivo continúa según las necesidades de los mundos superiores.
+
+\textbf{{[}P{]}} La implementación de referencia \textbf{prohíbe saltos directos de resultados entre Tiers distantes}, salvo que más adelante se apruebe una excepción explícita. Esta decisión preserva la cadena de responsabilidad sin impedir que un subsistema use comunicaciones internas concurrentes.
+
+\subsection{7.3. Principio de mediación regional}\label{principio-de-mediaciuxf3n-regional}
+
+\textbf{{[}A{]}} La forma ordinaria de cooperación entre pares de un mismo mundo utiliza una hija regional admisible. A no tiene que transmitir directamente a B todos sus estados: puede depositar o enviar una contribución a H; H la coordina con las contribuciones de B y produce resultados según su protocolo.
+
+Si no existe intersección geométrica admisible entre A y B, la versión base no crea una hija regional ficticia. \textbf{{[}D{]}} Se investigará si la cooperación debe realizarse por una cadena de hijas regionales preexistentes, mediante una solicitud a la madre envolvente o si tal cooperación queda fuera de alcance.
+
+\Needspace{14\baselineskip}
+\subsection{7.4. Tipos lógicos de mensaje {[}P{]}}\label{tipos-luxf3gicos-de-mensaje-p}
+
+\begingroup\fontsize{10}{12.5}\selectfont
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2200}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2300}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2300}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3200}}@{}}
+\caption{Tipos lógicos de mensaje propuestos}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Tipo}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Emisor habitual}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Destinatario}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Significado}
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\caption*{\textbf{\tablename~\thetable\ (continuación)}}\\
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Tipo}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Emisor habitual}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Destinatario}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Significado}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{TASK\_ASSIGN} & Madre envolvente & Módulo de su mundo & Asigna objetivo, límites y criterio de salida \\
+\texttt{WORK\_REQUEST} & Módulo & Su coordinadora regional o su mundo interior & Solicita colaboración o procesamiento \\
+\texttt{CONTRIBUTION} & Módulo participante & Hija regional & Entrega un resultado parcial \\
+\texttt{REGIONAL\_RESULT} & Hija regional & Participantes autorizados & Informa combinación, decisión o discrepancia \\
+\texttt{LOCAL\_RESULT} & Mundo interior & Su esfera envolvente & Entrega salida consolidada del subproblema \\
+\texttt{WORLD\_RESULT} & Esfera de un mundo & Su madre envolvente & Comunica resultado tras cooperación requerida \\
+\texttt{PROGRESS} & Módulo o coordinadora & Responsable inmediato & Señala avance sin exponer todo el detalle \\
+\texttt{RESOURCE\_REQUEST} & Módulo & Gestor de su mundo & Solicita capacidad adicional \\
+\texttt{UNSUBSCRIBE} & Participante & Hija regional & Suspende relación operativa propia \\
+\texttt{ERROR} & Módulo o coordinadora & Responsable inmediato & Reporta excepción que no pudo resolver \\
+\texttt{CANCEL} & Responsable autorizado & Ejecutor & Retira o modifica un trabajo pendiente \\
+\end{longtable}\endgroup
+
+\subsection{7.5. Contrato mínimo de mensaje {[}P{]}}\label{contrato-muxednimo-de-mensaje-p}
+
+\begin{verbatim}
+Message {
+  message_id       : identificador único
+  task_id          : identificador de tarea
+  world_id         : ámbito autorizado
+  sender_id        : emisor
+  receiver_id      : destinatario
+  kind             : tipo de mensaje
+  payload          : datos tipados
+  created_at       : orden lógico o marca temporal
+  correlation_id   : solicitud o secuencia originaria
+  revision         : versión del estado que describe
+}
+\end{verbatim}
+
+La deduplicación se basa en \texttt{message\_id}; \texttt{correlation\_id} permite reunir contribuciones que pertenecen a una misma operación. La firma, cifrado, caducidad y permisos completos están fuera del núcleo matemático, pero una implementación distribuida deberá definirlos.
+
+\subsection{7.6. Políticas de comunicación}\label{poluxedticas-de-comunicaciuxf3n}
+
+Las conexiones operativas pueden ser: \textbf{puntuales} (petición-respuesta), \textbf{persistentes} (cooperación recurrente), \textbf{condicionadas} (activas si una condición se cumple) o \textbf{suspendidas}. Sus pesos pueden indicar prioridad, capacidad, relevancia o puntuación de selección. No debe emplearse la palabra «confianza» como significado universal de un peso sin definir qué probabilidad o estimador representa.
+
+\subsection{7.7. Orden, concurrencia y consistencia}\label{orden-concurrencia-y-consistencia}
+
+Se admite paralelismo de procesamiento entre módulos. Para que el resultado sea reproducible es necesario determinar qué mensajes corresponden a qué revisión del estado y cómo se resuelven actualizaciones simultáneas. \textbf{{[}P{]}} Cada coordinadora regional mantiene un orden lógico de aceptación de contribuciones dentro de una tarea; cada mensaje lleva identificación y versión. No se impone que todos los mundos avancen al mismo ritmo ni se presume sincronía universal.
+
+\subsection{7.8. Ejemplo esencial: A, B y H}\label{ejemplo-esencial-a-b-y-h}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  La madre P asigna a A y B subproblemas relacionados.
+\item
+  A resuelve internamente su parte y recibe el resultado de su mundo Tier siguiente.
+\item
+  B realiza su propio cálculo interior.
+\item
+  A y B envían contribuciones a H, hija regional del mismo Tier.
+\item
+  H integra, compara o redistribuye resultados; puede solicitar revisiones adicionales.
+\item
+  A y B consolidan su cooperación; solo entonces comunican a P aquello que estipula el contrato de la tarea.
+\item
+  P integra el resultado con los restantes módulos de su mundo; si P es la envolvente suprema, presenta la salida final.
+\end{enumerate}
+
+El paso 4 \textbf{no} obliga a una única ronda; pueden existir múltiples iteraciones o varias hijas regionales coordinando diferentes relaciones.
+
+\section{8. Autonomía y encapsulamiento de los subsistemas}\label{autonomuxeda-y-encapsulamiento-de-los-subsistemas}
+
+\subsection{8.1. Un mundo como unidad autónoma de trabajo}\label{un-mundo-como-unidad-autuxf3noma-de-trabajo}
+
+Un mundo \(\mathcal W(A)\) recibe metas y recursos a través de A. Sus miembros pueden distribuir trabajo, colaborar, detectar errores y resolver dificultades localmente. No necesitan exponer a la madre superior cada cálculo, cada actualización vectorial o cada mensaje entre módulos internos.
+
+\subsection{8.2. Contrato de frontera}\label{contrato-de-frontera}
+
+Cada mundo debe ofrecer una interfaz que acepte una tarea \(P_A\) y produzca un resultado \(R_A\), una indicación de fallo o un estado de progreso:
+
+\[
+\mathcal W(A): (P_A,\text{recursos},\text{restricciones})
+\longmapsto (R_A,\text{estado de conclusión}).
+\]
+
+Esta notación representa una interfaz; no implica que el mundo sea una función pura ni que sus estados internos se reinicien entre invocaciones.
+
+\subsection{8.3. Estado interior y representación exterior}\label{estado-interior-y-representaciuxf3n-exterior}
+
+Es útil distinguir \(h_A^{\mathrm{ext}}\), el estado de A como participante en su mundo superior, y \(G_A^{\mathrm{int}}\), el estado agregado del mundo que administra. Una función \(\Phi_A\) puede traducir resultados interiores a una representación exterior:
+
+\[
+h_A^{\mathrm{ext},+}=\Phi_A\bigl(h_A^{\mathrm{ext}},G_A^{\mathrm{int}},R_{\mathcal W(A)}\bigr).
+\]
+
+\textbf{{[}P{]}} La conversión puede filtrar detalles y conservar únicamente lo necesario para las tareas activas. No se asume una obligación de replicar todo el estado interior fuera de A.
+
+\subsection{8.4. Responsabilidad y autonomía}\label{responsabilidad-y-autonomuxeda}
+
+La autonomía no elimina las obligaciones. A sigue siendo responsable de cumplir la tarea que recibió o notificar una imposibilidad. Los módulos interiores pueden tomar decisiones locales dentro de los límites que A les asignó; no adquieren acceso directo al ámbito de la envolvente suprema.
+
+\subsection{8.5. Privacidad de estado, coste y límites}\label{privacidad-de-estado-coste-y-luxedmites}
+
+El encapsulamiento reduce comunicaciones, pero puede ocultar errores si no existen mecanismos de auditoría o verificación. \textbf{{[}P{]}} Los resultados deben poder acompañarse de evidencias de corrección o métricas de residuo cuando el problema lo permita. La madre superior puede solicitar una revisión sin requerir necesariamente la traza completa de todas las interacciones.
+
+\section{9. Ciclo de vida de las tareas y cooperación intranivel}\label{ciclo-de-vida-de-las-tareas-y-cooperaciuxf3n-intranivel}
+
+\subsection{9.1. Una tarea es un contrato, no solo un dato}\label{una-tarea-es-un-contrato-no-solo-un-dato}
+
+Sea \(T=(\mathrm{id},P,\mathcal I,\mathcal O,\kappa,\mathcal B)\), donde \(P\) es el problema, \(\mathcal I\) la entrada, \(\mathcal O\) el tipo de salida esperado, \(\kappa\) el criterio de conclusión y \(\mathcal B\) el presupuesto o límites de ejecución. El contrato define \textbf{qué resultado se solicita} y \textbf{cómo reconocer que puede declararse terminado}, sin prescribir una única estrategia de cálculo.
+
+Una esfera madre puede asignar subtareas a su mundo interior. Los módulos de este mundo pueden crear o utilizar coordinadoras regionales, buscar resultados, resolver conflictos y solicitar nuevas generaciones. La tarea de la madre solo se considera satisfecha cuando se cumple su criterio, no cuando algún descendiente anuncia unilateralmente éxito.
+
+\Needspace{34\baselineskip}
+\subsection{9.2. Secuencia normal del trabajo}\label{secuencia-normal-del-trabajo}
+
+\begin{figure}[!htbp]
+\centering
+
+\begin{tikzpicture}[x=1cm,y=1cm,font=\fontsize{9}{11.5}\selectfont,>=Stealth]
+\foreach \x/\s in {0/P,2.5/A,5/{\(\mathcal W(A)\)},7.5/H,10/B,12.5/{\(\mathcal W(B)\)}}{
+\node[draw,minimum width=1.3cm,minimum height=.65cm] at (\x,0) {\s};
+\draw[dashed] (\x,-.35)--(\x,-10.4);
+}
+\draw[->] (0,-.9)--node[above]{\texttt{TASK\_ASSIGN} A} (2.5,-.9);
+\draw[->] (0,-1.6)--node[above]{\texttt{TASK\_ASSIGN} B} (10,-1.6);
+\draw[->] (2.5,-2.3)--node[above]{delega} (5,-2.3);
+\draw[->] (10,-2.3)--node[above]{delega} (12.5,-2.3);
+\node[fill=white] at (6.25,-2.9) {Cálculos interiores independientes y concurrentes};
+\draw[->,dashed] (5,-3.6)--node[above]{\texttt{LOCAL\_RESULT}} (2.5,-3.6);
+\draw[->,dashed] (12.5,-3.6)--node[above]{\texttt{LOCAL\_RESULT}} (10,-3.6);
+\draw[->] (2.5,-4.4)--node[above]{\texttt{CONTRIBUTION} A} (7.5,-4.4);
+\draw[->] (10,-5.1)--node[above]{contribución B} (7.5,-5.1);
+\draw[->,dashed] (7.5,-5.9)--node[above]{\texttt{REGIONAL\_RESULT}} (2.5,-5.9);
+\draw[->,dashed] (7.5,-6.6)--node[above]{resultado regional} (10,-6.6);
+\node[draw,fill=white,text width=8cm,align=center,inner sep=5pt] at (6.25,-7.4) {Revisiones opcionales o cooperación reiterada};
+\draw[->,dashed] (2.5,-8.3)--node[above]{\texttt{WORLD\_RESULT} A} (0,-8.3);
+\draw[->,dashed] (10,-9)--node[above]{\texttt{WORLD\_RESULT} B} (0,-9);
+\node[draw,fill=white,align=center,text width=4cm] at (1.9,-10) {P evalúa el criterio global};
+\end{tikzpicture}
+\caption{Camino operacional válido: delegación interior, cooperación regional y reporte consolidado. Los dos cálculos interiores pueden concurrir; su posición en el dibujo no impone un reloj global. Las flechas discontinuas indican retornos de resultados. Redibujo de la secuencia original de la sección 9.2.}
+\label{fig:secuencia}
+\end{figure}
+\FloatBarrier
+
+El diagrama es un \textbf{camino válido}, no una secuencia obligatoria con dos reportes finales separados. Según el contrato, P puede requerir un resultado conjunto producido por H, por A o por un conjunto de participantes. En todos los casos, P no necesita recibir por defecto las operaciones internas de WA y WB.
+
+\subsection{9.3. Estados propuestos de la tarea {[}P{]}}\label{estados-propuestos-de-la-tarea-p}
+
+\begingroup\fontsize{10}{12.5}\selectfont
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2700}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3400}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3900}}@{}}
+\caption{Estados propuestos de una tarea}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Estado}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Interpretación}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Transiciones normales}
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\caption*{\textbf{\tablename~\thetable\ (continuación)}}\\
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Estado}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Interpretación}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Transiciones normales}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{CREATED} & Contrato registrado & \texttt{ASSIGNED}, \texttt{CANCELLED} \\
+\texttt{ASSIGNED} & Responsable designado & \texttt{RUNNING}, \texttt{CANCELLED} \\
+\texttt{RUNNING} & Cálculo o cooperación activa & \texttt{WAITING}, \texttt{VALIDATING}, \texttt{FAILED} \\
+\texttt{WAITING} & Espera datos o recursos identificables & \texttt{RUNNING}, \texttt{FAILED}, \texttt{CANCELLED} \\
+\texttt{VALIDATING} & Se revisa el criterio de conclusión & \texttt{COMPLETED}, \texttt{RUNNING}, \texttt{FAILED} \\
+\texttt{COMPLETED} & Contrato satisfecho & Estado terminal de esta tarea \\
+\texttt{FAILED} & No logró satisfacerse bajo límites actuales & Reintento nuevo o escalamiento \\
+\texttt{CANCELLED} & Responsabilidad retirada válidamente & Estado terminal de esta tarea \\
+\end{longtable}\endgroup
+
+El módulo puede tener varias tareas simultáneas, cada una con estado independiente. La condición de \texttt{COMPLETED} no elimina su esfera ni lo desconecta automáticamente de sus hijas regionales.
+
+La figura \ref{fig:tarea} reúne las transiciones de la tabla anterior.
+
+\begin{figure}[!htbp]
+\centering
+
+\begin{tikzpicture}[font=\fontsize{9.5}{12}\selectfont,b/.style={draw,minimum width=2.4cm,minimum height=.7cm},a/.style={-{Stealth},thick}]
+\node[b] (c) at (0,0) {\texttt{CREATED}};
+\node[b] (a) at (4,0) {\texttt{ASSIGNED}};
+\node[b] (r) at (8,0) {\texttt{RUNNING}};
+\node[b] (w) at (8,-2) {\texttt{WAITING}};
+\node[b] (v) at (4,-2) {\texttt{VALIDATING}};
+\node[b,line width=1pt] (done) at (0,-2) {\texttt{COMPLETED}};
+\node[b,line width=1pt] (cancel) at (0,-4.4) {\texttt{CANCELLED}};
+\node[b,line width=1pt] (fail) at (8,-4.4) {\texttt{FAILED}};
+\draw[a] (c)--(a); \draw[a] (a)--(r);
+\draw[a] (r.south west)--(v.north east);
+\draw[a] (v.north east) .. controls (5.7,1.1) and (8,1.1) .. node[pos=.65,above]{revisión} (r.north);
+\draw[a] (v)--node[above]{$\kappa_T=1$} (done);
+\draw[a] (r.east) to[bend left=25] (w.east);
+\draw[a] (w.north) to[bend left=25] (r.south);
+\draw[a] (r.east) -- ++(.7,0) |- (fail.east);
+\draw[a] (w)--(fail);
+\draw[a] (v.south)--(fail.north west);
+\draw[a] (c.west)--++(-.6,0)|-(cancel.west);
+\draw[a] (a.south west)--(cancel.north east);
+\draw[a] (w.south west)--(cancel.east);
+\end{tikzpicture}
+\caption{Estados de una tarea según la tabla de la sección 9.3. Se dibujan las transiciones allí enumeradas; los nodos de contorno grueso son terminales para esta tarea. La validación fallida puede devolver al cálculo o conducir a fallo. Elaboración para esta edición; no añade transiciones normativas.}
+\label{fig:tarea}
+\end{figure}
+\FloatBarrier
+
+\subsection{9.4. Cooperación después de un cálculo interior terminado}\label{cooperaciuxf3n-despuuxe9s-de-un-cuxe1lculo-interior-terminado}
+
+\textbf{{[}A{]}} Que \(\mathcal W(A)\) produzca \(R_A\) no implica que la tarea de A en el mundo superior haya terminado. A puede necesitar \(R_B\) o una transformación coordinada por H. A no «reporta de inmediato a mamá» salvo que su contrato no requiera más cooperación.
+
+Es útil diferenciar:
+
+\[
+R_A^{\mathrm{interior}} \neq R_A^{\mathrm{mundo\ superior}}\quad\text{en general}.
+\]
+
+El primero proviene del subsistema de A; el segundo constituye la contribución que A puede declarar después de colaborar en su mundo actual. Pueden coincidir, pero no son idénticos por definición.
+
+\subsection{9.5. Delegación profunda}\label{delegaciuxf3n-profunda}
+
+Si un módulo de Tier 4 abre trabajo hasta Tier 100, los mundos intermedios no desaparecen. Cada esfera madre conserva el contrato de su mundo y es responsable de consolidar o escalar resultados; no existe una obligación de informar operaciones elementales a Tier 1. Esto no promete coste de comunicación \(O(1)\): la longitud de la cadena de responsabilidad y la cantidad de mensajes reales deben medirse.
+
+\subsection{9.6. Ejemplo mínimo: 1 + 1}\label{ejemplo-muxednimo-1-1}
+
+Dos módulos A y B tienen, para una tarea ilustrativa, estados \(h_A=1\) y \(h_B=1\). Una hija regional H recibe ambos valores, aplica el operador de prueba \(F_H(a,b)=a+b\) y devuelve 2. \textbf{Este ejemplo valida mensajería y agregación}, no demuestra que H haya aprendido a sumar ni justifica crear tres módulos para esa operación. Su valor es ofrecer un caso trazable y verificable del circuito de cooperación.
+
+\section{10. Finalización, validación y propagación de resultados}\label{finalizaciuxf3n-validaciuxf3n-y-propagaciuxf3n-de-resultados}
+
+\subsection{10.1. El criterio pertenece a la tarea}\label{el-criterio-pertenece-a-la-tarea}
+
+No existe una regla universal de «esperar siempre a todas las esferas». Una madre puede necesitar las dieciséis contribuciones, un subconjunto suficiente, una verificación matemática o una respuesta aceptable bajo límites explícitos. El criterio \(\kappa_T\) determina cuándo la tarea puede pasar a \texttt{COMPLETED}:
+
+\[
+\operatorname{complete}_T(\mathbf R,\mathcal E,\mathcal B)=
+\begin{cases}
+1 & \text{si se satisfacen los requisitos del contrato},\\
+0 & \text{en otro caso}.
+\end{cases}
+\]
+
+\(\mathbf R\) representa resultados requeridos, \(\mathcal E\) evidencias o residuos y \(\mathcal B\) condiciones de ejecución. El operador es \textbf{{[}D{]}} en su forma general y debe definirse para cada clase de tarea.
+
+\subsection{10.2. Tres clases de salida}\label{tres-clases-de-salida}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Contribución local:} propuesta o cálculo producido por una unidad interna.
+\item
+  \textbf{Resultado regional:} información coordinada por una hija H entre participantes de su mundo.
+\item
+  \textbf{Resultado consolidado del mundo:} conclusión que la envolvente del mundo puede entregar a su propia madre.
+\end{enumerate}
+
+Estos niveles no deben interpretarse como tamaños de datos necesariamente crecientes: un resultado consolidado puede ser mucho más pequeño que las evidencias parciales que lo sustentan.
+
+\subsection{10.3. Contrato de salida {[}P{]}}\label{contrato-de-salida-p}
+
+\begin{verbatim}
+Result {
+  task_id          : identificador de tarea
+  producer_id      : entidad responsable
+  value            : respuesta / resultado
+  status           : complete | partial | failed | cancelled
+  validation       : criterio usado y evidencia disponible
+  dependencies     : referencias a resultados previos requeridos
+  revision         : versión reproducible del resultado
+}
+\end{verbatim}
+
+El informe puede contener un residuo verificable, una prueba formal o un certificado compacto cuando sea posible. Una puntuación heurística de confianza, si existe, no sustituye a una validación objetiva.
+
+\subsection{10.4. Consolidador del mundo}\label{consolidador-del-mundo}
+
+Definimos un operador de consolidación dependiente del problema:
+
+\[
+R_{\mathcal W(A)}=\mathcal A_A\bigl(\{R_i\},\{R_H\},T_A\bigr).
+\]
+
+El operador puede componer soluciones, resolver dependencias, validar consistencia o seleccionar una respuesta suficientemente buena. No se fija como suma, promedio o voto universal. Si no cumple \(\kappa_{T_A}\), el mundo permanece en trabajo, solicita revisión o comunica fallo.
+
+\subsection{10.5. Rol de la envolvente suprema}\label{rol-de-la-envolvente-suprema}
+
+\textbf{{[}A{]}} La envolvente suprema es la entidad responsable de presentar la salida final del problema. No necesita ejecutar cada operación ni guardar todos los mensajes internos. Su salida depende del cumplimiento del contrato global, no de que el último mensaje de un descendiente contenga por sí mismo «toda la solución».
+
+\subsection{10.6. Evidencias y trazabilidad}\label{evidencias-y-trazabilidad}
+
+\textbf{{[}P{]}} Cada resultado debe conservar referencias a sus dependencias relevantes y un identificador de versión, de modo que pueda verificarse sin publicar automáticamente toda la traza interior. Una eventual política de auditoría puede permitir solicitar detalles bajo autorización del responsable del mundo.
+
+\EditorialPart{III}{Crecimiento adaptativo y casos especiales}\label{parte-iii-crecimiento-adaptativo-y-casos-especiales}
+
+\section{11. Crecimiento recursivo inteligente}\label{crecimiento-recursivo-inteligente}
+
+\subsection{11.1. Crecer no significa activar toda la geometría}\label{crecer-no-significa-activar-toda-la-geometruxeda}
+
+\textbf{{[}A{]}} Los módulos pueden solicitar capacidad adicional, pero Trinity no instancia o activa obligatoriamente todas las esferas concebibles. Se diferencian:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Configuración geométrica admisible:} objetos que \emph{podrían} construirse a partir de reglas dadas.
+\item
+  \textbf{Estructura instanciada:} objetos efectivamente creados con identidad y geometría registradas.
+\item
+  \textbf{Conjunto activo:} objetos que realizan trabajo computacional en un momento determinado.
+\end{itemize}
+
+La cantidad de módulos activos puede ser muy inferior a la de módulos existentes; el conjunto instanciado, a su vez, puede ser mucho menor que el conjunto potencialmente construible.
+
+La figura \ref{fig:activacion} distingue estos tres ámbitos.
+
+\begin{figure}[!htbp]
+\centering
+
+\begin{tikzpicture}[font=\fontsize{10}{12}\selectfont]
+\draw[thick] (0,0) rectangle (12.8,4.3);
+\node[anchor=north west] at (.2,4.1) {Configuración geométrica admisible};
+\draw[thick] (.5,.5) rectangle (9,3.35);
+\node[anchor=north west] at (.7,3.2) {Estructura instanciada};
+\draw[very thick] (1,1) rectangle (5.7,2.5);
+\node at (3.35,1.75) {Conjunto activo en $t$};
+\node[align=center] at (10.8,1.8) {Posibles\\nacimientos};
+\node[align=center] at (7.3,1.65) {Módulos\\inactivos};
+\end{tikzpicture}
+\caption{Tres ámbitos del crecimiento selectivo. El diagrama expresa inclusión de conjuntos y no una envolvente espacial: activo implica instanciado, e instanciado implica admisible. Las áreas no representan cantidades ni costes. Elaboración a partir de la sección 11.1.}
+\label{fig:activacion}
+\end{figure}
+\FloatBarrier
+
+\subsection{11.2. Dos acciones de expansión, con distinta semántica}\label{dos-acciones-de-expansiuxf3n-con-distinta-semuxe1ntica}
+
+\textbf{Generar una hija regional.} Partiendo de dos o más progenitoras compatibles del mismo mundo y Tier, se calcula una bola interior de su intersección. Se registra progenitura múltiple y pertenencia al contexto de cooperación.
+
+\textbf{Desplegar un mundo interior.} Una esfera madre instancia o activa una colección de módulos de Tier siguiente, toda ella geométricamente contenida en la madre. Este proceso puede usar una semilla recursiva semejante a la configuración original, pero \textbf{{[}D{]}} su regla de selección, colocación y escala debe definirse y verificarse separadamente.
+
+No se interpreta como crecimiento permitido el desplazamiento de esferas existentes, el cambio de sus radios o la expansión fuera de la región que autoriza el nacimiento.
+
+\subsection{11.3. Política de decisión {[}P{]}}\label{poluxedtica-de-decisiuxf3n-p}
+
+Una petición de crecimiento incluye un motivo operativo (falta de capacidad, subproblema no resuelto, necesidad de coordinación), un contexto de mundo, candidatos de progenitoras y un presupuesto disponible. El gestor del mundo comprueba:
+
+\[
+\operatorname{crear}(H)=
+\operatorname{solicitado}(H)
+\land\operatorname{admisibleGeo}(H)
+\land\operatorname{compatibleContexto}(H)
+\land\operatorname{presupuestoDisponible}(H).
+\]
+
+Puede elegirse primero reutilizar una esfera existente; la prioridad entre reutilización y nacimiento es una política \textbf{{[}D{]}}. Ningún parámetro de coste inventado debe presentarse como aprendizaje demostrado.
+
+\subsection{11.4. Crecimiento profundamente recursivo}\label{crecimiento-profundamente-recursivo}
+
+Sea \(b_d\) el número de módulos instanciados en una rama a profundidad \(d\). El coste potencial se multiplica si todos los módulos generan el mismo número de descendientes. Por ello, cada mundo debe admitir decisiones locales de no crecer, suspender trabajo o reutilizar capacidad. La recursión matemática puede estudiarse sin cota teórica, mientras que toda ejecución física tendrá memoria, tiempo y profundidad finitos.
+
+\subsection{11.5. Invariante de interioridad}\label{invariante-de-interioridad}
+
+Una nueva hija regional H debe satisfacer \(B_H\subseteq\bigcap_{i\in P(H)}B_i\). Si H forma parte de un mundo interior \(\mathcal W(A)\), además debe permanecer dentro de su envolvente A. Estas inclusiones pueden verificarse mediante desigualdades de distancia y radio; no son decisiones que deba aprender libremente un módulo.
+
+\subsection{11.6. Gestión de solicitudes concurrentes}\label{gestiuxf3n-de-solicitudes-concurrentes}
+
+Si A y B solicitan crear una hija regional a partir de las mismas progenitoras, podrían estar solicitando la misma entidad lógica. \textbf{{[}P{]}} El gestor utiliza una clave de intención \texttt{(world\_id,\ conjunto\_\allowbreak ordenado\_\allowbreak de\_\allowbreak progenitoras,\ finalidad,\ generación)} para detectar duplicados antes de crear nuevos módulos. \textbf{{[}D{]}} No se fija todavía si una misma intersección puede alojar varias hijas diferenciadas para distintas tareas; geométricamente es posible en algunos casos, pero requiere políticas adicionales.
+
+\subsection{11.7. Límites de crecimiento {[}P{]}}\label{luxedmites-de-crecimiento-p}
+
+Los presupuestos pueden incluir número máximo de módulos activos, profundidad recursiva de implementación, límite de memoria, tiempo, mensajes pendientes y consumo de energía. Esos valores deben registrarse por mundo y propagarse con las tareas. La arquitectura admite que una tarea falle o escale si los recursos son insuficientes; no promete crecimiento ilimitado físicamente.
+
+\section{12. Evolución de las relaciones computacionales}\label{evoluciuxf3n-de-las-relaciones-computacionales}
+
+\subsection{12.1. Relaciones independientes de la genealogía}\label{relaciones-independientes-de-la-genealoguxeda}
+
+Sea \(P(H)=\{A,B,C\}\). Aunque A deje de participar, la hija H conserva su geometría y el registro genealógico completo. La red activa puede contener \((B,H)\) y \((C,H)\) sin contener \((A,H)\). No hay «orfandad» estructural: únicamente se suspende una relación operativa.
+
+\subsection{12.2. Estados propuestos de una relación {[}P{]}}\label{estados-propuestos-de-una-relaciuxf3n-p}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{AVAILABLE}: canal posible y autorizado, sin sesión activa.
+\item
+  \texttt{ACTIVE}: contribuciones o solicitudes permitidas.
+\item
+  \texttt{SUSPENDED}: intercambio temporalmente detenido.
+\item
+  \texttt{CLOSED}: sesión finalizada; podría abrirse una nueva en el futuro.
+\end{itemize}
+
+Este estado pertenece a la \textbf{relación/tarea}, no al módulo completo. Un mismo H puede mantener un vínculo activo con B y suspendido con A.
+
+\subsection{12.3. Desvinculación selectiva}\label{desvinculaciuxf3n-selectiva}
+
+Al recibir \texttt{UNSUBSCRIBE(A,H,task\_id)}, la coordinadora valida la solicitud y desactiva solo la participación A--H en el ámbito solicitado. No elimina H, no cambia \(P(H)\) y no desconecta a B y C. \textbf{{[}D{]}} Las contribuciones pendientes de A requieren una política de cancelación, expiración o finalización; no se descartan silenciosamente si eso comprometiera a otros participantes.
+
+La figura \ref{fig:desvinculacion} muestra el efecto selectivo de la suspensión.
+
+\begin{figure}[!htbp]
+\centering
+
+\begin{tikzpicture}[font=\fontsize{10}{12}\selectfont,n/.style={circle,draw,minimum size=.8cm}]
+\foreach \offset/\title in {0/{Antes},6.8/{Después: A suspendida}}{
+\begin{scope}[shift={(\offset,0)}]
+\node at (2,3) {\title};
+\node[n] (a) at (0,1.7) {A};
+\node[n] (b) at (2,1.7) {B};
+\node[n] (c) at (4,1.7) {C};
+\node[n,very thick] (h) at (2,0) {H};
+\draw[dashed,-{Stealth}] (a)--(h);
+\draw[dashed,-{Stealth}] (b)--(h);
+\draw[dashed,-{Stealth}] (c)--(h);
+\draw[very thick] (2,1.2)--(2,.5);
+\draw[very thick] (3.6,1.25)--(2.6,.4);
+\node at (2,-.9) {$P(H)=\{A,B,C\}$};
+\end{scope}}
+\draw[very thick] (.4,1.25)--(1.4,.4);
+\draw[dashed,-{Stealth}] (5,1)--(5.7,1);
+\node[align=center] at (6.3,-1.65) {Trazo discontinuo: progenitura histórica. Trazo grueso: comunicación activa.};
+\end{tikzpicture}
+\caption{Retirada selectiva. Se suspende A--H en el ámbito de la tarea; B y C continúan. H conserva su identidad y la progenitura completa. Es un esquema de relaciones, no una representación de posiciones geométricas. Elaboración a partir de la sección 12.3.}
+\label{fig:desvinculacion}
+\end{figure}
+\FloatBarrier
+
+\subsection{12.4. Persistencia del estado y reutilización}\label{persistencia-del-estado-y-reutilizaciuxf3n}
+
+H puede conservar un estado regional útil tras una sesión, pero \textbf{no se presume una memoria persistente aprendida}. Deben separarse: caché de tarea, conocimiento generalizable, datos cedidos por una progenitora y referencias a resultados. Su ciclo de vida, permisos y reutilización son temas abiertos.
+
+\subsection{12.5. Comunicación persistente}\label{comunicaciuxf3n-persistente}
+
+Una cooperación estable puede permanecer activa entre tareas si existe contrato para ello. Ello no obliga a mantener ocupados continuamente a los módulos; un canal activo puede ser un vínculo disponible para eventos, sin ejecución permanente.
+
+\section{13. Comportamientos excepcionales y resolución de conflictos}\label{comportamientos-excepcionales-y-resoluciuxf3n-de-conflictos}
+
+La validez geométrica, la consistencia operacional y la corrección de la respuesta son criterios distintos. Un sistema puede tener todas sus esferas correctamente contenidas y, sin embargo, bloquearse o producir un resultado incorrecto.
+
+\subsection{13.1. Casos geométricos}\label{casos-geomuxe9tricos}
+
+\begingroup\fontsize{10}{12.5}\selectfont
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2700}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3400}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3900}}@{}}
+\caption{Casos geométricos y comportamiento esperado}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Caso}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Riesgo}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Comportamiento mínimo esperado}
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\caption*{\textbf{\tablename~\thetable\ (continuación)}}\\
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Caso}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Riesgo}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Comportamiento mínimo esperado}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Intersección tangencial & No cabe hija de radio positivo & Rechazar nueva hija regional volumétrica \\
+Intersección de tres progenitoras & La intersección de parejas no garantiza triple intersección & Verificar región común real de las tres \\
+Progenitoras coincidentes & Duplicidad de geometría no implica misma identidad & Aplicar política de identidad y deduplicación explícita \\
+Hija que sale de una progenitora & Violación de herencia interior & Rechazar nacimiento \\
+Hija que excede el mundo envolvente & Ruptura de jerarquía & Rechazar nacimiento o reconsiderar candidato \\
+Coprogenitora que es ancestro de la candidata & Ambigüedad de herencia/generación & Prohibir como nacimiento regional nuevo \\
+Intersección útil entre mundos distintos & Contención espacial sin pertenencia común & No habilitar comunicación cruzada automáticamente \\
+Intersección insuficiente para el radio candidato & Contención falsa & Reducir solo el radio \textbf{propuesto} de la nueva hija según regla; nunca alterar radios existentes \\
+\end{longtable}\endgroup
+
+\subsection{13.2. Casos de comunicación y coordinación}\label{casos-de-comunicaciuxf3n-y-coordinaciuxf3n}
+
+\begingroup\fontsize{10}{12.5}\selectfont
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2700}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3400}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3900}}@{}}
+\caption{Casos de comunicación y coordinación}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Caso}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Riesgo}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Regla de tratamiento propuesta}
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\caption*{\textbf{\tablename~\thetable\ (continuación)}}\\
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Caso}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Riesgo}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Regla de tratamiento propuesta}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Dos mensajes contradictorios & Estado regional incoherente & Conservar versión y procedimiento de resolución; no sobrescribir a ciegas \\
+A deja H, B y C continúan & Interrumpir trabajo ajeno & Suspender solo el vínculo A--H \\
+Un mensaje se entrega dos veces & Aplicar dos veces una operación & Usar identificador único y deduplicación \\
+Un participante nunca responde & Bloqueo indefinido & Tiempo límite o criterio de fallo definido por tarea \\
+H recibe contribuciones de tareas diferentes & Mezcla de estados & Aislar por \texttt{task\_id} y \texttt{correlation\_id} \\
+A termina su mundo interior, pero necesita a B & Reporte prematuro & Permitir cooperación intranivel antes del cierre \\
+La madre pide toda la traza & Exposición y tráfico excesivos & Entregar primero resultado y evidencia; auditoría por excepción \\
+La respuesta parcial basta & Espera innecesaria & Autorizar conclusión solo si el contrato admite suficiencia parcial \\
+Un participante presenta resultado obsoleto & Contaminación de una revisión actual & Validar versión antes de integrar \\
+\end{longtable}\endgroup
+
+\subsection{13.3. Dependencias circulares y bloqueo}\label{dependencias-circulares-y-bloqueo}
+
+Una genealogía acíclica \textbf{no} impide ciclos en la red de comunicación. A puede estar esperando a H, H a B y B a A. \textbf{{[}P{]}} Las tareas tienen identificadores de dependencia; los coordinadores detectan ciclos de espera o aplican límites de espera con recuperación. El algoritmo concreto queda \textbf{{[}D{]}}, pero no puede omitirse en una implementación concurrente.
+
+\subsection{13.4. Fallos locales y escalamiento}\label{fallos-locales-y-escalamiento}
+
+Un mundo que no pueda satisfacer una tarea bajo su presupuesto intenta medidas locales autorizadas: reutilizar un módulo, solicitar otra hija admisible, reiniciar una operación fallida o concluir con \texttt{FAILED}. Si necesita ayuda externa, remite un resumen del fallo a su madre inmediata. No difunde automáticamente la incidencia a la envolvente suprema.
+
+\subsection{13.5. Paradojas aparentes y su resolución}\label{paradojas-aparentes-y-su-resoluciuxf3n}
+
+\textbf{«H está dentro de A, luego debe ser Tier 2».} Falso: H puede ser hija regional Tier 1 de A y B, perteneciente al mundo común que ambos comparten. La pertenencia contextual no equivale a inclusión de bolas.
+
+\textbf{«A es progenitora de H, luego siempre puede controlarla».} Falso: progenitura geométrica no confiere control computacional exclusivo.
+
+\textbf{«A terminó su submundo, luego su madre ya tiene la respuesta».} Falso: A podría necesitar cooperación con B en su Tier antes de entregar una conclusión.
+
+\textbf{«Una esfera madre es también una progenitora geométrica de todos sus módulos».} Falso: la envolvente contiene un mundo sin haber generado cada miembro por una intersección con otra bola.
+
+\textbf{«Más módulos implican más inteligencia».} No se sigue: el rendimiento requiere métricas, políticas efectivas y comparación con sistemas de referencia.
+
+\subsection{13.6. Prioridad de invariantes}\label{prioridad-de-invariantes}
+
+Ante conflictos entre rendimiento y validez, la implementación debe priorizar: (i) contención geométrica y genealogía correcta; (ii) separación de mundos y autorización; (iii) integridad de estados y contratos; (iv) rendimiento. Una optimización nunca debe crear retroactivamente una progenitura falsa o entregar como validado un resultado sin cumplir su criterio.
+
+\EditorialPart{IV}{Formalización y verificación}\label{parte-iv-formalizaciuxf3n-y-verificaciuxf3n}
+
+\section{14. Modelo matemático unificado}\label{modelo-matemuxe1tico-unificado}
+
+\subsection{14.1. Universo estructural}\label{universo-estructural}
+
+Una formalización candidata de Trinity es:
+
+\[
+\boxed{\mathfrak T=(V,\Gamma,\mathsf P,\mathsf W,\mathsf E_t,\mathsf Q_t,\mathsf O,\mathsf K)}.
+\]
+
+Donde:
+
+\begin{itemize}
+\tightlist
+\item
+  \(V\): conjunto de módulos instanciados, incluyendo la envolvente suprema.
+\item
+  \(\Gamma:V\to\mathbb R^3\times\mathbb R_{>0}\): geometría fija de cada módulo.
+\item
+  \(\mathsf P\): relación de progenitura, preferiblemente representada por hiperaristas dirigidas \(P(H)\to H\).
+\item
+  \(\mathsf W\): organización de mundos, sus envolventes y membresías.
+\item
+  \(\mathsf E_t\): relaciones de comunicación disponibles o activas en el instante lógico \(t\).
+\item
+  \(\mathsf Q_t\): estados computacionales, tareas y recursos de los módulos y sus relaciones.
+\item
+  \(\mathsf O\): familia de operadores de procesamiento, coordinación, agregación y actualización.
+\item
+  \(\mathsf K\): reglas de admisibilidad, contratos, presupuestos e invariantes de la arquitectura.
+\end{itemize}
+
+No se supone que \(V\) sea finito como construcción matemática potencial; toda \textbf{ejecución real} usa un subconjunto finito instanciado. No se presupone que \(\mathsf O\) contenga operadores cuánticos.
+
+\subsection{14.2. Mundo y función de anfitrión}\label{mundo-y-funciuxf3n-de-anfitriuxf3n}
+
+Sea \(\mathscr W\) el conjunto de mundos; cada mundo \(W\in\mathscr W\) tiene una envolvente \(e(W)\in V\) y un conjunto de miembros \(V(W)\subseteq V\). Proponemos que cada módulo distinto de la raíz pertenezca de manera primaria a \textbf{un mundo anfitrión}:
+
+\[
+\mathrm{host}:V\setminus\{M_\star\}\rightarrow\mathscr W.
+\]
+
+Una hija regional compartida por A y B del mismo mundo pertenece a ese mundo; no se duplica como miembro primario de ambos mundos interiores. Su contención geométrica en A y B se registra mediante \(\mathsf P\), de manera independiente.
+
+Los mundos mismos forman una estructura arborescente de responsabilidad: \(W(M)\) es mundo interior opcional de M, y su mundo superior es \(\mathrm{host}(M)\). \textbf{{[}P{]}} Se impide que un mundo sea su propio ancestro. La envolvente suprema tiene el mundo raíz.
+
+\subsection{14.3. Tier y generación}\label{tier-y-generaciuxf3n}
+
+\[
+\tau(M_\star)=0,\qquad \tau(M)=\tau(e(\mathrm{host}(M)))+1.
+\]
+
+Si A y B comparten mundo anfitrión, entonces \(\tau(A)=\tau(B)\). La hija regional H generada por ellos hereda \textbf{ese Tier contextual}, mientras que su generación \(g(H)\) aumenta conforme a la convención local. El Tier y la generación no deben confundirse con el radio geométrico.
+
+\subsection{14.4. Relaciones geométricas}\label{relaciones-geomuxe9tricas}
+
+Definimos el predicado de contención \(\operatorname{inside}(H,B_i)\) por:
+
+\[
+\operatorname{inside}(H,B_i)\iff
+\|\mathbf c_H-\mathbf c_i\|+r_H\le r_i.
+\]
+
+Para una hija regional se requiere \(\bigwedge_{i\in P(H)}\operatorname{inside}(H,B_i)\). Para los módulos dentro de un mundo W se requiere \(\operatorname{inside}(M,e(W))\), salvo la envolvente misma. Los casos de superficie tangente se tratan como degenerados para el nacimiento de una hija de radio positivo.
+
+\subsection{14.5. Genealogía, jerarquía y comunicación como objetos distintos}\label{genealoguxeda-jerarquuxeda-y-comunicaciuxf3n-como-objetos-distintos}
+
+El registro \(\mathsf P\) es inmutable tras el nacimiento. \(\mathsf W\) es la jerarquía organizativa. \(\mathsf E_t\) cambia con las tareas. En un modelo simple de comunicación:
+
+\[
+\mathsf E_t\subseteq\{(i,H,T):i\in P(H),\;\tau(i)=\tau(H),\;T\text{ tarea autorizada}\}.
+\]
+
+Esta relación modela el uso de una hija regional por una progenitora; la delegación entre la envolvente y sus módulos interiores se registra mediante una relación contractual distinta \(\mathsf D_t\), que puede considerarse parte de \(\mathsf Q_t\).
+
+\subsection{14.6. Estados y transiciones}\label{estados-y-transiciones}
+
+Una ejecución es una secuencia de estados globales \(X_0,X_1,\ldots\) sobre la estructura instanciada, con transiciones:
+
+\[
+X_{t+1}=\mathcal T_{a_t}(X_t),
+\]
+
+siendo \(a_t\) una acción válida entre \texttt{assign}, \texttt{send}, \texttt{receive}, \texttt{integrate}, \texttt{validate}, \texttt{report}, \texttt{activate}, \texttt{instantiate}, \texttt{suspend} y \texttt{cancel}. Las precondiciones de cada operador deben verificarse antes de alterar el estado.
+
+Las operaciones geométricas que \textbf{crean} una nueva bola extienden \(V\) y \(\Gamma\); no modifican \(\Gamma\) para los módulos existentes. Las operaciones de mensajes alteran \(\mathsf Q_t\) y \(\mathsf E_t\), no la genealogía.
+
+\subsection{14.7. Invariantes del núcleo}\label{invariantes-del-nuxfacleo}
+
+Denotamos por \(I_1,\ldots,I_{12}\) los requisitos mínimos propuestos:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{\(I_1\), identidad única.} Ningún par de módulos distintos comparte el mismo identificador.
+\item
+  \textbf{\(I_2\), geometría inmutable.} Centro y radio de una esfera existente no cambian durante la ejecución.
+\item
+  \textbf{\(I_3\), herencia interior.} Cada hija regional de progenitoras \(P\) está contenida en todas ellas.
+\item
+  \textbf{\(I_4\), contexto de nacimiento.} Progenitoras regionales comparten mundo y Tier; H se registra en ese mundo y Tier.
+\item
+  \textbf{\(I_5\), distinción de generaciones.} El nacimiento regional aumenta su generación local sin aumentar Tier por esa sola causa.
+\item
+  \textbf{\(I_6\), pertenencia primaria.} Todo módulo no raíz posee exactamente un mundo anfitrión.
+\item
+  \textbf{\(I_7\), interioridad de mundos.} Cada miembro de un mundo está geométricamente contenido en su envolvente.
+\item
+  \textbf{\(I_8\), ausencia de ciclos genealógicos.} Un módulo no puede ser su propio descendiente por progenitura.
+\item
+  \textbf{\(I_9\), separación de relaciones.} Desactivar comunicación no borra progenitura, identidad ni geometría.
+\item
+  \textbf{\(I_{10}\), aislamiento de desvinculación.} Desvincular a A de H no suspende por defecto los vínculos B--H o C--H.
+\item
+  \textbf{\(I_{11}\), responsabilidad de reporte.} El resultado entre mundos se entrega por la interfaz de la envolvente inmediata, salvo excepción futura formalizada.
+\item
+  \textbf{\(I_{12}\), finalización contractual.} Una tarea solo se declara concluida cuando su criterio aplicable ha sido satisfecho.
+\end{enumerate}
+
+\subsection{14.8. Propiedades deseadas, pero no garantizadas}\label{propiedades-deseadas-pero-no-garantizadas}
+
+Separadas de los invariantes, deseamos escalabilidad, ausencia de bloqueo, estabilidad de mensajes, reutilización útil de módulos, aprendizaje emergente y corrección de respuestas. \textbf{Son propiedades a demostrar o medir}, no axiomas que por sí mismos las produzcan.
+
+\subsection{14.9. Esbozo de algoritmo de creación {[}P{]}}\label{esbozo-de-algoritmo-de-creaciuxf3n-p}
+
+\begin{verbatim}
+CREAR_HIJA_REGIONAL(mundo W, progenitoras P, solicitud S):
+    exigir |P| >= 2
+    exigir todo i en P pertenece a W
+    exigir todas las progenitoras tienen el Tier de W
+    exigir ninguna progenitora es ancestro de otra
+    exigir permiso de creación y presupuesto disponible
+    calcular intersección común Omega(P)
+    si Omega(P) no tiene interior: rechazar
+    seleccionar centro candidato c en el interior de Omega(P)
+    delta := min_i (radio(i) - distancia(c, centro(i)))
+    si delta <= 0: rechazar
+    r := eta * delta  con 0 < eta < 1
+    exigir bola(c,r) contenida en todas las progenitoras
+    exigir bola(c,r) contenida en envolvente(W)
+    detectar nacimiento duplicado conforme a política vigente
+    crear nuevo módulo H con Tier de W y generación posterior
+    registrar host(H) = W y P(H) = P
+    dejar relaciones operativas inicialmente inactivas
+    devolver H
+\end{verbatim}
+
+Este algoritmo no define cómo elegir óptimamente \(\mathbf c\); un resultado concreto requiere ese subprocedimiento. Tampoco implementa la generación de la \textbf{semilla interior completa}, que tiene distintas precondiciones.
+
+\subsection{14.10. Operador abstracto de integración regional {[}P{]}}\label{operador-abstracto-de-integraciuxf3n-regional-p}
+
+Sea \(S_H(t)\subseteq P(H)\) el conjunto de progenitoras activas en una tarea. Entonces:
+
+\[
+z_H(t+1)=F_H\left(z_H(t),\bigl\{m_{i\to H}(t):i\in S_H(t)\bigr\}\right).
+\]
+
+Para producir un resultado hacia un participante, H aplica un operador de salida \(Y_{H\to i}\) sujeto a sus permisos. No todos los módulos tienen que aportar simultáneamente; si el protocolo exige un quórum o un conjunto completo, debe indicarlo el contrato particular.
+
+\section{15. Escenarios operacionales y pruebas de consistencia}\label{escenarios-operacionales-y-pruebas-de-consistencia}
+
+Estos escenarios no demuestran superioridad sobre otras arquitecturas. Son \textbf{pruebas de comportamiento} para comprobar si una implementación respeta el contrato de Trinity.
+
+\subsection{15.1. Escenario E01 --- Suma cooperativa mínima}\label{escenario-e01-suma-cooperativa-muxednima}
+
+\textbf{Preparación.} Dos módulos A y B comparten un mundo y una hija regional válida H. A posee 1, B posee 1; H implementa provisionalmente una suma determinista.
+
+\textbf{Secuencia.} A y B envían \texttt{CONTRIBUTION}; H calcula \(1+1=2\); H devuelve resultado; los participantes o la envolvente validan según el contrato.
+
+\textbf{Esperado.} Resultado 2, sin creación adicional obligatoria y sin activar submundos innecesarios. \textbf{No} constituye prueba de aprendizaje.
+
+\subsection{15.2. Escenario E02 --- Dieciséis módulos principales}\label{escenario-e02-diecisuxe9is-muxf3dulos-principales}
+
+\textbf{Preparación.} La envolvente suprema P contiene dieciséis módulos principales de Tier 1. Una tarea \(T\) se divide en dieciséis subproblemas relacionados. Las intersecciones regionales disponibles se registran de antemano.
+
+\textbf{Secuencia.} Cada módulo trabaja localmente; algunos usan su mundo Tier 2, otros no; las cooperaciones necesarias se hacen por hijas regionales. Los resultados de los mundos interiores alimentan el procesamiento de sus módulos Tier 1. Una vez validadas las condiciones de \(T\), P presenta la solución.
+
+\textbf{Esperado.} Trabajo selectivo y coordinación horizontal; P no recopila todos los mensajes internos. El número dieciséis no es rígido para otros problemas.
+
+\subsection{15.3. Escenario E03 --- A termina antes que B}\label{escenario-e03-a-termina-antes-que-b}
+
+\textbf{Preparación.} A y B son Tier 1; existe H regional para ambos. A finaliza su submundo; B continúa calculando.
+
+\textbf{Secuencia.} A conserva \(R_A^{\mathrm{interior}}\) y espera o colabora mediante H. Al llegar \(R_B^{\mathrm{interior}}\), H integra y responde. A y B actualizan resultados y solo entonces cumplen su contrato superior.
+
+\textbf{Esperado.} No existe obligación de que A reporte prematuramente a P; la espera y cooperación no cambian geometría ni genealogía.
+
+\subsection{15.4. Escenario E04 --- Tres progenitoras y retirada selectiva}\label{escenario-e04-tres-progenitoras-y-retirada-selectiva}
+
+\textbf{Preparación.} A, B, C comparten una región que admite H y \(P(H)=\{A,B,C\}\). Las tres mantienen comunicación activa con H.
+
+\textbf{Secuencia.} A emite \texttt{UNSUBSCRIBE}; H aplica la suspensión A--H. B y C continúan su tarea y obtienen un resultado regional.
+
+\textbf{Esperado.} La genealogía \(P(H)\) sigue completa; H y su geometría permanecen; los canales B--H y C--H no se destruyen.
+
+\subsection{15.5. Escenario E05 --- Recursión hasta Tier profundo}\label{escenario-e05-recursiuxf3n-hasta-tier-profundo}
+
+\textbf{Preparación.} Una tarea de Tier 1 requiere delegar sucesivamente; una rama alcanzará de forma ilustrativa Tier 100.
+
+\textbf{Secuencia.} La tarea baja mediante interfaces de mundo. En Tier 100 ocurre cooperación local y se obtiene un resultado; cada submundo consolida el contrato que le correspondía y entrega su salida al nivel inmediato superior. Los módulos de Tier 1 pueden cooperar regionalmente antes del reporte final.
+
+\textbf{Esperado.} Ningún mensaje elemental de Tier 100 llega por defecto a la envolvente suprema. El coste de ejecutar cien niveles sigue siendo medible y puede ser alto.
+
+\subsection{15.6. Escenario E06 --- Solicitud geométricamente imposible}\label{escenario-e06-solicitud-geomuxe9tricamente-imposible}
+
+\textbf{Preparación.} Dos bolas solo son tangentes o tienen intersección sin volumen interior.
+
+\textbf{Secuencia.} Se solicita una hija regional de radio positivo.
+
+\textbf{Esperado.} Rechazo explícito y sin alteración de progenitoras. El sistema puede informar la falta de una ruta geométrica autorizada; no crea una esfera ficticia para completar la tarea.
+
+\subsection{15.7. Escenario E07 --- Genealogía no implica privilegio}\label{escenario-e07-genealoguxeda-no-implica-privilegio}
+
+\textbf{Preparación.} A es progenitora de H y H coordina también a B.
+
+\textbf{Secuencia.} A solicita datos privados de B a H sin una autorización establecida.
+
+\textbf{Esperado.} Rechazo o filtrado según el contrato. La relación genealógica no confiere propiedad exclusiva del estado regional.
+
+\subsection{15.8. Escenario E08 --- Resultado parcial y criterio de cierre}\label{escenario-e08-resultado-parcial-y-criterio-de-cierre}
+
+\textbf{Preparación.} Una madre tiene dieciséis subtareas; su contrato admite terminar cuando se obtiene una solución certificada, aun si algunos cálculos auxiliares siguen abiertos.
+
+\textbf{Secuencia.} Doce módulos generan resultados suficientes y se verifica \(\kappa_T=1\). Los otros cuatro reciben cancelación o quedan sin uso conforme a la política de tarea.
+
+\textbf{Esperado.} La madre puede cerrar su contrato \textbf{solo porque el criterio lo autoriza}; no porque doce de dieciséis representen un umbral universal de éxito.
+
+\subsection{15.9. Escenario E09 --- Fallo regional recuperable}\label{escenario-e09-fallo-regional-recuperable}
+
+\textbf{Preparación.} H recibe contribuciones incompatibles de A y B. Existe una política de revisión local.
+
+\textbf{Secuencia.} H identifica la incompatibilidad, solicita correcciones y reevalúa. Si no consigue una salida válida, informa a su responsable de mundo.
+
+\textbf{Esperado.} No produce una respuesta arbitraria ni escapa de su ámbito difundiendo todo el historial a la raíz.
+
+\subsection{15.10. Escenario E10 --- Recuperación tras mensaje duplicado}\label{escenario-e10-recuperaciuxf3n-tras-mensaje-duplicado}
+
+\textbf{Preparación.} H ya procesó \texttt{message\_id=77}; la infraestructura reenvía el mismo mensaje.
+
+\textbf{Secuencia.} H detecta duplicidad.
+
+\textbf{Esperado.} La operación no se aplica una segunda vez cuando tenga efectos no idempotentes; el estado y los resultados se mantienen consistentes.
+
+\Needspace{14\baselineskip}
+\subsection{15.11. Métricas mínimas de laboratorio}\label{muxe9tricas-muxednimas-de-laboratorio}
+
+\begingroup\fontsize{10}{12.5}\selectfont
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2700}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3400}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3900}}@{}}
+\caption{Métricas mínimas de laboratorio}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Clase}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Métrica}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Interpretación}
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\caption*{\textbf{\tablename~\thetable\ (continuación)}}\\
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Clase}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Métrica}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Interpretación}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Correctitud & Proporción de contratos satisfechos & Calidad de solución bajo criterios definidos \\
+Numérica & Error o residuo verificable & Desviación respecto a condiciones matemáticas \\
+Eficiencia & Tiempo, trabajo total, mensajes & Coste de coordinación y procesamiento \\
+Recursos & Máximo de módulos activos y memoria & Efecto del crecimiento selectivo \\
+Estructura & Violaciones de contención o genealogía & Incumplimiento de invariantes \\
+Resiliencia & Recuperaciones y bloqueos & Robustez de ejecución \\
+Escalabilidad & Coste al aumentar módulos/Tiers & Viabilidad en problemas mayores \\
+\end{longtable}\endgroup
+
+\textbf{Comparación obligatoria en investigación empírica.} Una implementación de Trinity debe confrontarse con arquitecturas equivalentes en recursos: grafo convencional, descomposición de dominios estándar y/o arquitectura jerárquica clásica pertinente. La ventaja geométrica es una hipótesis, no una conclusión.
+
+\section{16. Límites, hipótesis y trabajo futuro}\label{luxedmites-hipuxf3tesis-y-trabajo-futuro}
+
+\subsection{16.1. Hipótesis de trabajo}\label{hipuxf3tesis-de-trabajo}
+
+\textbf{H1.} Una política de activación selectiva puede reducir el trabajo frente a instanciar todos los módulos potenciales para cada tarea.
+
+\textbf{H2.} La coordinación regional mediante intersecciones puede ofrecer representaciones útiles de cooperación entre varios módulos, comparables con formulaciones de hipergrafos y relaciones de orden superior.
+
+\textbf{H3.} La separación entre mundos, cooperación intranivel y consolidación superior puede facilitar encapsulamiento y escalabilidad en algunos tipos de problemas.
+
+\textbf{H4.} La organización recursiva puede permitir estrategias de resolución multiescala; su eficacia dependerá de los operadores, el problema y el coste de comunicación.
+
+Estas hipótesis \textbf{no están verificadas}. Para evaluarlas se requieren implementaciones, controles comparables y métricas reproducibles.
+
+\subsection{16.2. Líneas de investigación propuestas}\label{luxedneas-de-investigaciuxf3n-propuestas}
+
+\textbf{Matemática geométrica.} Probar existencia y viabilidad de hijas comunes para varias progenitoras; comparar elecciones de centro interior, holgura y estrategias de contención; caracterizar configuraciones repetidas y coincidencias geométricas.
+
+\textbf{Topología combinatoria.} Estudiar el complejo de intersecciones, las relaciones entre pares y las intersecciones de orden superior, así como su evolución al instanciar nuevos módulos.
+
+\textbf{Operadores y mensajería.} Definir una familia tipada de operaciones regionales; establecer propiedades de composición, idempotencia, determinismo y tolerancia a fallos donde corresponda.
+
+\textbf{Resolución numérica.} Explorar métodos de descomposición de dominios, Schwarz y particiones de la unidad como primeros problemas cuantificables; una ecuación de Poisson con solución de referencia puede servir de control.
+
+\textbf{Aprendizaje.} Investigar especialización emergente, selección aprendida de coordinadoras y políticas adaptativas de activación. No debe presumirse que la sola geometría produzca aprendizaje.
+
+\textbf{Estados funcionales.} Evaluar representación de campos o armónicos esféricos por módulo; definir matemáticamente los operadores que transfieren información sobre regiones compartidas.
+
+\subsection{16.3. Formulación cuántica: límite explícito}\label{formulaciuxf3n-cuuxe1ntica-luxedmite-expluxedcito}
+
+El paralelismo independiente de múltiples módulos es un mecanismo \textbf{clásico} de concurrencia o ejecución distribuida. No es, por sí solo, paralelismo cuántico. Una línea cuántica futura necesitaría especificar espacios de Hilbert, estados físicos, canales cuánticos admisibles, operaciones unitarias o mapas completamente positivos y preservadores de traza cuando corresponda, además de las limitaciones de medición y no clonación. La arquitectura actual no demuestra aceleración cuántica ni que sus esferas sean qubits.
+
+\subsection{16.4. Condiciones para hablar de contribución científica}\label{condiciones-para-hablar-de-contribuciuxf3n-cientuxedfica}
+
+Una contribución requiere al menos alguna de estas evidencias: (a) teorema nuevo o caracterización matemática no trivial de la familia geométrica; (b) operador bien definido con propiedades verificadas; (c) algoritmo reproducible cuya ventaja se sostenga frente a alternativas comparables; o (d) un resultado negativo claramente explicado que delimite la utilidad de la arquitectura.
+
+\subsection{16.5. Siguiente etapa recomendada}\label{siguiente-etapa-recomendada}
+
+\textbf{Primero:} cerrar la ontología estructural y ejecutar las pruebas E01--E10 con operadores sencillos. \textbf{Segundo:} implementar una topología pequeña con una hija regional de tres progenitoras y al menos dos Tiers. \textbf{Tercero:} elegir un problema matemático verificable y comparar costes. \textbf{Después:} explorar aprendizaje, campos y restricciones cuánticas sin alterar retroactivamente las reglas geométricas acordadas.
+
+\clearpage
+
+\clearpage
+
+\section{Anexo A. Glosario técnico}\label{anexo-a.-glosario-tuxe9cnico}
+
+\begingroup\fontsize{9}{11.5}\selectfont
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.2700}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.7300}}@{}}
+\caption{Glosario técnico}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Término}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Definición utilizada en este documento}
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\caption*{\textbf{\tablename~\thetable\ (continuación)}}\\
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Término}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Definición utilizada en este documento}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{Bola} & Región sólida de \(\mathbb R^3\) delimitada por una superficie esférica. \\
+\textbf{Esfera / módulo} & Entidad computacional con identidad y geometría vinculada a una bola. La palabra «esfera» es contextual. \\
+\textbf{Superficie esférica} & Frontera bidimensional de una bola, útil para representar campos o mallas. \\
+\textbf{Mundo} & Contexto computacional organizado dentro de una envolvente, con miembros, estados, tareas y reglas locales. \\
+\textbf{Madre envolvente} & Módulo que delimita un mundo interior y funciona como interfaz de responsabilidad de ese mundo. \\
+\textbf{Envolvente suprema} & Raíz del sistema; recibe la responsabilidad del problema global y presenta su resultado. \\
+\textbf{Progenitora geométrica} & Bola que participa, junto con otras, en la intersección que permite crear una hija regional. \\
+\textbf{Hija regional} & Bola/módulo generado dentro de una intersección común; puede coordinar información entre progenitoras. \\
+\textbf{Tier} & Profundidad contextual del mundo al que pertenece un módulo, no su posición cronológica. \\
+\textbf{Generación} & Índice genealógico local que crece con sucesivos nacimientos regionales. \\
+\textbf{Progenitura múltiple} & Una hija creada por la intersección de dos o más progenitoras. \\
+\textbf{Relación horizontal} & Cooperación entre módulos pertenecientes al mismo mundo y Tier, normalmente mediada por hijas regionales. \\
+\textbf{Relación vertical} & Delegación desde una madre hacia su mundo y retorno de resultados consolidados mediante esa interfaz. \\
+\textbf{Contención geométrica} & Inclusión de una bola en otra; no implica pertenencia al mundo interior de la contenedora. \\
+\textbf{Pertenencia contextual} & Registro del mundo anfitrión en el que opera un módulo. \\
+\textbf{Estado regional} & Información coordinada por una hija regional para sus participantes autorizados. \\
+\textbf{Estado global de mundo} & Resumen o representación agregada del trabajo del subsistema administrado por una envolvente. \\
+\textbf{Resultado interior} & Salida del mundo que administra un módulo. Puede requerir cooperación horizontal antes de ser reportable. \\
+\textbf{Resultado consolidado} & Salida que cumple el contrato del mundo o tarea al que debe responder. \\
+\textbf{Contrato de tarea} & Especificación de objetivo, entradas, resultado esperado, recursos y criterio de conclusión. \\
+\textbf{Comunicación activa} & Relación operativa habilitada para una tarea; puede suspenderse independientemente de la genealogía. \\
+\textbf{Desvinculación} & Suspensión de la relación operativa entre un participante y una hija regional sin destruir la entidad. \\
+\textbf{Admisibilidad geométrica} & Satisfacción demostrable de condiciones de intersección y contención antes de crear una hija. \\
+\textbf{Crecimiento interior} & Incorporación de nuevos módulos contenidos en la región geométrica autorizada, sin transformar los ya existentes. \\
+\end{longtable}\endgroup
+
+\clearpage
+
+\section{Anexo B. Catálogo normativo de reglas}\label{anexo-b.-catuxe1logo-normativo-de-reglas}
+
+Para mantener referencias estables, se utilizarán identificadores por dominio. Las marcas \textbf{{[}A{]}} y \textbf{{[}P{]}} distinguen un acuerdo de sesión de la manera propuesta de hacerlo comprobable. Los números son identificadores permanentes de esta versión; no requieren conservar la numeración informal de conversaciones anteriores.
+
+\begingroup\fontsize{10}{12.5}\selectfont
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1600}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.5900}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.0900}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1600}}@{}}
+\caption{Catálogo normativo de reglas}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{ID}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Regla resumida}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Estado}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Sección principal}
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\caption*{\textbf{\tablename~\thetable\ (continuación)}}\\
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{ID}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Regla resumida}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Estado}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Sección principal}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{GEO-01} & Cada módulo tiene centro y radio positivos determinados al crearse & {[}A{]} & 2 \\
+\texttt{GEO-02} & No se alteran centro ni radio de esferas existentes & {[}A{]} & 2, 11 \\
+\texttt{GEO-03} & Toda hija regional está contenida en todas sus progenitoras & {[}A{]} & 2 \\
+\texttt{GEO-04} & La intersección debe admitir una bola de radio positivo & {[}A{]} & 2, 13 \\
+\texttt{GEO-05} & Construcción candidata para múltiples progenitoras mediante centro interior y holgura & {[}P{]} & 2 \\
+\texttt{MOD-01} & Un módulo tiene identidad y estado propios & {[}A{]} & 3 \\
+\texttt{MOD-02} & La función computacional no está fijada universalmente por el tipo de esfera & {[}A{]} & 3 \\
+\texttt{TIER-01} & Tier expresa profundidad de mundo, distinta de generación & {[}A{]} & 4 \\
+\texttt{TIER-02} & La hija regional permanece en el Tier de las progenitoras del mismo mundo & {[}A{]} & 4 \\
+\texttt{TIER-03} & Un módulo puede ser miembro exterior y madre envolvente interior a la vez & {[}A{]} & 4 \\
+\texttt{TIER-04} & La envolvente suprema presenta el resultado global & {[}A{]} & 4, 10 \\
+\texttt{GEN-01} & La progenitura geométrica se conserva tras el nacimiento & {[}A{]} & 5 \\
+\texttt{GEN-02} & Una hija regional puede tener múltiples progenitoras & {[}A{]} & 5 \\
+\texttt{GEN-03} & Se prohíbe crear nueva hija regional con una progenitora y su ancestro directo & {[}A{]} & 5 \\
+\texttt{GEN-04} & El índice de generación local aumenta con la descendencia regional & {[}P{]} & 4, 5 \\
+\texttt{REG-01} & La hija regional puede coordinar cooperación entre sus progenitoras & {[}A{]} & 6 \\
+\texttt{REG-02} & La hija regional no pertenece en exclusiva a una progenitora & {[}A{]} & 6 \\
+\texttt{REG-03} & La geometría no activa automáticamente comunicación ni entrega propiedad de datos & {[}A{]} & 6 \\
+\texttt{COM-01} & La cooperación horizontal ordinaria utiliza hijas regionales & {[}A{]} & 7 \\
+\texttt{COM-02} & Cada mundo informa resultados por medio de su propia envolvente & {[}A{]} & 7--10 \\
+\texttt{COM-03} & Un módulo puede cooperar horizontalmente antes de reportar a su madre & {[}A{]} & 7, 9 \\
+\texttt{COM-04} & Se transmiten resultados relevantes, no todas las operaciones internas & {[}A{]} & 7, 8 \\
+\texttt{COM-05} & Los mensajes llevan identidad, tarea, contexto y versión & {[}P{]} & 7 \\
+\texttt{OPS-01} & El cierre de una tarea depende de su criterio de conclusión & {[}A{]} & 9, 10 \\
+\texttt{OPS-02} & Una madre puede delegar y coordinar sin ejecutar todo el cálculo & {[}A{]} & 8--10 \\
+\texttt{GROW-01} & No es obligatorio activar ni instanciar todas las esferas posibles & {[}A{]} & 11 \\
+\texttt{GROW-02} & Toda generación solicitada pasa validación geométrica y de recursos & {[}P{]} & 11 \\
+\texttt{GROW-03} & El mundo interior se despliega dentro de la esfera que lo envuelve & {[}A{]} & 4, 11 \\
+\texttt{LIFE-01} & Una progenitora puede suspender su colaboración con una hija regional & {[}A{]} & 12 \\
+\texttt{LIFE-02} & Esa suspensión no afecta automáticamente a otras progenitoras & {[}A{]} & 12 \\
+\texttt{LIFE-03} & La suspensión no borra el registro de progenitura & {[}A{]} & 12 \\
+\texttt{SAFE-01} & No se reporta un resultado como validado si no satisface el criterio definido & {[}P{]} & 10, 13 \\
+\texttt{SAFE-02} & La ejecución preserva pertenencia de mundos y ausencia de ciclos genealógicos & {[}P{]} & 13, 14 \\
+\texttt{SAFE-03} & Las tareas concurrentes se separan por identidad y versión & {[}P{]} & 7, 13 \\
+\end{longtable}\endgroup
+
+\textbf{Advertencia interpretativa.} Una marca {[}A{]} declara que el principio conceptual fue acordado en la sesión; no significa que su formulación deba entenderse como teorema matemático demostrado. Las propiedades que requieren demostración se señalan además con {[}V{]} cuando corresponda.
+
+\clearpage
+
+\section{Anexo C. Matriz de verificación y criterios de aceptación}\label{anexo-c.-matriz-de-verificaciuxf3n-y-criterios-de-aceptaciuxf3n}
+
+\subsection{C.1. Cobertura de los invariantes}\label{c.1.-cobertura-de-los-invariantes}
+
+\begingroup\fontsize{10}{12.5}\selectfont
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2700}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3400}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3900}}@{}}
+\caption{Cobertura de invariantes y pruebas recomendadas}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Invariante}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Pruebas recomendadas}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Condición mínima observable}
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\caption*{\textbf{\tablename~\thetable\ (continuación)}}\\
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Invariante}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Pruebas recomendadas}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Condición mínima observable}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(I_1\) identidad única & E02, E04 & No se duplican identificadores \\
+\(I_2\) geometría inmutable & E04, E06 & Progenitoras con geometría original intacta \\
+\(I_3\) herencia interior & E04, E06 & Toda hija cumple la desigualdad de contención \\
+\(I_4\) contexto de nacimiento & E02, E04 & H aparece en el mundo de sus progenitoras \\
+\(I_5\) generación independiente & E04 & H conserva Tier, aumenta generación local \\
+\(I_6\) pertenencia primaria & E02, E05 & Cada módulo no raíz tiene un anfitrión único \\
+\(I_7\) mundos contenidos & E02, E05 & Todas las bolas de cada mundo caben en envolvente \\
+\(I_8\) genealogía acíclica & E04 y prueba negativa & No se aceptan relaciones ancestrales circulares \\
+\(I_9\) separación de relaciones & E04 & Suspensión no borra identidad ni progenitura \\
+\(I_{10}\) desvinculación aislada & E04 & B y C continúan tras salida de A \\
+\(I_{11}\) cadena de reporte & E03, E05 & Ningún nivel profundo reporta a la raíz por defecto \\
+\(I_{12}\) cierre contractual & E01, E08, E09 & Solo se cierra una tarea validada \\
+\end{longtable}\endgroup
+
+\subsection{C.2. Pruebas negativas obligatorias}\label{c.2.-pruebas-negativas-obligatorias}
+
+La implementación debe rechazar, sin mutaciones parciales, los intentos de crear hijas con radio no positivo, fuera de una progenitora, a partir de progenitoras de mundos incompatibles o mezclando una esfera con su ancestro directo para un nuevo nacimiento regional. Asimismo, no debe tratar un mero solapamiento geométrico como autorización automática para leer estados privados.
+
+\subsection{C.3. Propiedades de interés no normativas}\label{c.3.-propiedades-de-interuxe9s-no-normativas}
+
+Escalabilidad, concurrencia útil, latencia aceptable, ahorro de recursos y posible especialización emergente se registrarán mediante experimentos comparativos. No deben convertirse en pruebas unitarias de «existencia» del comportamiento sin un algoritmo concreto que permita medirlas.
+
+\Needspace{20\baselineskip}
+\subsection{C.4. Pseudocódigo mínimo de una tarea por mundo}\label{c.4.-pseudocuxf3digo-muxednimo-de-una-tarea-por-mundo}
+
+\begin{verbatim}
+EJECUTAR_TAREA_MUNDO(A, tarea):
+    validar contrato y límites del mundo de A
+    elegir módulos activos y descomposición inicial permitida
+    mientras no se satisfaga criterio(tarea):
+        procesar subproblemas locales en módulos disponibles
+        si se necesita capacidad: solicitar recursos interiores admisibles
+        si se necesita cooperación: usar hijas regionales autorizadas
+        recolectar resultados regionales o interiores relevantes
+        resolver inconsistencias según política de tarea
+        si no existe progreso viable: reportar fallo al responsable inmediato
+    consolidar resultado del mundo A
+    entregar LOCAL_RESULT a A
+    A puede cooperar con pares de su Tier antes de reportar hacia arriba
+\end{verbatim}
+
+Este pseudocódigo expresa el \textbf{flujo permitido}; un planificador real necesitará definir eventos asíncronos, criterios de progreso, detección de bloqueo y manejo de cancelaciones.
+
+\clearpage
+
+\section{Anexo D. Fuentes, antecedentes y trazabilidad}\label{anexo-d.-fuentes-antecedentes-y-trazabilidad}
+
+\subsection{D.1. Material empleado como base directa}\label{d.1.-material-empleado-como-base-directa}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{«Especificación y Formalización Matemática: Estructura de Esferas Cartesianas de la Vida en 3D»}, versión 2.0, 17 de octubre de 2026. Se utilizaron sus definiciones de retícula local, instancias de esferas, radios, rotaciones y condiciones de la configuración visual como referencia geométrica. El presente documento no lo sustituye.
+\item
+  \textbf{Trinity, propuesta geométrica previa, sección 8.3, «Ejemplo geométrico de primera generación interior»}, proporcionada mediante captura durante la sesión. Fundamenta el ejemplo \(r_1=r_2=1\), \(d=1\), \(\eta=1/2\), \(r_H=1/4\) y la interpretación de la hija como bola contenida en la lente compartida. No se dispone aquí de la demostración completa de la Proposición 8.1 citada en la figura; no se le atribuyen resultados adicionales.
+\item
+  \textbf{Sesión conceptual de Trinity Neural Geometry del 17 de octubre de 2026.} Fuente de los acuerdos de arquitectura sobre Tiers, mundos, progenitura múltiple, coordinación por hijas regionales, desvinculación, delegación, crecimiento interior y entrega jerárquica de resultados.
+\end{enumerate}
+
+\subsection{D.2. Antecedentes disciplinares, no validación de Trinity}\label{d.2.-antecedentes-disciplinares-no-validaciuxf3n-de-trinity}
+
+Las analogías con métodos de Schwarz y descomposición de dominios, particiones de la unidad, sistemas de actores, computación distribuida, hipergrafos y redes neuronales geométricas orientan líneas futuras. Su sola existencia \textbf{no} valida la eficiencia de Trinity ni demuestra novedad de un mecanismo. Una revisión formal del estado del arte deberá identificar artículos exactos, condiciones, resultados y baselines antes de formular afirmaciones de prioridad científica.
+
+\subsection{D.3. Jerarquía de evidencias}\label{d.3.-jerarquuxeda-de-evidencias}
+
+Se conservará el siguiente orden: \textbf{acuerdo de diseño \(\to\) definición formal \(\to\) prueba matemática o verificación de invariantes \(\to\) experimento reproducible \(\to\) afirmación de utilidad}. La ausencia de una etapa debe quedar declarada; el documento no debe colapsarlas en una sola conclusión.
+
+\clearpage
+
+\section{Anexo E. Cuestiones abiertas y control de cambios}\label{anexo-e.-cuestiones-abiertas-y-control-de-cambios}
+
+\subsection{E.1. Decisiones pendientes para la versión 0.2}\label{e.1.-decisiones-pendientes-para-la-versiuxf3n-0.2}
+
+\begingroup\fontsize{10}{12.5}\selectfont
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1200}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4700}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4100}}@{}}
+\caption{Decisiones pendientes para la versión 0.2}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Código}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Pregunta}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Por qué importa}
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\caption*{\textbf{\tablename~\thetable\ (continuación)}}\\
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Código}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Pregunta}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Por qué importa}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{OPEN-01} & ¿Cómo se elige el centro de una hija para tres o más progenitoras? & Admisibilidad y rendimiento geométrico \\
+\texttt{OPEN-02} & ¿Qué semilla interior y factores de escala se admiten para desplegar un mundo? & Implementar Tiers sin violar la contención \\
+\texttt{OPEN-03} & ¿Puede haber varias hijas regionales con las mismas progenitoras? & Identidad, capacidad y coste \\
+\texttt{OPEN-04} & ¿Qué ruta se permite entre módulos sin una intersección regional directa? & Conectividad y completitud de tareas \\
+\texttt{OPEN-05} & ¿Qué estado persiste tras terminar una tarea o desvincularse una progenitora? & Memoria y permisos \\
+\texttt{OPEN-06} & ¿Cómo se estiman necesidad de crecimiento y beneficio de nuevos módulos? & Evitar expansión improductiva \\
+\texttt{OPEN-07} & ¿Cuál es el protocolo de concurrencia y consistencia de mensajes? & Evitar pérdidas, bloqueos y resultados obsoletos \\
+\texttt{OPEN-08} & ¿Qué tipos de estado y operadores matemáticos deben admitirse en el núcleo? & Formalización computacional tipada \\
+\texttt{OPEN-09} & ¿Cómo se certifica el resultado de una tarea arbitraria? & Criterio de finalización seguro \\
+\texttt{OPEN-10} & ¿Qué capacidades del subsistema pueden aprenderse en lugar de programarse? & Especialización emergente y evaluación \\
+\texttt{OPEN-11} & ¿Cuáles son las cotas geométricas y duplicidades reales de la semilla de 259 instancias? & Compatibilidad entre visualización y estructura matemática \\
+\texttt{OPEN-12} & ¿Qué propiedades cuánticas, si alguna, son relevantes para un operador definido sobre Trinity? & Evitar extrapolaciones no justificadas \\
+\end{longtable}\endgroup
+
+\subsection{E.2. Control de cambios}\label{e.2.-control-de-cambios}
+
+\begingroup\fontsize{10}{12.5}\selectfont
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1600}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.7400}}@{}}
+\caption{Control de cambios de la especificación}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Versión}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Fecha}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Contenido}
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\caption*{\textbf{\tablename~\thetable\ (continuación)}}\\
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Versión}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Fecha}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Contenido}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{0.1} & 17-10-2026 & Primera organización integral de comportamientos: mundos interiores, jerarquía Tier/generación, hijas regionales, mensajería, crecimiento, desvinculación e invariantes. \\
+\end{longtable}\endgroup
+
+\subsection{E.3. Criterio de revisión de futuras versiones}\label{e.3.-criterio-de-revisiuxf3n-de-futuras-versiones}
+
+Una nueva versión deberá identificar: la regla que cambia, su justificación, ejemplos afectados, invariantes que permanecen, nuevos casos especiales, y compatibilidad con la geometría original. Un cambio experimental de implementación no constituye por sí mismo una modificación del núcleo de Trinity.
+
+\section{Cierre}\label{cierre}
+
+Trinity, en esta especificación, no se reduce a una agrupación visual de esferas ni a una red de nodos con conexiones binarias. Es una \textbf{propuesta de arquitectura computacional modular y recursiva} en la que geometría, genealogía, pertenencia a mundos y actividad de comunicación se modelan por separado. Los módulos resuelven problemas en subsistemas interiores, pueden cooperar con sus pares a través de hijas regionales y reportan soluciones consolidadas por una cadena de responsabilidad cuyo punto superior es la envolvente suprema.
+
+La condición fundamental para avanzar ya no es agregar complejidad geométrica indiscriminada. Es demostrar que estas reglas pueden implementarse sin contradicciones, que sus operadores son precisos y que sus decisiones de comunicación y crecimiento producen beneficios medibles para clases concretas de problemas.
+
+\textbf{Fin de la especificación de comportamiento y organización computacional recursiva, v0.1.}
+
+\textbf{Nota de esta edición.} Composición conforme al sistema Michelangelus autoral v3.0. Las figuras de apoyo se elaboraron para esta edición; los diagramas originales se redibujaron en TikZ. Se conservan la versión técnica 0.1, su alcance y las decisiones abiertas. Las referencias históricas del anexo D proceden del documento fuente y no se han verificado con materiales adicionales.
+
+\end{document}

@@ -1,0 +1,437 @@
+{
+  "iterations": 108,
+  "history": [
+    [
+      0,
+      1.0
+    ],
+    [
+      10,
+      0.08820418050889883
+    ],
+    [
+      20,
+      0.004515652341782745
+    ],
+    [
+      30,
+      0.00035210129112721566
+    ],
+    [
+      40,
+      2.0868717746893055e-05
+    ],
+    [
+      50,
+      1.616855881426598e-06
+    ],
+    [
+      60,
+      9.897749693486325e-08
+    ],
+    [
+      70,
+      8.854175740032002e-09
+    ],
+    [
+      80,
+      5.854698957085099e-10
+    ],
+    [
+      90,
+      4.913652962892518e-11
+    ],
+    [
+      100,
+      2.7574887653603715e-12
+    ],
+    [
+      108,
+      4.143780966347034e-13
+    ]
+  ],
+  "converged": true,
+  "passed": true,
+  "revision": "v0.6",
+  "n": 63,
+  "method": "multilevel",
+  "local_tolerance": 0.5,
+  "policy": "full",
+  "recursive": true,
+  "seconds": 58.65218670000468,
+  "phases_seconds": {
+    "setup": 0.12337950000073761,
+    "numeric": 27.930863000510726,
+    "coordination": 4.819357699772809,
+    "certification": 6.314103200362297,
+    "trace": 0.016798800010292325,
+    "final": 0.003027699996891897,
+    "other": 19.444656799350923
+  },
+  "work": {
+    "coarse_factorizations": 9,
+    "factor_nonzeros": 136622,
+    "krylov_point_visits": 1735826274,
+    "global_reductions": 2298,
+    "boundary_point_copies": 88759543,
+    "local_operator_nonzero_visits": 7824613752,
+    "transfer_nonzero_visits": 355285712,
+    "coarse_triangular_nonzero_visits": 43419966,
+    "coarse_solves": 2896,
+    "coarse_certificates": 2896,
+    "certificate_nonzero_visits": 518710040,
+    "local_solves": 2100,
+    "local_iterations": 2896,
+    "local_certificates": 2100,
+    "seed_point_updates": 17744016,
+    "regional_point_updates": 58063176,
+    "operator_nonzero_visits": 205455285,
+    "operator_applications": 119,
+    "final_operator_nonzero_visits": 1726515,
+    "weighted_visits": 10760844736
+  },
+  "communication": {
+    "peak_pending": 1,
+    "regional_messages": 10482,
+    "regional_bytes": 2663797551,
+    "root_messages": 7971,
+    "root_bytes": 6123533
+  },
+  "routes": {
+    "L1>P1:RESOURCE_REQUEST": 1,
+    "P1>E:RESOURCE_REQUEST": 1,
+    "E>P1:TASK_ASSIGN": 1,
+    "P1>L1:TASK_ASSIGN": 1,
+    "L2>P2:RESOURCE_REQUEST": 1,
+    "P2>E:RESOURCE_REQUEST": 1,
+    "E>P2:TASK_ASSIGN": 1,
+    "P2>L2:TASK_ASSIGN": 1,
+    "L3>P3:RESOURCE_REQUEST": 1,
+    "P3>E:RESOURCE_REQUEST": 1,
+    "E>P3:TASK_ASSIGN": 1,
+    "P3>L3:TASK_ASSIGN": 1,
+    "P1>E:WORLD_RESULT": 2526,
+    "P2>E:WORLD_RESULT": 2526,
+    "P3>E:WORLD_RESULT": 2526,
+    "P1>L1:WORK_REQUEST": 108,
+    "L1>L1-S1:WORK_REQUEST": 271,
+    "L1-S1>L1-H:CONTRIBUTION": 271,
+    "L1>L1-S2:WORK_REQUEST": 271,
+    "L1-S2>L1-H:CONTRIBUTION": 271,
+    "L1-H>L1-S1:REGIONAL_RESULT": 271,
+    "L1-S1>L1:WORLD_RESULT": 271,
+    "L1-H>L1-S2:REGIONAL_RESULT": 271,
+    "L1-S2>L1:WORLD_RESULT": 271,
+    "L1>P1:WORLD_RESULT": 108,
+    "P1>H:CONTRIBUTION": 562,
+    "H>P2:REGIONAL_RESULT": 454,
+    "P2>L2:WORK_REQUEST": 108,
+    "L2>L2-S1:WORK_REQUEST": 299,
+    "L2-S1>L2-H:CONTRIBUTION": 299,
+    "L2>L2-S2:WORK_REQUEST": 299,
+    "L2-S2>L2-H:CONTRIBUTION": 299,
+    "L2-H>L2-S1:REGIONAL_RESULT": 299,
+    "L2-S1>L2:WORLD_RESULT": 299,
+    "L2-H>L2-S2:REGIONAL_RESULT": 299,
+    "L2-S2>L2:WORLD_RESULT": 299,
+    "L2>P2:WORLD_RESULT": 108,
+    "P2>H:CONTRIBUTION": 454,
+    "H>P3:REGIONAL_RESULT": 562,
+    "P3>L3:WORK_REQUEST": 108,
+    "L3>L3-S1:WORK_REQUEST": 318,
+    "L3-S1>L3-H:CONTRIBUTION": 318,
+    "L3>L3-S2:WORK_REQUEST": 318,
+    "L3-S2>L3-H:CONTRIBUTION": 318,
+    "L3-H>L3-S1:REGIONAL_RESULT": 318,
+    "L3-S1>L3:WORLD_RESULT": 318,
+    "L3-H>L3-S2:REGIONAL_RESULT": 318,
+    "L3-S2>L3:WORLD_RESULT": 318,
+    "L3>P3:WORLD_RESULT": 108,
+    "P3>H:CONTRIBUTION": 346,
+    "H>P1:REGIONAL_RESULT": 346,
+    "E>P1:WORK_REQUEST": 119,
+    "E>P2:WORK_REQUEST": 119,
+    "E>P3:WORK_REQUEST": 119,
+    "P1>E:PROGRESS": 10,
+    "P2>E:PROGRESS": 10,
+    "P3>E:PROGRESS": 10
+  },
+  "ledger": [
+    [
+      10,
+      "e5ba176fc232d5ef4425f9cd84edcff8d7f0e8d7f60099efbfcd94d56717556f",
+      "390ac335f7bf5546be8f8928a0e96fc5fb84f8f6c20b7748499409e7f3afb6ca",
+      [
+        0,
+        1,
+        2
+      ]
+    ],
+    [
+      20,
+      "3d3af3485172330fb36d8842758036cd3598853999cbb122f8111de1152a17ba",
+      "1d3235896b6b9cb4243aea41bb74d53de5b3907bfe2bcb586f7e0a4a640b237b",
+      [
+        0,
+        1,
+        2
+      ]
+    ],
+    [
+      30,
+      "99321ea4235d61b20443cabf96c61a16004765c8cf978f93fd35823215549b2d",
+      "ed8159ca2fcc4a5c31a1cd1b44b840a04ba4cb36d59f8f7e9940748e0fd278c3",
+      [
+        0,
+        1,
+        2
+      ]
+    ],
+    [
+      40,
+      "5d03307a3ff99cd73ae3651e89b33164dad192ed226a7a29123e024af87f9bf7",
+      "d39d3208de0d129a8fe19652d34632631679eb546b9bf2a7265ad5efb4caa34e",
+      [
+        0,
+        1,
+        2
+      ]
+    ],
+    [
+      50,
+      "caaafe6a896607d5c13c55a11d16c3a6a4aa9b8f77d4a1ed9d5e4157bb6e1752",
+      "a0d47eec236891a8ab20fad33d23be0e99d8b56cfc53a58519860baab4e9daa1",
+      [
+        0,
+        1,
+        2
+      ]
+    ],
+    [
+      60,
+      "24d8f93cfeefb7ebe313cd91622d5117a617aee4c5bd3345ee3a8981836d622d",
+      "bc44b0d59af0178aea786999e67ecd4ca3014853610cb5dbf0d2f28f51ae2306",
+      [
+        0,
+        1,
+        2
+      ]
+    ],
+    [
+      70,
+      "cf4c8043951f9afb50634f18d555749e97e5987da90c28c6aeca937ffc844f5a",
+      "3191dfe90706b4e3b0a9aaacd241a95d0cd020f62b18791b51ae9775015fd7d2",
+      [
+        0,
+        1,
+        2
+      ]
+    ],
+    [
+      80,
+      "656517db50bed747d8438c499ce3d8910c502f9056a6005ed827897d25046ac9",
+      "e79d9f264419cd17a82f85b80115109b4fbb6ff65ca90497025dd18e767bc67e",
+      [
+        0,
+        1,
+        2
+      ]
+    ],
+    [
+      90,
+      "74b5373ea26ee7db99d60f62ef194aa2f36374477596d3a8eac81ed51067aef9",
+      "4d176bbc860229d843827836066f0e0684aa642339d8485f2de09a08195404ee",
+      [
+        0,
+        1,
+        2
+      ]
+    ],
+    [
+      100,
+      "1b2fefb6eaf947d70fc0c8e68282dc6bae223c18e9d6d4b5655b93bdfbb26e6b",
+      "b0cee4c8793b9452b8632f7e23aac2b66ba1a30c5ed406146a2bd5abd7515a75",
+      [
+        0,
+        1,
+        2
+      ]
+    ],
+    [
+      108,
+      "76de2ce975307bb013854d35d64e9d6126f7a47b2f612cceeac8058ffdf91e51",
+      "c5839071f1737c301d1060127001e7a5ec905b124ced30870adaf2744c3ad880",
+      [
+        0,
+        1,
+        2
+      ]
+    ]
+  ],
+  "activations": [
+    {
+      "region": 1,
+      "iteration": 0,
+      "modules": 11,
+      "tier": 3
+    },
+    {
+      "region": 2,
+      "iteration": 0,
+      "modules": 14,
+      "tier": 3
+    },
+    {
+      "region": 3,
+      "iteration": 0,
+      "modules": 17,
+      "tier": 3
+    }
+  ],
+  "regional_history": [
+    [
+      [
+        0,
+        1.0
+      ],
+      [
+        10,
+        0.04179351823601379
+      ],
+      [
+        20,
+        0.0022973650506380363
+      ],
+      [
+        30,
+        0.00015491465276133414
+      ],
+      [
+        40,
+        1.245053684377509e-05
+      ],
+      [
+        50,
+        8.38712447071412e-07
+      ],
+      [
+        60,
+        6.311660123339873e-08
+      ],
+      [
+        70,
+        4.101894175441565e-09
+      ],
+      [
+        80,
+        3.7270072119702937e-10
+      ],
+      [
+        90,
+        2.610098092569062e-11
+      ],
+      [
+        100,
+        1.6228740588662388e-12
+      ]
+    ],
+    [
+      [
+        0,
+        1.0
+      ],
+      [
+        10,
+        0.06518994099018709
+      ],
+      [
+        20,
+        0.003164483593317458
+      ],
+      [
+        30,
+        0.0002887326276835799
+      ],
+      [
+        40,
+        1.7921921309664606e-05
+      ],
+      [
+        50,
+        1.0361731460709362e-06
+      ],
+      [
+        60,
+        7.283196713544623e-08
+      ],
+      [
+        70,
+        4.647455071274217e-09
+      ],
+      [
+        80,
+        4.363083272941454e-10
+      ],
+      [
+        90,
+        2.4089925672819462e-11
+      ],
+      [
+        100,
+        1.7924363733039876e-12
+      ]
+    ],
+    [
+      [
+        0,
+        1.0
+      ],
+      [
+        10,
+        0.09018805615060237
+      ],
+      [
+        20,
+        0.00542315802184731
+      ],
+      [
+        30,
+        0.00030852006772170813
+      ],
+      [
+        40,
+        2.1197809571054587e-05
+      ],
+      [
+        50,
+        1.4089828846494872e-06
+      ],
+      [
+        60,
+        7.765834083008225e-08
+      ],
+      [
+        70,
+        7.130774069621142e-09
+      ],
+      [
+        80,
+        3.1486943324577805e-10
+      ],
+      [
+        90,
+        3.682408090092091e-11
+      ],
+      [
+        100,
+        1.6013489628563045e-12
+      ]
+    ]
+  ],
+  "structure_passed": true,
+  "module_count": 17,
+  "relative_residual": 4.143780966347032e-13,
+  "peak_rss_bytes": 369881088,
+  "model": "R-multilevel-full",
+  "pid": 4760
+}

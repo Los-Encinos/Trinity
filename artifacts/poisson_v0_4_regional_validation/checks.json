@@ -1,0 +1,30 @@
+{
+  "whole_suite": {
+    "command": "uv run --locked pytest -q",
+    "passed": 326,
+    "seconds": 156.21,
+    "exit_code": 0,
+    "post_measurement": true,
+    "scope": "Final frozen regional revision; complete repository suite.",
+    "log_sha256": "525887959b8b50284e6840b97d1b0fe2a721a3bc013742d5c0c2d9a32319cad9"
+  },
+  "final_targeted": {
+    "command": "uv run --locked pytest -q tests/test_poisson_scaling.py tests/test_poisson_scaling_preflight.py",
+    "passed": 21,
+    "seconds": 1.64,
+    "scope": "Final regional revision, identity binding in all four meshes, native activation, preflight."
+  },
+  "ruff": "Repository-wide check and format passed (100 files); final derived analysis checked separately.",
+  "final_targeted_sources_sha256": {
+    "src/trinity/poisson_scaling.py": "bb1b2b1632302c889e8f83741aecbdf05a64219d98ff76ae348924e034c4badd",
+    "experiments/run_poisson_scaling.py": "b11b541e6b747d0b3b8b31d9eade5161c3c28814a016e7f692de62ffa7a8335a",
+    "tests/test_poisson_scaling.py": "db0f405558cf1a6886c6a5f1591197581f80e6cb51084dfd14bf393977994bf3",
+    "tests/test_poisson_scaling_preflight.py": "be5c8d1d5e1b0f35682deac166df62c5a54b69e67c60077133d8bf6e64bf7c1e"
+  },
+  "earlier_regression": {
+    "command": "uv run --locked pytest -q",
+    "passed": 321,
+    "seconds": 157.65,
+    "scope": "Before final actor identity correction and final accounting counters; existing kernels untouched elsewhere."
+  }
+}

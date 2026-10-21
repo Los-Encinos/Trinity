@@ -1,0 +1,199 @@
+{
+  "iterations": 31,
+  "history": [
+    [
+      0,
+      1.0
+    ],
+    [
+      10,
+      0.00012413914770897697
+    ],
+    [
+      20,
+      6.771796185379313e-09
+    ],
+    [
+      30,
+      7.604228748064172e-13
+    ],
+    [
+      31,
+      3.083330181279901e-13
+    ]
+  ],
+  "converged": true,
+  "passed": true,
+  "revision": "v0.6",
+  "n": 15,
+  "method": "multilevel",
+  "local_tolerance": 0.5,
+  "policy": "full",
+  "recursive": false,
+  "seconds": 0.15159130000392906,
+  "phases_seconds": {
+    "setup": 0.0035705999907804653,
+    "numeric": 0.057214300031773746,
+    "coordination": 0.0,
+    "certification": 0.015687499893829226,
+    "trace": 0.00014279999595601112,
+    "final": 0.0003147000024910085,
+    "other": 0.0746614000890986
+  },
+  "work": {
+    "coarse_factorizations": 3,
+    "factor_nonzeros": 79698,
+    "local_factorizations": 6,
+    "krylov_point_visits": 6037875,
+    "global_reductions": 590,
+    "boundary_point_copies": 372297,
+    "local_operator_nonzero_visits": 12051060,
+    "transfer_nonzero_visits": 537996,
+    "coarse_triangular_nonzero_visits": 1895266,
+    "coarse_solves": 107,
+    "coarse_certificates": 107,
+    "certificate_nonzero_visits": 1905427,
+    "local_triangular_nonzero_visits": 948448,
+    "local_solves": 307,
+    "local_iterations": 321,
+    "local_certificates": 307,
+    "seed_point_updates": 32100,
+    "regional_point_updates": 234608,
+    "operator_nonzero_visits": 779625,
+    "operator_applications": 35,
+    "final_operator_nonzero_visits": 22275,
+    "weighted_visits": 24444680
+  },
+  "communication": {},
+  "routes": {},
+  "ledger": [
+    [
+      10,
+      "0000000000000000000000000000000000000000000000000000000000000000",
+      "559214e00868239faae4f58ddd7867dd1d28a2cd38c876a286ea1a8a90a21c2b",
+      [
+        0,
+        1,
+        2
+      ]
+    ],
+    [
+      20,
+      "0000000000000000000000000000000000000000000000000000000000000000",
+      "c2abb67c054728beff4206b88dc0c5cc04ab27645bca23db6503f685ca403bde",
+      [
+        0,
+        1,
+        2
+      ]
+    ],
+    [
+      30,
+      "0000000000000000000000000000000000000000000000000000000000000000",
+      "ddafe33da0fef4231d51a8306c7128ff4716836a28ba1d17ec802b7b9db41fc5",
+      [
+        0,
+        1,
+        2
+      ]
+    ],
+    [
+      31,
+      "0000000000000000000000000000000000000000000000000000000000000000",
+      "edf1abd0915a65c82f2bd5b8be1947080310ab005939f26f92c2db0fd93aea56",
+      [
+        0,
+        1,
+        2
+      ]
+    ]
+  ],
+  "activations": [
+    {
+      "region": 1,
+      "iteration": 0,
+      "modules": 11,
+      "tier": 3
+    },
+    {
+      "region": 2,
+      "iteration": 0,
+      "modules": 14,
+      "tier": 3
+    },
+    {
+      "region": 3,
+      "iteration": 0,
+      "modules": 17,
+      "tier": 3
+    }
+  ],
+  "regional_history": [
+    [
+      [
+        0,
+        1.0
+      ],
+      [
+        10,
+        0.00010362323951317232
+      ],
+      [
+        20,
+        5.965255587804599e-09
+      ],
+      [
+        30,
+        6.814212602696559e-13
+      ]
+    ],
+    [
+      [
+        0,
+        1.0
+      ],
+      [
+        10,
+        0.00018468220775961014
+      ],
+      [
+        20,
+        9.644450909625716e-09
+      ],
+      [
+        30,
+        8.731925030595307e-13
+      ]
+    ],
+    [
+      [
+        0,
+        1.0
+      ],
+      [
+        10,
+        0.00015889879005722478
+      ],
+      [
+        20,
+        1.1979608393836308e-08
+      ],
+      [
+        30,
+        9.299998697829567e-13
+      ]
+    ]
+  ],
+  "structure_passed": true,
+  "module_count": 17,
+  "relative_residual": 3.083330181279901e-13,
+  "peak_rss_bytes": 67137536,
+  "model": "C-multilevel-full",
+  "pid": 3816,
+  "process_seconds": 0.8926974999994854,
+  "supervised_pid": 3816,
+  "supervisor_peak_rss_bytes": 67158016,
+  "worker_returncode": 0,
+  "error_relative": 7.883548832201845e-14,
+  "residual_relative": 3.0832850784491176e-13
+}

@@ -1,0 +1,19 @@
+{
+  "pilot01": {
+    "attempts": 102,
+    "failures": 14,
+    "status": "exploratory; memory and external error defects corrected"
+  },
+  "pilot02": {
+    "attempts": 102,
+    "failures": 0,
+    "source_stable": true,
+    "manifest_sha256": "7671790ebc760ee4708b8dee0d640e1cc067778e59b49be9a9dcd93870f460be"
+  },
+  "canonical_status": "accepted after 3264 successful attempts and 102 fresh replays",
+  "pilot03": {
+    "attempts": 42,
+    "failures": 0,
+    "equivalent_pairs": 21
+  }
+}

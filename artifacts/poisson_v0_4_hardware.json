@@ -1,0 +1,13 @@
+{
+  "captured_at": "2026-10-19T00:02:06.7967381Z",
+  "cpu": [
+    {
+      "Name": "11th Gen Intel(R) Core(TM) i5-11400H @ 2.70GHz",
+      "NumberOfCores": 6,
+      "NumberOfLogicalProcessors": 12,
+      "MaxClockSpeed": 2688
+    }
+  ],
+  "total_physical_memory_bytes": 34084241408,
+  "numerical_threads": 1
+}

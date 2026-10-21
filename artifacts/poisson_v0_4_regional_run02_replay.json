@@ -1,0 +1,8072 @@
+{
+  "artifact_hashes_verified": 9432,
+  "replays": [
+    {
+      "case": "n7-uniform",
+      "model": "HG-fixed",
+      "repetition": -2,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-fixed",
+      "repetition": -2,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "HG-full",
+      "repetition": -2,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-full",
+      "repetition": -2,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-selective",
+      "repetition": -2,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-final",
+      "repetition": -2,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "HG-fixed",
+      "repetition": -2,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-fixed",
+      "repetition": -2,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "HG-full",
+      "repetition": -2,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-full",
+      "repetition": -2,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-selective",
+      "repetition": -2,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-final",
+      "repetition": -2,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "HG-fixed",
+      "repetition": -2,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-fixed",
+      "repetition": -2,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "HG-full",
+      "repetition": -2,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-full",
+      "repetition": -2,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-selective",
+      "repetition": -2,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-final",
+      "repetition": -2,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "HG-fixed",
+      "repetition": -2,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-fixed",
+      "repetition": -2,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "HG-full",
+      "repetition": -2,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-full",
+      "repetition": -2,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-selective",
+      "repetition": -2,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-final",
+      "repetition": -2,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "HG-fixed",
+      "repetition": -2,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-fixed",
+      "repetition": -2,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "HG-full",
+      "repetition": -2,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-full",
+      "repetition": -2,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-selective",
+      "repetition": -2,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-final",
+      "repetition": -2,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "HG-fixed",
+      "repetition": -2,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-fixed",
+      "repetition": -2,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "HG-full",
+      "repetition": -2,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-full",
+      "repetition": -2,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-selective",
+      "repetition": -2,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-final",
+      "repetition": -2,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "HG-fixed",
+      "repetition": -2,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-fixed",
+      "repetition": -2,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "HG-full",
+      "repetition": -2,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-full",
+      "repetition": -2,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-selective",
+      "repetition": -2,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-final",
+      "repetition": -2,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-fixed",
+      "repetition": -1,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "HG-full",
+      "repetition": -1,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-full",
+      "repetition": -1,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-selective",
+      "repetition": -1,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-final",
+      "repetition": -1,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "HG-fixed",
+      "repetition": -1,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-fixed",
+      "repetition": -1,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "HG-full",
+      "repetition": -1,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-full",
+      "repetition": -1,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-selective",
+      "repetition": -1,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-final",
+      "repetition": -1,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "HG-fixed",
+      "repetition": -1,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-fixed",
+      "repetition": -1,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "HG-full",
+      "repetition": -1,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-full",
+      "repetition": -1,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-selective",
+      "repetition": -1,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-final",
+      "repetition": -1,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "HG-fixed",
+      "repetition": -1,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-fixed",
+      "repetition": -1,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "HG-full",
+      "repetition": -1,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-full",
+      "repetition": -1,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-selective",
+      "repetition": -1,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-final",
+      "repetition": -1,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "HG-fixed",
+      "repetition": -1,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-fixed",
+      "repetition": -1,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "HG-full",
+      "repetition": -1,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-full",
+      "repetition": -1,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-selective",
+      "repetition": -1,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-final",
+      "repetition": -1,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "HG-fixed",
+      "repetition": -1,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-fixed",
+      "repetition": -1,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "HG-full",
+      "repetition": -1,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-full",
+      "repetition": -1,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-selective",
+      "repetition": -1,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-final",
+      "repetition": -1,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "HG-fixed",
+      "repetition": -1,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-fixed",
+      "repetition": -1,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "HG-full",
+      "repetition": -1,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-full",
+      "repetition": -1,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-selective",
+      "repetition": -1,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-final",
+      "repetition": -1,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "HG-fixed",
+      "repetition": -1,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "HG-full",
+      "repetition": 0,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-full",
+      "repetition": 0,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-selective",
+      "repetition": 0,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-final",
+      "repetition": 0,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "HG-fixed",
+      "repetition": 0,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-fixed",
+      "repetition": 0,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "HG-full",
+      "repetition": 0,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-full",
+      "repetition": 0,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-selective",
+      "repetition": 0,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-final",
+      "repetition": 0,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "HG-fixed",
+      "repetition": 0,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-fixed",
+      "repetition": 0,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "HG-full",
+      "repetition": 0,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-full",
+      "repetition": 0,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-selective",
+      "repetition": 0,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-final",
+      "repetition": 0,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "HG-fixed",
+      "repetition": 0,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-fixed",
+      "repetition": 0,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "HG-full",
+      "repetition": 0,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-full",
+      "repetition": 0,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-selective",
+      "repetition": 0,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-final",
+      "repetition": 0,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "HG-fixed",
+      "repetition": 0,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-fixed",
+      "repetition": 0,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "HG-full",
+      "repetition": 0,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-full",
+      "repetition": 0,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-selective",
+      "repetition": 0,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-final",
+      "repetition": 0,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "HG-fixed",
+      "repetition": 0,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-fixed",
+      "repetition": 0,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "HG-full",
+      "repetition": 0,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-full",
+      "repetition": 0,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-selective",
+      "repetition": 0,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-final",
+      "repetition": 0,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "HG-fixed",
+      "repetition": 0,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-fixed",
+      "repetition": 0,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "HG-full",
+      "repetition": 0,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-full",
+      "repetition": 0,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-selective",
+      "repetition": 0,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-final",
+      "repetition": 0,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "HG-fixed",
+      "repetition": 0,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-fixed",
+      "repetition": 0,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-full",
+      "repetition": 1,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-selective",
+      "repetition": 1,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-final",
+      "repetition": 1,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "HG-fixed",
+      "repetition": 1,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-fixed",
+      "repetition": 1,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "HG-full",
+      "repetition": 1,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-full",
+      "repetition": 1,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-selective",
+      "repetition": 1,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-final",
+      "repetition": 1,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "HG-fixed",
+      "repetition": 1,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-fixed",
+      "repetition": 1,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "HG-full",
+      "repetition": 1,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-full",
+      "repetition": 1,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-selective",
+      "repetition": 1,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-final",
+      "repetition": 1,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "HG-fixed",
+      "repetition": 1,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-fixed",
+      "repetition": 1,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "HG-full",
+      "repetition": 1,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-full",
+      "repetition": 1,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-selective",
+      "repetition": 1,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-final",
+      "repetition": 1,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "HG-fixed",
+      "repetition": 1,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-fixed",
+      "repetition": 1,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "HG-full",
+      "repetition": 1,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-full",
+      "repetition": 1,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-selective",
+      "repetition": 1,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-final",
+      "repetition": 1,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "HG-fixed",
+      "repetition": 1,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-fixed",
+      "repetition": 1,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "HG-full",
+      "repetition": 1,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-full",
+      "repetition": 1,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-selective",
+      "repetition": 1,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-final",
+      "repetition": 1,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "HG-fixed",
+      "repetition": 1,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-fixed",
+      "repetition": 1,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "HG-full",
+      "repetition": 1,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-full",
+      "repetition": 1,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-selective",
+      "repetition": 1,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-final",
+      "repetition": 1,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "HG-fixed",
+      "repetition": 1,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-fixed",
+      "repetition": 1,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "HG-full",
+      "repetition": 1,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-selective",
+      "repetition": 2,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-final",
+      "repetition": 2,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "HG-fixed",
+      "repetition": 2,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-fixed",
+      "repetition": 2,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "HG-full",
+      "repetition": 2,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-full",
+      "repetition": 2,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-selective",
+      "repetition": 2,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-final",
+      "repetition": 2,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "HG-fixed",
+      "repetition": 2,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-fixed",
+      "repetition": 2,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "HG-full",
+      "repetition": 2,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-full",
+      "repetition": 2,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-selective",
+      "repetition": 2,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-final",
+      "repetition": 2,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "HG-fixed",
+      "repetition": 2,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-fixed",
+      "repetition": 2,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "HG-full",
+      "repetition": 2,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-full",
+      "repetition": 2,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-selective",
+      "repetition": 2,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-final",
+      "repetition": 2,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "HG-fixed",
+      "repetition": 2,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-fixed",
+      "repetition": 2,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "HG-full",
+      "repetition": 2,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-full",
+      "repetition": 2,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-selective",
+      "repetition": 2,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-final",
+      "repetition": 2,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "HG-fixed",
+      "repetition": 2,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-fixed",
+      "repetition": 2,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "HG-full",
+      "repetition": 2,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-full",
+      "repetition": 2,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-selective",
+      "repetition": 2,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-final",
+      "repetition": 2,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "HG-fixed",
+      "repetition": 2,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-fixed",
+      "repetition": 2,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "HG-full",
+      "repetition": 2,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-full",
+      "repetition": 2,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-selective",
+      "repetition": 2,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-final",
+      "repetition": 2,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "HG-fixed",
+      "repetition": 2,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-fixed",
+      "repetition": 2,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "HG-full",
+      "repetition": 2,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-full",
+      "repetition": 2,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-final",
+      "repetition": 3,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "HG-fixed",
+      "repetition": 3,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-fixed",
+      "repetition": 3,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "HG-full",
+      "repetition": 3,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-full",
+      "repetition": 3,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-selective",
+      "repetition": 3,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-final",
+      "repetition": 3,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "HG-fixed",
+      "repetition": 3,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-fixed",
+      "repetition": 3,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "HG-full",
+      "repetition": 3,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-full",
+      "repetition": 3,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-selective",
+      "repetition": 3,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-final",
+      "repetition": 3,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "HG-fixed",
+      "repetition": 3,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-fixed",
+      "repetition": 3,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "HG-full",
+      "repetition": 3,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-full",
+      "repetition": 3,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-selective",
+      "repetition": 3,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-final",
+      "repetition": 3,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "HG-fixed",
+      "repetition": 3,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-fixed",
+      "repetition": 3,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "HG-full",
+      "repetition": 3,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-full",
+      "repetition": 3,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-selective",
+      "repetition": 3,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-final",
+      "repetition": 3,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "HG-fixed",
+      "repetition": 3,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-fixed",
+      "repetition": 3,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "HG-full",
+      "repetition": 3,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-full",
+      "repetition": 3,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-selective",
+      "repetition": 3,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-final",
+      "repetition": 3,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "HG-fixed",
+      "repetition": 3,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-fixed",
+      "repetition": 3,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "HG-full",
+      "repetition": 3,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-full",
+      "repetition": 3,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-selective",
+      "repetition": 3,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-final",
+      "repetition": 3,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "HG-fixed",
+      "repetition": 3,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-fixed",
+      "repetition": 3,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "HG-full",
+      "repetition": 3,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-full",
+      "repetition": 3,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-selective",
+      "repetition": 3,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "HG-fixed",
+      "repetition": 4,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-fixed",
+      "repetition": 4,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "HG-full",
+      "repetition": 4,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-full",
+      "repetition": 4,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-selective",
+      "repetition": 4,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-final",
+      "repetition": 4,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "HG-fixed",
+      "repetition": 4,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-fixed",
+      "repetition": 4,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "HG-full",
+      "repetition": 4,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-full",
+      "repetition": 4,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-selective",
+      "repetition": 4,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-final",
+      "repetition": 4,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "HG-fixed",
+      "repetition": 4,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-fixed",
+      "repetition": 4,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "HG-full",
+      "repetition": 4,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-full",
+      "repetition": 4,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-selective",
+      "repetition": 4,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-final",
+      "repetition": 4,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "HG-fixed",
+      "repetition": 4,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-fixed",
+      "repetition": 4,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "HG-full",
+      "repetition": 4,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-full",
+      "repetition": 4,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-selective",
+      "repetition": 4,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-final",
+      "repetition": 4,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "HG-fixed",
+      "repetition": 4,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-fixed",
+      "repetition": 4,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "HG-full",
+      "repetition": 4,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-full",
+      "repetition": 4,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-selective",
+      "repetition": 4,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-final",
+      "repetition": 4,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "HG-fixed",
+      "repetition": 4,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-fixed",
+      "repetition": 4,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "HG-full",
+      "repetition": 4,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-full",
+      "repetition": 4,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-selective",
+      "repetition": 4,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-final",
+      "repetition": 4,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "HG-fixed",
+      "repetition": 4,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-fixed",
+      "repetition": 4,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "HG-full",
+      "repetition": 4,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-full",
+      "repetition": 4,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-selective",
+      "repetition": 4,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-final",
+      "repetition": 4,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-fixed",
+      "repetition": 5,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "HG-full",
+      "repetition": 5,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-full",
+      "repetition": 5,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-selective",
+      "repetition": 5,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-final",
+      "repetition": 5,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "HG-fixed",
+      "repetition": 5,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-fixed",
+      "repetition": 5,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "HG-full",
+      "repetition": 5,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-full",
+      "repetition": 5,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-selective",
+      "repetition": 5,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-final",
+      "repetition": 5,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "HG-fixed",
+      "repetition": 5,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-fixed",
+      "repetition": 5,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "HG-full",
+      "repetition": 5,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-full",
+      "repetition": 5,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-selective",
+      "repetition": 5,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-final",
+      "repetition": 5,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "HG-fixed",
+      "repetition": 5,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-fixed",
+      "repetition": 5,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "HG-full",
+      "repetition": 5,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-full",
+      "repetition": 5,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-selective",
+      "repetition": 5,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-final",
+      "repetition": 5,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "HG-fixed",
+      "repetition": 5,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-fixed",
+      "repetition": 5,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "HG-full",
+      "repetition": 5,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-full",
+      "repetition": 5,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-selective",
+      "repetition": 5,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-final",
+      "repetition": 5,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "HG-fixed",
+      "repetition": 5,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-fixed",
+      "repetition": 5,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "HG-full",
+      "repetition": 5,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-full",
+      "repetition": 5,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-selective",
+      "repetition": 5,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-final",
+      "repetition": 5,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "HG-fixed",
+      "repetition": 5,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-fixed",
+      "repetition": 5,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "HG-full",
+      "repetition": 5,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-full",
+      "repetition": 5,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-selective",
+      "repetition": 5,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-final",
+      "repetition": 5,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "HG-fixed",
+      "repetition": 5,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "HG-full",
+      "repetition": 6,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-full",
+      "repetition": 6,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-selective",
+      "repetition": 6,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-final",
+      "repetition": 6,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "HG-fixed",
+      "repetition": 6,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-fixed",
+      "repetition": 6,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "HG-full",
+      "repetition": 6,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-full",
+      "repetition": 6,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-selective",
+      "repetition": 6,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-final",
+      "repetition": 6,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "HG-fixed",
+      "repetition": 6,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-fixed",
+      "repetition": 6,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "HG-full",
+      "repetition": 6,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-full",
+      "repetition": 6,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-selective",
+      "repetition": 6,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-final",
+      "repetition": 6,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "HG-fixed",
+      "repetition": 6,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-fixed",
+      "repetition": 6,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "HG-full",
+      "repetition": 6,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-full",
+      "repetition": 6,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-selective",
+      "repetition": 6,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-final",
+      "repetition": 6,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "HG-fixed",
+      "repetition": 6,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-fixed",
+      "repetition": 6,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "HG-full",
+      "repetition": 6,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-full",
+      "repetition": 6,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-selective",
+      "repetition": 6,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-final",
+      "repetition": 6,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "HG-fixed",
+      "repetition": 6,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-fixed",
+      "repetition": 6,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "HG-full",
+      "repetition": 6,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-full",
+      "repetition": 6,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-selective",
+      "repetition": 6,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-final",
+      "repetition": 6,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "HG-fixed",
+      "repetition": 6,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-fixed",
+      "repetition": 6,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "HG-full",
+      "repetition": 6,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-full",
+      "repetition": 6,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-selective",
+      "repetition": 6,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-final",
+      "repetition": 6,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "HG-fixed",
+      "repetition": 6,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-fixed",
+      "repetition": 6,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-full",
+      "repetition": 7,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-selective",
+      "repetition": 7,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-final",
+      "repetition": 7,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "HG-fixed",
+      "repetition": 7,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-fixed",
+      "repetition": 7,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "HG-full",
+      "repetition": 7,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-full",
+      "repetition": 7,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-selective",
+      "repetition": 7,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-final",
+      "repetition": 7,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "HG-fixed",
+      "repetition": 7,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-fixed",
+      "repetition": 7,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "HG-full",
+      "repetition": 7,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-full",
+      "repetition": 7,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-selective",
+      "repetition": 7,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-final",
+      "repetition": 7,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "HG-fixed",
+      "repetition": 7,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-fixed",
+      "repetition": 7,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "HG-full",
+      "repetition": 7,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-full",
+      "repetition": 7,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-selective",
+      "repetition": 7,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-final",
+      "repetition": 7,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "HG-fixed",
+      "repetition": 7,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-fixed",
+      "repetition": 7,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "HG-full",
+      "repetition": 7,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-full",
+      "repetition": 7,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-selective",
+      "repetition": 7,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-final",
+      "repetition": 7,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "HG-fixed",
+      "repetition": 7,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-fixed",
+      "repetition": 7,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "HG-full",
+      "repetition": 7,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-full",
+      "repetition": 7,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-selective",
+      "repetition": 7,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-final",
+      "repetition": 7,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "HG-fixed",
+      "repetition": 7,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-fixed",
+      "repetition": 7,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "HG-full",
+      "repetition": 7,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-full",
+      "repetition": 7,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-selective",
+      "repetition": 7,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-final",
+      "repetition": 7,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "HG-fixed",
+      "repetition": 7,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-fixed",
+      "repetition": 7,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "HG-full",
+      "repetition": 7,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-selective",
+      "repetition": 8,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-final",
+      "repetition": 8,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "HG-fixed",
+      "repetition": 8,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-fixed",
+      "repetition": 8,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "HG-full",
+      "repetition": 8,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-full",
+      "repetition": 8,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-selective",
+      "repetition": 8,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-final",
+      "repetition": 8,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "HG-fixed",
+      "repetition": 8,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-fixed",
+      "repetition": 8,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "HG-full",
+      "repetition": 8,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-full",
+      "repetition": 8,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-selective",
+      "repetition": 8,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-final",
+      "repetition": 8,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "HG-fixed",
+      "repetition": 8,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-fixed",
+      "repetition": 8,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "HG-full",
+      "repetition": 8,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-full",
+      "repetition": 8,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-selective",
+      "repetition": 8,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-final",
+      "repetition": 8,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "HG-fixed",
+      "repetition": 8,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-fixed",
+      "repetition": 8,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "HG-full",
+      "repetition": 8,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-full",
+      "repetition": 8,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-selective",
+      "repetition": 8,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-final",
+      "repetition": 8,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "HG-fixed",
+      "repetition": 8,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-fixed",
+      "repetition": 8,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "HG-full",
+      "repetition": 8,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-full",
+      "repetition": 8,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-selective",
+      "repetition": 8,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-final",
+      "repetition": 8,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "HG-fixed",
+      "repetition": 8,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-fixed",
+      "repetition": 8,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "HG-full",
+      "repetition": 8,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-full",
+      "repetition": 8,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-selective",
+      "repetition": 8,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-final",
+      "repetition": 8,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "HG-fixed",
+      "repetition": 8,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-fixed",
+      "repetition": 8,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "HG-full",
+      "repetition": 8,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-full",
+      "repetition": 8,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-final",
+      "repetition": 9,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "HG-fixed",
+      "repetition": 9,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-fixed",
+      "repetition": 9,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "HG-full",
+      "repetition": 9,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-full",
+      "repetition": 9,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-selective",
+      "repetition": 9,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-final",
+      "repetition": 9,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "HG-fixed",
+      "repetition": 9,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-fixed",
+      "repetition": 9,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "HG-full",
+      "repetition": 9,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-full",
+      "repetition": 9,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-selective",
+      "repetition": 9,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-final",
+      "repetition": 9,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "HG-fixed",
+      "repetition": 9,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-fixed",
+      "repetition": 9,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "HG-full",
+      "repetition": 9,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-full",
+      "repetition": 9,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-selective",
+      "repetition": 9,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-final",
+      "repetition": 9,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "HG-fixed",
+      "repetition": 9,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-fixed",
+      "repetition": 9,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "HG-full",
+      "repetition": 9,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-full",
+      "repetition": 9,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-selective",
+      "repetition": 9,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-final",
+      "repetition": 9,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "HG-fixed",
+      "repetition": 9,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-fixed",
+      "repetition": 9,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "HG-full",
+      "repetition": 9,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-full",
+      "repetition": 9,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-selective",
+      "repetition": 9,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-final",
+      "repetition": 9,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "HG-fixed",
+      "repetition": 9,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-fixed",
+      "repetition": 9,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "HG-full",
+      "repetition": 9,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-full",
+      "repetition": 9,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-selective",
+      "repetition": 9,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-final",
+      "repetition": 9,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "HG-fixed",
+      "repetition": 9,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-fixed",
+      "repetition": 9,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "HG-full",
+      "repetition": 9,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-full",
+      "repetition": 9,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-selective",
+      "repetition": 9,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "HG-fixed",
+      "repetition": 10,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-fixed",
+      "repetition": 10,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "HG-full",
+      "repetition": 10,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-full",
+      "repetition": 10,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-selective",
+      "repetition": 10,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-final",
+      "repetition": 10,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "HG-fixed",
+      "repetition": 10,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-fixed",
+      "repetition": 10,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "HG-full",
+      "repetition": 10,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-full",
+      "repetition": 10,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-selective",
+      "repetition": 10,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-final",
+      "repetition": 10,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "HG-fixed",
+      "repetition": 10,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-fixed",
+      "repetition": 10,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "HG-full",
+      "repetition": 10,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-full",
+      "repetition": 10,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-selective",
+      "repetition": 10,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-final",
+      "repetition": 10,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "HG-fixed",
+      "repetition": 10,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-fixed",
+      "repetition": 10,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "HG-full",
+      "repetition": 10,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-full",
+      "repetition": 10,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-selective",
+      "repetition": 10,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-final",
+      "repetition": 10,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "HG-fixed",
+      "repetition": 10,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-fixed",
+      "repetition": 10,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "HG-full",
+      "repetition": 10,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-full",
+      "repetition": 10,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-selective",
+      "repetition": 10,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-final",
+      "repetition": 10,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "HG-fixed",
+      "repetition": 10,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-fixed",
+      "repetition": 10,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "HG-full",
+      "repetition": 10,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-full",
+      "repetition": 10,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-selective",
+      "repetition": 10,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-final",
+      "repetition": 10,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "HG-fixed",
+      "repetition": 10,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-fixed",
+      "repetition": 10,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "HG-full",
+      "repetition": 10,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-full",
+      "repetition": 10,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-selective",
+      "repetition": 10,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-final",
+      "repetition": 10,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-fixed",
+      "repetition": 11,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "HG-full",
+      "repetition": 11,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-full",
+      "repetition": 11,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-selective",
+      "repetition": 11,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-final",
+      "repetition": 11,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "HG-fixed",
+      "repetition": 11,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-fixed",
+      "repetition": 11,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "HG-full",
+      "repetition": 11,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-full",
+      "repetition": 11,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-selective",
+      "repetition": 11,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-final",
+      "repetition": 11,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "HG-fixed",
+      "repetition": 11,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-fixed",
+      "repetition": 11,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "HG-full",
+      "repetition": 11,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-full",
+      "repetition": 11,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-selective",
+      "repetition": 11,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-final",
+      "repetition": 11,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "HG-fixed",
+      "repetition": 11,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-fixed",
+      "repetition": 11,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "HG-full",
+      "repetition": 11,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-full",
+      "repetition": 11,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-selective",
+      "repetition": 11,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-final",
+      "repetition": 11,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "HG-fixed",
+      "repetition": 11,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-fixed",
+      "repetition": 11,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "HG-full",
+      "repetition": 11,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-full",
+      "repetition": 11,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-selective",
+      "repetition": 11,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-final",
+      "repetition": 11,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "HG-fixed",
+      "repetition": 11,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-fixed",
+      "repetition": 11,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "HG-full",
+      "repetition": 11,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-full",
+      "repetition": 11,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-selective",
+      "repetition": 11,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-final",
+      "repetition": 11,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "HG-fixed",
+      "repetition": 11,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-fixed",
+      "repetition": 11,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "HG-full",
+      "repetition": 11,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-full",
+      "repetition": 11,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-selective",
+      "repetition": 11,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-final",
+      "repetition": 11,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "HG-fixed",
+      "repetition": 11,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "HG-full",
+      "repetition": 12,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-full",
+      "repetition": 12,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-selective",
+      "repetition": 12,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-final",
+      "repetition": 12,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "HG-fixed",
+      "repetition": 12,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-fixed",
+      "repetition": 12,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "HG-full",
+      "repetition": 12,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-full",
+      "repetition": 12,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-selective",
+      "repetition": 12,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-final",
+      "repetition": 12,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "HG-fixed",
+      "repetition": 12,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-fixed",
+      "repetition": 12,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "HG-full",
+      "repetition": 12,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-full",
+      "repetition": 12,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-selective",
+      "repetition": 12,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-final",
+      "repetition": 12,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "HG-fixed",
+      "repetition": 12,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-fixed",
+      "repetition": 12,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "HG-full",
+      "repetition": 12,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-full",
+      "repetition": 12,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-selective",
+      "repetition": 12,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-final",
+      "repetition": 12,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "HG-fixed",
+      "repetition": 12,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-fixed",
+      "repetition": 12,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "HG-full",
+      "repetition": 12,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-full",
+      "repetition": 12,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-selective",
+      "repetition": 12,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-final",
+      "repetition": 12,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "HG-fixed",
+      "repetition": 12,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-fixed",
+      "repetition": 12,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "HG-full",
+      "repetition": 12,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-full",
+      "repetition": 12,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-selective",
+      "repetition": 12,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-final",
+      "repetition": 12,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "HG-fixed",
+      "repetition": 12,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-fixed",
+      "repetition": 12,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "HG-full",
+      "repetition": 12,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-full",
+      "repetition": 12,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-selective",
+      "repetition": 12,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-final",
+      "repetition": 12,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "HG-fixed",
+      "repetition": 12,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-fixed",
+      "repetition": 12,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-full",
+      "repetition": 13,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-selective",
+      "repetition": 13,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-final",
+      "repetition": 13,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "HG-fixed",
+      "repetition": 13,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-fixed",
+      "repetition": 13,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "HG-full",
+      "repetition": 13,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-full",
+      "repetition": 13,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-selective",
+      "repetition": 13,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-final",
+      "repetition": 13,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "HG-fixed",
+      "repetition": 13,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-fixed",
+      "repetition": 13,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "HG-full",
+      "repetition": 13,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-full",
+      "repetition": 13,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-selective",
+      "repetition": 13,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-final",
+      "repetition": 13,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "HG-fixed",
+      "repetition": 13,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-fixed",
+      "repetition": 13,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "HG-full",
+      "repetition": 13,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-full",
+      "repetition": 13,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-selective",
+      "repetition": 13,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-final",
+      "repetition": 13,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "HG-fixed",
+      "repetition": 13,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-fixed",
+      "repetition": 13,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "HG-full",
+      "repetition": 13,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-full",
+      "repetition": 13,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-selective",
+      "repetition": 13,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-final",
+      "repetition": 13,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "HG-fixed",
+      "repetition": 13,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-fixed",
+      "repetition": 13,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "HG-full",
+      "repetition": 13,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-full",
+      "repetition": 13,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-selective",
+      "repetition": 13,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-final",
+      "repetition": 13,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "HG-fixed",
+      "repetition": 13,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-fixed",
+      "repetition": 13,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "HG-full",
+      "repetition": 13,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-full",
+      "repetition": 13,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-selective",
+      "repetition": 13,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-final",
+      "repetition": 13,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "HG-fixed",
+      "repetition": 13,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-fixed",
+      "repetition": 13,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "HG-full",
+      "repetition": 13,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-selective",
+      "repetition": 14,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-final",
+      "repetition": 14,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "HG-fixed",
+      "repetition": 14,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-fixed",
+      "repetition": 14,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "HG-full",
+      "repetition": 14,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-full",
+      "repetition": 14,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-selective",
+      "repetition": 14,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-final",
+      "repetition": 14,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "HG-fixed",
+      "repetition": 14,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-fixed",
+      "repetition": 14,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "HG-full",
+      "repetition": 14,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-full",
+      "repetition": 14,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-selective",
+      "repetition": 14,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-final",
+      "repetition": 14,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "HG-fixed",
+      "repetition": 14,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-fixed",
+      "repetition": 14,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "HG-full",
+      "repetition": 14,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-full",
+      "repetition": 14,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-selective",
+      "repetition": 14,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-final",
+      "repetition": 14,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "HG-fixed",
+      "repetition": 14,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-fixed",
+      "repetition": 14,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "HG-full",
+      "repetition": 14,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-full",
+      "repetition": 14,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-selective",
+      "repetition": 14,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-final",
+      "repetition": 14,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "HG-fixed",
+      "repetition": 14,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-fixed",
+      "repetition": 14,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "HG-full",
+      "repetition": 14,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-full",
+      "repetition": 14,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-selective",
+      "repetition": 14,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-final",
+      "repetition": 14,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "HG-fixed",
+      "repetition": 14,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-fixed",
+      "repetition": 14,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "HG-full",
+      "repetition": 14,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-full",
+      "repetition": 14,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-selective",
+      "repetition": 14,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-final",
+      "repetition": 14,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "HG-fixed",
+      "repetition": 14,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-fixed",
+      "repetition": 14,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "HG-full",
+      "repetition": 14,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-full",
+      "repetition": 14,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-final",
+      "repetition": 15,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "HG-fixed",
+      "repetition": 15,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-fixed",
+      "repetition": 15,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "HG-full",
+      "repetition": 15,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-full",
+      "repetition": 15,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-selective",
+      "repetition": 15,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-final",
+      "repetition": 15,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "HG-fixed",
+      "repetition": 15,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-fixed",
+      "repetition": 15,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "HG-full",
+      "repetition": 15,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-full",
+      "repetition": 15,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-selective",
+      "repetition": 15,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-final",
+      "repetition": 15,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "HG-fixed",
+      "repetition": 15,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-fixed",
+      "repetition": 15,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "HG-full",
+      "repetition": 15,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-full",
+      "repetition": 15,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-selective",
+      "repetition": 15,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-final",
+      "repetition": 15,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "HG-fixed",
+      "repetition": 15,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-fixed",
+      "repetition": 15,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "HG-full",
+      "repetition": 15,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-full",
+      "repetition": 15,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-selective",
+      "repetition": 15,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-final",
+      "repetition": 15,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "HG-fixed",
+      "repetition": 15,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-fixed",
+      "repetition": 15,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "HG-full",
+      "repetition": 15,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-full",
+      "repetition": 15,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-selective",
+      "repetition": 15,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-final",
+      "repetition": 15,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "HG-fixed",
+      "repetition": 15,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-fixed",
+      "repetition": 15,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "HG-full",
+      "repetition": 15,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-full",
+      "repetition": 15,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-selective",
+      "repetition": 15,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-final",
+      "repetition": 15,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "HG-fixed",
+      "repetition": 15,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-fixed",
+      "repetition": 15,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "HG-full",
+      "repetition": 15,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-full",
+      "repetition": 15,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-selective",
+      "repetition": 15,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "HG-fixed",
+      "repetition": 16,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-fixed",
+      "repetition": 16,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "HG-full",
+      "repetition": 16,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-full",
+      "repetition": 16,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-selective",
+      "repetition": 16,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-final",
+      "repetition": 16,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "HG-fixed",
+      "repetition": 16,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-fixed",
+      "repetition": 16,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "HG-full",
+      "repetition": 16,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-full",
+      "repetition": 16,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-selective",
+      "repetition": 16,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-final",
+      "repetition": 16,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "HG-fixed",
+      "repetition": 16,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-fixed",
+      "repetition": 16,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "HG-full",
+      "repetition": 16,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-full",
+      "repetition": 16,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-selective",
+      "repetition": 16,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-final",
+      "repetition": 16,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "HG-fixed",
+      "repetition": 16,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-fixed",
+      "repetition": 16,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "HG-full",
+      "repetition": 16,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-full",
+      "repetition": 16,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-selective",
+      "repetition": 16,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-final",
+      "repetition": 16,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "HG-fixed",
+      "repetition": 16,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-fixed",
+      "repetition": 16,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "HG-full",
+      "repetition": 16,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-full",
+      "repetition": 16,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-selective",
+      "repetition": 16,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-final",
+      "repetition": 16,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "HG-fixed",
+      "repetition": 16,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-fixed",
+      "repetition": 16,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "HG-full",
+      "repetition": 16,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-full",
+      "repetition": 16,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-selective",
+      "repetition": 16,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-final",
+      "repetition": 16,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "HG-fixed",
+      "repetition": 16,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-fixed",
+      "repetition": 16,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "HG-full",
+      "repetition": 16,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-full",
+      "repetition": 16,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-selective",
+      "repetition": 16,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-final",
+      "repetition": 16,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-fixed",
+      "repetition": 17,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "HG-full",
+      "repetition": 17,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-full",
+      "repetition": 17,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-selective",
+      "repetition": 17,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-final",
+      "repetition": 17,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "HG-fixed",
+      "repetition": 17,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-fixed",
+      "repetition": 17,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "HG-full",
+      "repetition": 17,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-full",
+      "repetition": 17,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-selective",
+      "repetition": 17,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-final",
+      "repetition": 17,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "HG-fixed",
+      "repetition": 17,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-fixed",
+      "repetition": 17,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "HG-full",
+      "repetition": 17,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-full",
+      "repetition": 17,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-selective",
+      "repetition": 17,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-final",
+      "repetition": 17,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "HG-fixed",
+      "repetition": 17,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-fixed",
+      "repetition": 17,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "HG-full",
+      "repetition": 17,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-full",
+      "repetition": 17,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-selective",
+      "repetition": 17,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-final",
+      "repetition": 17,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "HG-fixed",
+      "repetition": 17,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-fixed",
+      "repetition": 17,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "HG-full",
+      "repetition": 17,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-full",
+      "repetition": 17,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-selective",
+      "repetition": 17,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-final",
+      "repetition": 17,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "HG-fixed",
+      "repetition": 17,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-fixed",
+      "repetition": 17,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "HG-full",
+      "repetition": 17,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-full",
+      "repetition": 17,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-selective",
+      "repetition": 17,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-final",
+      "repetition": 17,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "HG-fixed",
+      "repetition": 17,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-fixed",
+      "repetition": 17,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "HG-full",
+      "repetition": 17,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-full",
+      "repetition": 17,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-selective",
+      "repetition": 17,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-final",
+      "repetition": 17,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "HG-fixed",
+      "repetition": 17,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "HG-full",
+      "repetition": 18,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-full",
+      "repetition": 18,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-selective",
+      "repetition": 18,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-final",
+      "repetition": 18,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "HG-fixed",
+      "repetition": 18,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-fixed",
+      "repetition": 18,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "HG-full",
+      "repetition": 18,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-full",
+      "repetition": 18,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-selective",
+      "repetition": 18,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-final",
+      "repetition": 18,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "HG-fixed",
+      "repetition": 18,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-fixed",
+      "repetition": 18,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "HG-full",
+      "repetition": 18,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-full",
+      "repetition": 18,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-selective",
+      "repetition": 18,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-final",
+      "repetition": 18,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "HG-fixed",
+      "repetition": 18,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-fixed",
+      "repetition": 18,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "HG-full",
+      "repetition": 18,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-full",
+      "repetition": 18,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-selective",
+      "repetition": 18,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-final",
+      "repetition": 18,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "HG-fixed",
+      "repetition": 18,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-fixed",
+      "repetition": 18,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "HG-full",
+      "repetition": 18,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-full",
+      "repetition": 18,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-selective",
+      "repetition": 18,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-final",
+      "repetition": 18,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "HG-fixed",
+      "repetition": 18,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-fixed",
+      "repetition": 18,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "HG-full",
+      "repetition": 18,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-full",
+      "repetition": 18,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-selective",
+      "repetition": 18,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-final",
+      "repetition": 18,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "HG-fixed",
+      "repetition": 18,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-fixed",
+      "repetition": 18,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "HG-full",
+      "repetition": 18,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-full",
+      "repetition": 18,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-selective",
+      "repetition": 18,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-final",
+      "repetition": 18,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "HG-fixed",
+      "repetition": 18,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-fixed",
+      "repetition": 18,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-full",
+      "repetition": 19,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-selective",
+      "repetition": 19,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-final",
+      "repetition": 19,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "HG-fixed",
+      "repetition": 19,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-fixed",
+      "repetition": 19,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "HG-full",
+      "repetition": 19,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-full",
+      "repetition": 19,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-selective",
+      "repetition": 19,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-final",
+      "repetition": 19,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "HG-fixed",
+      "repetition": 19,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-fixed",
+      "repetition": 19,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "HG-full",
+      "repetition": 19,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-full",
+      "repetition": 19,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-selective",
+      "repetition": 19,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-final",
+      "repetition": 19,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "HG-fixed",
+      "repetition": 19,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-fixed",
+      "repetition": 19,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "HG-full",
+      "repetition": 19,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-full",
+      "repetition": 19,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-selective",
+      "repetition": 19,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-final",
+      "repetition": 19,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "HG-fixed",
+      "repetition": 19,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-fixed",
+      "repetition": 19,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "HG-full",
+      "repetition": 19,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-full",
+      "repetition": 19,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-selective",
+      "repetition": 19,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-final",
+      "repetition": 19,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "HG-fixed",
+      "repetition": 19,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-fixed",
+      "repetition": 19,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "HG-full",
+      "repetition": 19,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-full",
+      "repetition": 19,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-selective",
+      "repetition": 19,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-final",
+      "repetition": 19,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "HG-fixed",
+      "repetition": 19,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-fixed",
+      "repetition": 19,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "HG-full",
+      "repetition": 19,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-full",
+      "repetition": 19,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-selective",
+      "repetition": 19,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-final",
+      "repetition": 19,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "HG-fixed",
+      "repetition": 19,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-fixed",
+      "repetition": 19,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "HG-full",
+      "repetition": 19,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-selective",
+      "repetition": 20,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-final",
+      "repetition": 20,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "HG-fixed",
+      "repetition": 20,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-fixed",
+      "repetition": 20,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "HG-full",
+      "repetition": 20,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-full",
+      "repetition": 20,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-selective",
+      "repetition": 20,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-final",
+      "repetition": 20,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "HG-fixed",
+      "repetition": 20,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-fixed",
+      "repetition": 20,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "HG-full",
+      "repetition": 20,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-full",
+      "repetition": 20,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-selective",
+      "repetition": 20,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-final",
+      "repetition": 20,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "HG-fixed",
+      "repetition": 20,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-fixed",
+      "repetition": 20,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "HG-full",
+      "repetition": 20,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-full",
+      "repetition": 20,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-selective",
+      "repetition": 20,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-final",
+      "repetition": 20,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "HG-fixed",
+      "repetition": 20,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-fixed",
+      "repetition": 20,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "HG-full",
+      "repetition": 20,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-full",
+      "repetition": 20,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-selective",
+      "repetition": 20,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-final",
+      "repetition": 20,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "HG-fixed",
+      "repetition": 20,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-fixed",
+      "repetition": 20,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "HG-full",
+      "repetition": 20,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-full",
+      "repetition": 20,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-selective",
+      "repetition": 20,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-final",
+      "repetition": 20,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "HG-fixed",
+      "repetition": 20,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-fixed",
+      "repetition": 20,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "HG-full",
+      "repetition": 20,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-full",
+      "repetition": 20,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-selective",
+      "repetition": 20,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-final",
+      "repetition": 20,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "HG-fixed",
+      "repetition": 20,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-fixed",
+      "repetition": 20,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "HG-full",
+      "repetition": 20,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-full",
+      "repetition": 20,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-final",
+      "repetition": 21,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "HG-fixed",
+      "repetition": 21,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-fixed",
+      "repetition": 21,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "HG-full",
+      "repetition": 21,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-full",
+      "repetition": 21,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-selective",
+      "repetition": 21,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-final",
+      "repetition": 21,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "HG-fixed",
+      "repetition": 21,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-fixed",
+      "repetition": 21,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "HG-full",
+      "repetition": 21,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-full",
+      "repetition": 21,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-selective",
+      "repetition": 21,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-final",
+      "repetition": 21,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "HG-fixed",
+      "repetition": 21,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-fixed",
+      "repetition": 21,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "HG-full",
+      "repetition": 21,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-full",
+      "repetition": 21,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-selective",
+      "repetition": 21,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-final",
+      "repetition": 21,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "HG-fixed",
+      "repetition": 21,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-fixed",
+      "repetition": 21,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "HG-full",
+      "repetition": 21,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-full",
+      "repetition": 21,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-selective",
+      "repetition": 21,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-final",
+      "repetition": 21,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "HG-fixed",
+      "repetition": 21,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-fixed",
+      "repetition": 21,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "HG-full",
+      "repetition": 21,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-full",
+      "repetition": 21,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-selective",
+      "repetition": 21,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-final",
+      "repetition": 21,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "HG-fixed",
+      "repetition": 21,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-fixed",
+      "repetition": 21,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "HG-full",
+      "repetition": 21,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-full",
+      "repetition": 21,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-selective",
+      "repetition": 21,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-final",
+      "repetition": 21,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "HG-fixed",
+      "repetition": 21,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-fixed",
+      "repetition": 21,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "HG-full",
+      "repetition": 21,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-full",
+      "repetition": 21,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-selective",
+      "repetition": 21,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "HG-fixed",
+      "repetition": 22,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-fixed",
+      "repetition": 22,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "HG-full",
+      "repetition": 22,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-full",
+      "repetition": 22,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-selective",
+      "repetition": 22,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-final",
+      "repetition": 22,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "HG-fixed",
+      "repetition": 22,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-fixed",
+      "repetition": 22,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "HG-full",
+      "repetition": 22,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-full",
+      "repetition": 22,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-selective",
+      "repetition": 22,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-final",
+      "repetition": 22,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "HG-fixed",
+      "repetition": 22,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-fixed",
+      "repetition": 22,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "HG-full",
+      "repetition": 22,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-full",
+      "repetition": 22,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-selective",
+      "repetition": 22,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-final",
+      "repetition": 22,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "HG-fixed",
+      "repetition": 22,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-fixed",
+      "repetition": 22,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "HG-full",
+      "repetition": 22,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-full",
+      "repetition": 22,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-selective",
+      "repetition": 22,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-final",
+      "repetition": 22,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "HG-fixed",
+      "repetition": 22,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-fixed",
+      "repetition": 22,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "HG-full",
+      "repetition": 22,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-full",
+      "repetition": 22,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-selective",
+      "repetition": 22,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-final",
+      "repetition": 22,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "HG-fixed",
+      "repetition": 22,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-fixed",
+      "repetition": 22,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "HG-full",
+      "repetition": 22,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-full",
+      "repetition": 22,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-selective",
+      "repetition": 22,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-final",
+      "repetition": 22,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "HG-fixed",
+      "repetition": 22,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-fixed",
+      "repetition": 22,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "HG-full",
+      "repetition": 22,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-full",
+      "repetition": 22,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-selective",
+      "repetition": 22,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-final",
+      "repetition": 22,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-fixed",
+      "repetition": 23,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "HG-full",
+      "repetition": 23,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-full",
+      "repetition": 23,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-selective",
+      "repetition": 23,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-final",
+      "repetition": 23,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "HG-fixed",
+      "repetition": 23,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-fixed",
+      "repetition": 23,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "HG-full",
+      "repetition": 23,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-full",
+      "repetition": 23,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-selective",
+      "repetition": 23,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-final",
+      "repetition": 23,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "HG-fixed",
+      "repetition": 23,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-fixed",
+      "repetition": 23,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "HG-full",
+      "repetition": 23,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-full",
+      "repetition": 23,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-selective",
+      "repetition": 23,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-final",
+      "repetition": 23,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "HG-fixed",
+      "repetition": 23,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-fixed",
+      "repetition": 23,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "HG-full",
+      "repetition": 23,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-full",
+      "repetition": 23,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-selective",
+      "repetition": 23,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-final",
+      "repetition": 23,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "HG-fixed",
+      "repetition": 23,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-fixed",
+      "repetition": 23,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "HG-full",
+      "repetition": 23,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-full",
+      "repetition": 23,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-selective",
+      "repetition": 23,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-final",
+      "repetition": 23,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "HG-fixed",
+      "repetition": 23,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-fixed",
+      "repetition": 23,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "HG-full",
+      "repetition": 23,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-full",
+      "repetition": 23,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-selective",
+      "repetition": 23,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-final",
+      "repetition": 23,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "HG-fixed",
+      "repetition": 23,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-fixed",
+      "repetition": 23,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "HG-full",
+      "repetition": 23,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-full",
+      "repetition": 23,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-selective",
+      "repetition": 23,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-final",
+      "repetition": 23,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "HG-fixed",
+      "repetition": 23,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "HG-full",
+      "repetition": 24,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-full",
+      "repetition": 24,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-selective",
+      "repetition": 24,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-final",
+      "repetition": 24,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "HG-fixed",
+      "repetition": 24,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-fixed",
+      "repetition": 24,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "HG-full",
+      "repetition": 24,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-full",
+      "repetition": 24,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-selective",
+      "repetition": 24,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-final",
+      "repetition": 24,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "HG-fixed",
+      "repetition": 24,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-fixed",
+      "repetition": 24,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "HG-full",
+      "repetition": 24,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-full",
+      "repetition": 24,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-selective",
+      "repetition": 24,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-final",
+      "repetition": 24,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "HG-fixed",
+      "repetition": 24,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-fixed",
+      "repetition": 24,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "HG-full",
+      "repetition": 24,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-full",
+      "repetition": 24,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-selective",
+      "repetition": 24,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-final",
+      "repetition": 24,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "HG-fixed",
+      "repetition": 24,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-fixed",
+      "repetition": 24,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "HG-full",
+      "repetition": 24,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-full",
+      "repetition": 24,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-selective",
+      "repetition": 24,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-final",
+      "repetition": 24,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "HG-fixed",
+      "repetition": 24,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-fixed",
+      "repetition": 24,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "HG-full",
+      "repetition": 24,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-full",
+      "repetition": 24,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-selective",
+      "repetition": 24,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-final",
+      "repetition": 24,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "HG-fixed",
+      "repetition": 24,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-fixed",
+      "repetition": 24,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "HG-full",
+      "repetition": 24,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-full",
+      "repetition": 24,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-selective",
+      "repetition": 24,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-final",
+      "repetition": 24,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "HG-fixed",
+      "repetition": 24,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-fixed",
+      "repetition": 24,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-full",
+      "repetition": 25,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-selective",
+      "repetition": 25,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-final",
+      "repetition": 25,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "HG-fixed",
+      "repetition": 25,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-fixed",
+      "repetition": 25,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "HG-full",
+      "repetition": 25,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-full",
+      "repetition": 25,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-selective",
+      "repetition": 25,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-final",
+      "repetition": 25,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "HG-fixed",
+      "repetition": 25,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-fixed",
+      "repetition": 25,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "HG-full",
+      "repetition": 25,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-full",
+      "repetition": 25,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-selective",
+      "repetition": 25,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-final",
+      "repetition": 25,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "HG-fixed",
+      "repetition": 25,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-fixed",
+      "repetition": 25,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "HG-full",
+      "repetition": 25,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-full",
+      "repetition": 25,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-selective",
+      "repetition": 25,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-final",
+      "repetition": 25,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "HG-fixed",
+      "repetition": 25,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-fixed",
+      "repetition": 25,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "HG-full",
+      "repetition": 25,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-full",
+      "repetition": 25,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-selective",
+      "repetition": 25,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-final",
+      "repetition": 25,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "HG-fixed",
+      "repetition": 25,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-fixed",
+      "repetition": 25,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "HG-full",
+      "repetition": 25,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-full",
+      "repetition": 25,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-selective",
+      "repetition": 25,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-final",
+      "repetition": 25,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "HG-fixed",
+      "repetition": 25,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-fixed",
+      "repetition": 25,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "HG-full",
+      "repetition": 25,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-full",
+      "repetition": 25,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-selective",
+      "repetition": 25,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-final",
+      "repetition": 25,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "HG-fixed",
+      "repetition": 25,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-fixed",
+      "repetition": 25,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "HG-full",
+      "repetition": 25,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-selective",
+      "repetition": 26,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-final",
+      "repetition": 26,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "HG-fixed",
+      "repetition": 26,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-fixed",
+      "repetition": 26,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "HG-full",
+      "repetition": 26,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-full",
+      "repetition": 26,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-selective",
+      "repetition": 26,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-final",
+      "repetition": 26,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "HG-fixed",
+      "repetition": 26,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-fixed",
+      "repetition": 26,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "HG-full",
+      "repetition": 26,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-full",
+      "repetition": 26,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-selective",
+      "repetition": 26,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-final",
+      "repetition": 26,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "HG-fixed",
+      "repetition": 26,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-fixed",
+      "repetition": 26,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "HG-full",
+      "repetition": 26,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-full",
+      "repetition": 26,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-selective",
+      "repetition": 26,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-final",
+      "repetition": 26,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "HG-fixed",
+      "repetition": 26,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-fixed",
+      "repetition": 26,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "HG-full",
+      "repetition": 26,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-full",
+      "repetition": 26,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-selective",
+      "repetition": 26,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-final",
+      "repetition": 26,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "HG-fixed",
+      "repetition": 26,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-fixed",
+      "repetition": 26,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "HG-full",
+      "repetition": 26,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-full",
+      "repetition": 26,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-selective",
+      "repetition": 26,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-final",
+      "repetition": 26,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "HG-fixed",
+      "repetition": 26,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-fixed",
+      "repetition": 26,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "HG-full",
+      "repetition": 26,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-full",
+      "repetition": 26,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-selective",
+      "repetition": 26,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-final",
+      "repetition": 26,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "HG-fixed",
+      "repetition": 26,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-fixed",
+      "repetition": 26,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "HG-full",
+      "repetition": 26,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-full",
+      "repetition": 26,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-final",
+      "repetition": 27,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "HG-fixed",
+      "repetition": 27,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-fixed",
+      "repetition": 27,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "HG-full",
+      "repetition": 27,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-full",
+      "repetition": 27,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-selective",
+      "repetition": 27,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-final",
+      "repetition": 27,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "HG-fixed",
+      "repetition": 27,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-fixed",
+      "repetition": 27,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "HG-full",
+      "repetition": 27,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-full",
+      "repetition": 27,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-selective",
+      "repetition": 27,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-final",
+      "repetition": 27,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "HG-fixed",
+      "repetition": 27,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-fixed",
+      "repetition": 27,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "HG-full",
+      "repetition": 27,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-full",
+      "repetition": 27,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-selective",
+      "repetition": 27,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-final",
+      "repetition": 27,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "HG-fixed",
+      "repetition": 27,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-fixed",
+      "repetition": 27,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "HG-full",
+      "repetition": 27,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-full",
+      "repetition": 27,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-selective",
+      "repetition": 27,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-final",
+      "repetition": 27,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "HG-fixed",
+      "repetition": 27,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-fixed",
+      "repetition": 27,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "HG-full",
+      "repetition": 27,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-full",
+      "repetition": 27,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-selective",
+      "repetition": 27,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-final",
+      "repetition": 27,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "HG-fixed",
+      "repetition": 27,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-fixed",
+      "repetition": 27,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "HG-full",
+      "repetition": 27,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-full",
+      "repetition": 27,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-selective",
+      "repetition": 27,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-final",
+      "repetition": 27,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "HG-fixed",
+      "repetition": 27,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-fixed",
+      "repetition": 27,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "HG-full",
+      "repetition": 27,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-full",
+      "repetition": 27,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-selective",
+      "repetition": 27,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "HG-fixed",
+      "repetition": 28,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-fixed",
+      "repetition": 28,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "HG-full",
+      "repetition": 28,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-full",
+      "repetition": 28,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-selective",
+      "repetition": 28,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-final",
+      "repetition": 28,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "HG-fixed",
+      "repetition": 28,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-fixed",
+      "repetition": 28,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "HG-full",
+      "repetition": 28,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-full",
+      "repetition": 28,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-selective",
+      "repetition": 28,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-final",
+      "repetition": 28,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "HG-fixed",
+      "repetition": 28,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-fixed",
+      "repetition": 28,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "HG-full",
+      "repetition": 28,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-full",
+      "repetition": 28,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-selective",
+      "repetition": 28,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-final",
+      "repetition": 28,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "HG-fixed",
+      "repetition": 28,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-fixed",
+      "repetition": 28,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "HG-full",
+      "repetition": 28,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-full",
+      "repetition": 28,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-selective",
+      "repetition": 28,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-final",
+      "repetition": 28,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "HG-fixed",
+      "repetition": 28,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-fixed",
+      "repetition": 28,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "HG-full",
+      "repetition": 28,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-full",
+      "repetition": 28,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-selective",
+      "repetition": 28,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-final",
+      "repetition": 28,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "HG-fixed",
+      "repetition": 28,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-fixed",
+      "repetition": 28,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "HG-full",
+      "repetition": 28,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-full",
+      "repetition": 28,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-selective",
+      "repetition": 28,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-final",
+      "repetition": 28,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "HG-fixed",
+      "repetition": 28,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-fixed",
+      "repetition": 28,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "HG-full",
+      "repetition": 28,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-full",
+      "repetition": 28,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-selective",
+      "repetition": 28,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-final",
+      "repetition": 28,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-fixed",
+      "repetition": 29,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "HG-full",
+      "repetition": 29,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-full",
+      "repetition": 29,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-selective",
+      "repetition": 29,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "T-final",
+      "repetition": 29,
+      "passed": true
+    },
+    {
+      "case": "n7-uniform",
+      "model": "HG-fixed",
+      "repetition": 29,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-fixed",
+      "repetition": 29,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "HG-full",
+      "repetition": 29,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-full",
+      "repetition": 29,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-selective",
+      "repetition": 29,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "T-final",
+      "repetition": 29,
+      "passed": true
+    },
+    {
+      "case": "n15-uniform",
+      "model": "HG-fixed",
+      "repetition": 29,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-fixed",
+      "repetition": 29,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "HG-full",
+      "repetition": 29,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-full",
+      "repetition": 29,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-selective",
+      "repetition": 29,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "T-final",
+      "repetition": 29,
+      "passed": true
+    },
+    {
+      "case": "n31-uniform",
+      "model": "HG-fixed",
+      "repetition": 29,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-fixed",
+      "repetition": 29,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "HG-full",
+      "repetition": 29,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-full",
+      "repetition": 29,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-selective",
+      "repetition": 29,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "T-final",
+      "repetition": 29,
+      "passed": true
+    },
+    {
+      "case": "n63-uniform",
+      "model": "HG-fixed",
+      "repetition": 29,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-fixed",
+      "repetition": 29,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "HG-full",
+      "repetition": 29,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-full",
+      "repetition": 29,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-selective",
+      "repetition": 29,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "T-final",
+      "repetition": 29,
+      "passed": true
+    },
+    {
+      "case": "n15-contrast",
+      "model": "HG-fixed",
+      "repetition": 29,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-fixed",
+      "repetition": 29,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "HG-full",
+      "repetition": 29,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-full",
+      "repetition": 29,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-selective",
+      "repetition": 29,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "T-final",
+      "repetition": 29,
+      "passed": true
+    },
+    {
+      "case": "n31-contrast",
+      "model": "HG-fixed",
+      "repetition": 29,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-fixed",
+      "repetition": 29,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "HG-full",
+      "repetition": 29,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-full",
+      "repetition": 29,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-selective",
+      "repetition": 29,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "T-final",
+      "repetition": 29,
+      "passed": true
+    },
+    {
+      "case": "n31-high",
+      "model": "HG-fixed",
+      "repetition": 29,
+      "passed": true
+    }
+  ],
+  "every_sample_validated_against_replay": true,
+  "unique_executions_replayed": 42,
+  "passed": true
+}

@@ -1,0 +1,152 @@
+{
+  "passed": true,
+  "integer_scale": 16000,
+  "checked_seed_masks": 24,
+  "structural_and_genealogical_checks_passed": true,
+  "checks": [
+    {
+      "n": 7,
+      "module": "proof-L1-S1",
+      "points": 23,
+      "float_mask_matches_exact_integer_mask": true
+    },
+    {
+      "n": 7,
+      "module": "proof-L1-S2",
+      "points": 23,
+      "float_mask_matches_exact_integer_mask": true
+    },
+    {
+      "n": 7,
+      "module": "proof-L2-S1",
+      "points": 23,
+      "float_mask_matches_exact_integer_mask": true
+    },
+    {
+      "n": 7,
+      "module": "proof-L2-S2",
+      "points": 23,
+      "float_mask_matches_exact_integer_mask": true
+    },
+    {
+      "n": 7,
+      "module": "proof-L3-S1",
+      "points": 23,
+      "float_mask_matches_exact_integer_mask": true
+    },
+    {
+      "n": 7,
+      "module": "proof-L3-S2",
+      "points": 23,
+      "float_mask_matches_exact_integer_mask": true
+    },
+    {
+      "n": 15,
+      "module": "proof-L1-S1",
+      "points": 150,
+      "float_mask_matches_exact_integer_mask": true
+    },
+    {
+      "n": 15,
+      "module": "proof-L1-S2",
+      "points": 150,
+      "float_mask_matches_exact_integer_mask": true
+    },
+    {
+      "n": 15,
+      "module": "proof-L2-S1",
+      "points": 150,
+      "float_mask_matches_exact_integer_mask": true
+    },
+    {
+      "n": 15,
+      "module": "proof-L2-S2",
+      "points": 150,
+      "float_mask_matches_exact_integer_mask": true
+    },
+    {
+      "n": 15,
+      "module": "proof-L3-S1",
+      "points": 150,
+      "float_mask_matches_exact_integer_mask": true
+    },
+    {
+      "n": 15,
+      "module": "proof-L3-S2",
+      "points": 150,
+      "float_mask_matches_exact_integer_mask": true
+    },
+    {
+      "n": 31,
+      "module": "proof-L1-S1",
+      "points": 1237,
+      "float_mask_matches_exact_integer_mask": true
+    },
+    {
+      "n": 31,
+      "module": "proof-L1-S2",
+      "points": 1237,
+      "float_mask_matches_exact_integer_mask": true
+    },
+    {
+      "n": 31,
+      "module": "proof-L2-S1",
+      "points": 1237,
+      "float_mask_matches_exact_integer_mask": true
+    },
+    {
+      "n": 31,
+      "module": "proof-L2-S2",
+      "points": 1237,
+      "float_mask_matches_exact_integer_mask": true
+    },
+    {
+      "n": 31,
+      "module": "proof-L3-S1",
+      "points": 1237,
+      "float_mask_matches_exact_integer_mask": true
+    },
+    {
+      "n": 31,
+      "module": "proof-L3-S2",
+      "points": 1237,
+      "float_mask_matches_exact_integer_mask": true
+    },
+    {
+      "n": 63,
+      "module": "proof-L1-S1",
+      "points": 9991,
+      "float_mask_matches_exact_integer_mask": true
+    },
+    {
+      "n": 63,
+      "module": "proof-L1-S2",
+      "points": 9991,
+      "float_mask_matches_exact_integer_mask": true
+    },
+    {
+      "n": 63,
+      "module": "proof-L2-S1",
+      "points": 9991,
+      "float_mask_matches_exact_integer_mask": true
+    },
+    {
+      "n": 63,
+      "module": "proof-L2-S2",
+      "points": 9991,
+      "float_mask_matches_exact_integer_mask": true
+    },
+    {
+      "n": 63,
+      "module": "proof-L3-S1",
+      "points": 9991,
+      "float_mask_matches_exact_integer_mask": true
+    },
+    {
+      "n": 63,
+      "module": "proof-L3-S2",
+      "points": 9991,
+      "float_mask_matches_exact_integer_mask": true
+    }
+  ]
+}

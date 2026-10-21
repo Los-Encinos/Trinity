@@ -1,0 +1,42 @@
+{
+  "executed": true,
+  "passed": true,
+  "runs": [
+    {
+      "command": [
+        "C:\\Users\\unesp\\OneDrive\\Desktop\\Proyectos\\Proyectos_Source\\Trinity\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "-q"
+      ],
+      "returncode": 0,
+      "stdout": "........................................................................ [ 24%]\n........................................................................ [ 48%]\n........................................................................ [ 73%]\n........................................................................ [ 97%]\n.......                                                                  [100%]\n295 passed in 73.45s (0:01:13)\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\unesp\\OneDrive\\Desktop\\Proyectos\\Proyectos_Source\\Trinity\\.venv\\Scripts\\python.exe",
+        "-m",
+        "ruff",
+        "check",
+        "."
+      ],
+      "returncode": 0,
+      "stdout": "All checks passed!\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\unesp\\OneDrive\\Desktop\\Proyectos\\Proyectos_Source\\Trinity\\.venv\\Scripts\\python.exe",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "."
+      ],
+      "returncode": 0,
+      "stdout": "79 files already formatted\n",
+      "stderr": ""
+    }
+  ]
+}

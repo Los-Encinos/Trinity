@@ -1,0 +1,135 @@
+{
+  "iterations": 23,
+  "history": [
+    [
+      0,
+      1.0
+    ],
+    [
+      10,
+      7.518202999606752e-06
+    ],
+    [
+      20,
+      1.235438307801561e-11
+    ],
+    [
+      23,
+      4.453468851208709e-13
+    ]
+  ],
+  "converged": true,
+  "passed": true,
+  "revision": "v0.6",
+  "n": 15,
+  "method": "direct",
+  "local_tolerance": 1e-11,
+  "policy": "fixed",
+  "recursive": false,
+  "seconds": 0.17656369999895105,
+  "phases_seconds": {
+    "setup": 0.0031113000004552305,
+    "numeric": 0.12848899995151442,
+    "coordination": 0.0,
+    "certification": 0.007545299980847631,
+    "trace": 0.0001266999970539473,
+    "final": 0.0003158000035909936,
+    "other": 0.036975600065488834
+  },
+  "work": {
+    "local_factorizations": 3,
+    "factor_nonzeros": 1748908,
+    "krylov_point_visits": 4694625,
+    "global_reductions": 461,
+    "boundary_point_copies": 276348,
+    "local_triangular_nonzero_visits": 40224884,
+    "local_solves": 69,
+    "local_iterations": 69,
+    "certificate_nonzero_visits": 1131324,
+    "local_certificates": 69,
+    "regional_point_updates": 174064,
+    "operator_nonzero_visits": 579150,
+    "operator_applications": 26,
+    "final_operator_nonzero_visits": 22275,
+    "weighted_visits": 46826322
+  },
+  "communication": {},
+  "routes": {},
+  "ledger": [
+    [
+      10,
+      "0000000000000000000000000000000000000000000000000000000000000000",
+      "6889610691403a3676b7ec7590ab3fbd77bf99fb1cad669ab56bc11d34fbd7d1",
+      []
+    ],
+    [
+      20,
+      "0000000000000000000000000000000000000000000000000000000000000000",
+      "456f0677de8743661caa2ccc424ddd650ed72db57edb9ffc3a82693b455e1095",
+      []
+    ],
+    [
+      23,
+      "0000000000000000000000000000000000000000000000000000000000000000",
+      "e1a8cbc796a81de43a6d40f347bc77982974cd4e0a257fe97ab2a1c0625c6227",
+      []
+    ]
+  ],
+  "activations": [],
+  "regional_history": [
+    [
+      [
+        0,
+        1.0
+      ],
+      [
+        10,
+        5.750916539880044e-06
+      ],
+      [
+        20,
+        9.474006876532762e-12
+      ]
+    ],
+    [
+      [
+        0,
+        1.0
+      ],
+      [
+        10,
+        1.0700000170266419e-05
+      ],
+      [
+        20,
+        1.345745625231032e-11
+      ]
+    ],
+    [
+      [
+        0,
+        1.0
+      ],
+      [
+        10,
+        3.250573143743828e-05
+      ],
+      [
+        20,
+        2.5069720733799702e-11
+      ]
+    ]
+  ],
+  "structure_passed": true,
+  "module_count": 8,
+  "relative_residual": 4.4534688512087087e-13,
+  "peak_rss_bytes": 104726528,
+  "model": "C-direct-fixed",
+  "pid": 7528,
+  "process_seconds": 1.0762010000034934,
+  "supervised_pid": 7528,
+  "supervisor_peak_rss_bytes": 104726528,
+  "worker_returncode": 0,
+  "error_relative": 4.861333227240213e-14,
+  "residual_relative": 4.453555650322395e-13
+}

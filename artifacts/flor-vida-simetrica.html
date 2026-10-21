@@ -1,0 +1,275 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flor de la Vida 3D — Dos conjuntos simétricos</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+    body { background: #070b13; color: #edf2ff; font: 14px system-ui, Arial, sans-serif; }
+    canvas { display: block; }
+    #panel {
+      position: absolute; z-index: 2; top: 16px; left: 16px;
+      padding: 14px 16px; width: min(285px, calc(100vw - 32px));
+      border: 1px solid #ffffff25; border-radius: 12px;
+      background: #0c1423dc; backdrop-filter: blur(12px);
+    }
+    #panel strong { display: block; font-size: 15px; margin-bottom: 5px; }
+    #panel small { display: block; color: #b4c0d3; line-height: 1.5; }
+    .controls { margin-top: 12px; display: grid; gap: 9px; }
+    label { display: flex; align-items: center; gap: 9px; cursor: pointer; }
+    input[type="checkbox"] { accent-color: #a3c9ff; }
+    input[type="range"] { flex: 1; accent-color: #a3c9ff; min-width: 40px; }
+    button {
+      width: 100%; padding: 8px; color: inherit; cursor: pointer;
+      border: 1px solid #ffffff33; border-radius: 8px; background: #ffffff12;
+    }
+    button:hover { background: #ffffff24; }
+    @media (max-width: 600px) { #panel { font-size: 12px; padding: 10px 12px; } }
+  </style>
+</head>
+<body>
+  <div id="panel">
+    <strong>Flor de la Vida · 3D</strong>
+    <small>Dos conjuntos: vertical y horizontal.<br>Cuatro planos por conjunto · Un centro común.<br>
+    Arrastra para girar · Rueda para acercar.</small>
+    <div class="controls">
+      <label><input id="diagonales" type="checkbox" checked> Conjunto vertical</label>
+      <label><input id="halos" type="checkbox" checked> Conjunto horizontal</label>
+      <label><input id="color" type="checkbox" checked> Pétalos de color</label>
+      <label>Giro conjunto: <input id="angulo" type="range" min="0" max="90" value="0"> <span id="valor">0°</span></label>
+      <button id="restablecer" type="button">Restablecer vista</button>
+    </div>
+  </div>
+
+  <!-- Importaciones clásicas compatibles entre sí: funcionan abriendo el HTML. -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script>
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x070b13);
+
+    const camera = new THREE.PerspectiveCamera(43, innerWidth / innerHeight, 0.1, 100);
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.setSize(innerWidth, innerHeight);
+    document.body.appendChild(renderer.domElement);
+
+    const controls = new THREE.OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.065;
+    controls.minDistance = 4;
+    controls.maxDistance = 45;
+
+    scene.add(new THREE.AmbientLight(0xffffff, 0.95));
+    const light1 = new THREE.DirectionalLight(0xdceaff, 1.2);
+    light1.position.set(5, 8, 9);
+    scene.add(light1);
+    const light2 = new THREE.DirectionalLight(0x9ec5ff, 0.7);
+    light2.position.set(-6, -4, -6);
+    scene.add(light2);
+
+    const root = new THREE.Group();
+    scene.add(root);
+
+    // Cada flor se genera COMPLETA en el plano XY; sólo después se rota.
+    // Así nunca se inclinan sus círculos unos respecto a otros.
+    const R = 1.1;
+    const RADIO_EXTERIOR = 3 * R;
+
+    const materialCirculos = new THREE.MeshStandardMaterial({
+      color: 0xf0f5ff, roughness: 0.32, metalness: 0.10,
+      emissive: 0x222d3a, transparent: true, opacity: 0.94
+    });
+    const materialContorno = new THREE.MeshStandardMaterial({
+      color: 0xffffff, roughness: 0.27, metalness: 0.12,
+      emissive: 0x2c3640
+    });
+
+    // Retícula hexagonal: 37 centros, con los arcos exteriores recortados al borde.
+    function centrosFlor(r) {
+      const centros = [];
+      for (let q = -3; q <= 3; q++) {
+        for (let s = -3; s <= 3; s++) {
+          if (Math.max(Math.abs(q), Math.abs(s), Math.abs(q + s)) <= 3) {
+            centros.push({
+              x: r * (q + s / 2),
+              y: r * (Math.sqrt(3) / 2) * s
+            });
+          }
+        }
+      }
+      return centros;
+    }
+
+    // Segmentos circulares recortados exactamente por el círculo exterior.
+    // Todos los planos comparten geometría para reducir memoria y mantener simetría.
+    const geometriaAros = new THREE.TorusGeometry(R, 0.010, 5, 192);
+    const geometriaBorde = new THREE.TorusGeometry(RADIO_EXTERIOR, 0.020, 6, 256);
+    function crearAro(grupo, radio, x, y, grosor, material) {
+      if (radio === RADIO_EXTERIOR) {
+        grupo.add(new THREE.Mesh(geometriaBorde, material));
+        return;
+      }
+      if (Math.hypot(x, y) + radio <= RADIO_EXTERIOR + 1e-8) {
+        const aro = new THREE.Mesh(geometriaAros, material);
+        aro.position.set(x, y, 0);
+        grupo.add(aro);
+        return;
+      }
+      const d = Math.hypot(x, y);
+      const mitad = Math.acos(THREE.MathUtils.clamp(
+        (d*d + radio*radio - RADIO_EXTERIOR*RADIO_EXTERIOR) / (2*d*radio), -1, 1));
+      const direccion = Math.atan2(-y, -x);
+      const puntos = [];
+      for (let i = 0; i <= 128; i++) {
+        const t = direccion - mitad + 2 * mitad * i / 128;
+        puntos.push(new THREE.Vector3(x + radio*Math.cos(t), y + radio*Math.sin(t), 0));
+      }
+      const curva = new THREE.CatmullRomCurve3(puntos);
+      grupo.add(new THREE.Mesh(new THREE.TubeGeometry(curva, 128, grosor, 5, false), material));
+    }
+
+    const tonos = [0xe33d2b, 0xff8b2b, 0xf2ca3e, 0x56b68d, 0x38a9d1, 0x5362d3, 0x383a9a]
+      .map(v => new THREE.Color(v));
+
+    function colorRadial(t) {
+      const x = Math.max(0, Math.min(0.9999, t)) * (tonos.length - 1);
+      const i = Math.floor(x);
+      return tonos[i].clone().lerp(tonos[i + 1], x - i);
+    }
+
+    // La lente pertenece a la intersección REAL de dos circunferencias.
+    // Para dos centros separados exactamente R, los arcos abarcan ±60°.
+    function crearPetalo(grupo, a, b, radio, opacidad) {
+      const phi = Math.atan2(b.y - a.y, b.x - a.x);
+      const pasos = 24;
+      const forma = new THREE.Shape();
+      for (let k = 0; k <= pasos; k++) {
+        const t = phi + (-Math.PI / 3 + (2 * Math.PI / 3) * k / pasos);
+        const x = a.x + radio * Math.cos(t);
+        const y = a.y + radio * Math.sin(t);
+        if (k === 0) forma.moveTo(x, y);
+        else forma.lineTo(x, y);
+      }
+      for (let k = 0; k <= pasos; k++) {
+        const t = phi + Math.PI - Math.PI / 3 + (2 * Math.PI / 3) * k / pasos;
+        forma.lineTo(b.x + radio * Math.cos(t), b.y + radio * Math.sin(t));
+      }
+      forma.closePath();
+      const distancia = Math.hypot((a.x + b.x) / 2, (a.y + b.y) / 2);
+      const mat = new THREE.MeshBasicMaterial({
+        color: colorRadial(distancia / (2.3 * radio)),
+        side: THREE.DoubleSide, transparent: true,
+        opacity: opacidad, depthWrite: false
+      });
+      const malla = new THREE.Mesh(new THREE.ShapeGeometry(forma), mat);
+      malla.userData.esPetalo = true;
+      grupo.add(malla);
+    }
+
+    function crearFlor(opacidadPetalos) {
+      const grupo = new THREE.Group();
+      const centros = centrosFlor(R);
+
+      // Círculo envolvente y retícula circular, sin polígonos artificiales.
+      crearAro(grupo, RADIO_EXTERIOR, 0, 0, 0.024, materialContorno);
+      for (const c of centros) {
+        crearAro(grupo, R, c.x, c.y, 0.012, materialCirculos);
+      }
+      for (let i = 0; i < centros.length; i++) {
+        for (let j = i + 1; j < centros.length; j++) {
+          const a = centros[i], b = centros[j];
+          if (Math.hypot(a.x, a.y) <= 2 * R + 1e-8 &&
+              Math.hypot(b.x, b.y) <= 2 * R + 1e-8 &&
+              Math.abs(Math.hypot(b.x - a.x, b.y - a.y) - R) < 0.0001) {
+            crearPetalo(grupo, a, b, R, opacidadPetalos);
+          }
+        }
+      }
+      root.add(grupo);
+      return grupo;
+    }
+
+    // El esquema completo de cuatro diámetros se repite en dos direcciones:
+    // cuatro discos alrededor de Y y cuatro alrededor de X, cada 45 grados.
+    // El disco XY coincide en ambos conjuntos y se dibuja una sola vez para
+    // evitar superficies superpuestas y mantener el mismo brillo en cada flor.
+    const florComun = crearFlor(0.085);
+    const conjuntoVertical = [florComun];
+    const conjuntoHorizontal = [florComun];
+    for (let i = 1; i < 4; i++) {
+      const florVertical = crearFlor(0.085);
+      florVertical.rotation.y = i * Math.PI / 4;
+      conjuntoVertical.push(florVertical);
+      const florHorizontal = crearFlor(0.085);
+      florHorizontal.rotation.x = i * Math.PI / 4;
+      conjuntoHorizontal.push(florHorizontal);
+    }
+    const flores = [...new Set([...conjuntoVertical, ...conjuntoHorizontal])];
+    function actualizarConjuntos() {
+      const mostrarVertical = document.getElementById('diagonales').checked;
+      const mostrarHorizontal = document.getElementById('halos').checked;
+      conjuntoVertical.forEach(flor => { flor.visible = mostrarVertical; });
+      conjuntoHorizontal.forEach(flor => { flor.visible = mostrarHorizontal; });
+      florComun.visible = mostrarVertical || mostrarHorizontal;
+    }
+
+    const centro = new THREE.Mesh(
+      new THREE.SphereGeometry(0.045, 20, 12),
+      new THREE.MeshBasicMaterial({ color: 0xf0f5ff })
+    );
+    root.add(centro);
+
+    function actualizarGiro(angulo) {
+      root.rotation.x = THREE.MathUtils.degToRad(angulo);
+    }
+
+    function ajustarCamara() {
+      camera.aspect = innerWidth / innerHeight;
+      camera.updateProjectionMatrix();
+      const distancia = RADIO_EXTERIOR * 1.24 /
+        (Math.tan(THREE.Math.degToRad(camera.fov / 2)) * Math.min(1, camera.aspect));
+      camera.position.set(0.28, 0.19, 1).normalize().multiplyScalar(distancia);
+      controls.target.set(0, 0, 0);
+      controls.update();
+    }
+    ajustarCamara();
+
+    document.getElementById('diagonales').addEventListener('change', actualizarConjuntos);
+    document.getElementById('halos').addEventListener('change', actualizarConjuntos);
+    document.getElementById('color').addEventListener('change', e => {
+      for (const grupo of flores) {
+        grupo.traverse(obj => {
+          if (obj.userData.esPetalo) obj.visible = e.target.checked;
+        });
+      }
+    });
+    document.getElementById('angulo').addEventListener('input', e => {
+      const valor = Number(e.target.value);
+      document.getElementById('valor').textContent = valor + '°';
+      actualizarGiro(valor);
+    });
+    document.getElementById('restablecer').addEventListener('click', () => {
+      root.rotation.set(0, 0, 0);
+      document.getElementById('angulo').value = '0';
+      document.getElementById('valor').textContent = '0°';
+      ajustarCamara();
+    });
+
+    function animar() {
+      requestAnimationFrame(animar);
+      controls.update();
+      renderer.render(scene, camera);
+    }
+    animar();
+
+    window.addEventListener('resize', () => {
+      renderer.setSize(innerWidth, innerHeight);
+      ajustarCamara();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+[
+  {
+    "run": "trinity_optimization_pilot01",
+    "attempts": 102,
+    "failures": 14,
+    "artifact_hashes_verified": 740,
+    "archived_sources_verified": 68,
+    "accepted": false
+  },
+  {
+    "run": "trinity_optimization_pilot02",
+    "attempts": 102,
+    "failures": 0,
+    "artifact_hashes_verified": 744,
+    "archived_sources_verified": 69,
+    "accepted": false
+  },
+  {
+    "run": "trinity_optimization_pilot03",
+    "attempts": 42,
+    "failures": 0,
+    "artifact_hashes_verified": 319,
+    "archived_sources_verified": 69,
+    "accepted": false
+  }
+]

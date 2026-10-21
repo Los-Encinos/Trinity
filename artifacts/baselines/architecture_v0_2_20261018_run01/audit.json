@@ -1,0 +1,38 @@
+{
+  "audit_id": "trinity-v0.2-preservation-v1",
+  "audited_at": "2026-10-18T21:15:20.419362+00:00",
+  "original_run": "C:\\Users\\unesp\\OneDrive\\Desktop\\Proyectos\\Proyectos_Source\\Trinity\\results\\architecture_v0_2_20261018_run01",
+  "recorded_at": "2026-10-18T07:56:44.922549+00:00",
+  "passed": true,
+  "errors": [],
+  "files_sha256": {
+    "benchmark.csv": "a4d6d51fe65df570c497122e226e389edbeb218b472760876eedff37138a9f39",
+    "evidence.zip": "3d7f11aafa986df162be559c6694fbea75d279f61f32d5aa171f77c40c692dc4",
+    "manifest.json": "a7dd91c83ce9fb5ce3010aef9a9c03831b2968845edda7c4314d385333ed9d77",
+    "regression.json": "3ec17733c31398c640ea063f125202ebd8e40ff3f1e4a4d1e32b854023dd0ce2",
+    "report.json": "ae4dbf7de6cbeafa02af93f6146c1bc76a4bd074d5471581bc98c2373064f749",
+    "sources.zip": "254a033321639a0821ec5e4d5b2a553e01f82864a5790ca9fa5b22b5a772a819",
+    "summary.md": "535875312f71f1ab14e8e37354d48586482d6962a5e9f3c490f4b81077df473a"
+  },
+  "archived_sources": 68,
+  "evidence_records": 308,
+  "benchmark_rows": 270,
+  "checks": 750,
+  "median_seconds": {
+    "16/graph": 0.0020347499998933927,
+    "16/hierarchy": 0.002585050000107003,
+    "16/trinity": 0.02484050000020943,
+    "64/graph": 0.005935799999861047,
+    "64/hierarchy": 0.007297099999959755,
+    "64/trinity": 0.09278820000054111,
+    "256/graph": 0.02126574999965669,
+    "256/hierarchy": 0.02578300000004674,
+    "256/trinity": 0.5759232499999598
+  },
+  "trinity_over_graph": {
+    "16": 12.208133678098493,
+    "64": 15.63196199378571,
+    "256": 27.082197900815036
+  },
+  "scope": "Integrity and internal correspondence; no rerun or certificate revalidation."
+}

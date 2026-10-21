@@ -1,0 +1,68 @@
+{
+  "accepted": true,
+  "raw_manifest_path": "results/trinity_optimization_run01/manifest.json",
+  "raw_manifest_sha256": "6c6d4535ad0c87d40d8ec465049adfbaf4d02db32a9d30606e75983b3747d766",
+  "report_path": "docs/Trinity_Resultado_Optimizacion_Autonomia_v0_5_v0_6.md",
+  "report_sha256": "16d2d864a83138ee14d6bd9290cc4f90a3fef32c36e68a9760fc74112df4f391",
+  "attempts": 3264,
+  "measured_attempts": 3060,
+  "failures": 0,
+  "fresh_configuration_replays": 102,
+  "artifact_hashes_verified": 22879,
+  "frozen_sources_verified": 69,
+  "tests_passed": 350,
+  "packages": {
+    "evidence": {
+      "path": "artifacts/trinity_optimization_run01_evidence.zip",
+      "bytes": 1141241291,
+      "sha256": "757c6b0083b1af2f1b8de3bf5b206daedb6dc8038515d6b0d58b8bbe05cded00",
+      "entries": 22880,
+      "crc_passed": true,
+      "sidecar_path": "artifacts/trinity_optimization_run01_evidence.json",
+      "sidecar_sha256": "fe53a831fd8d81c6c329fe220e509d4a54070de8c392157124b544e5667e0076"
+    },
+    "replays": {
+      "path": "artifacts/trinity_optimization_run01_replays.zip",
+      "bytes": 34619948,
+      "sha256": "50e55fde8b415718d59da7b4a9dfe692c3158445f70871ca0f49b2343703f650",
+      "entries": 714,
+      "crc_passed": true,
+      "sidecar_path": "artifacts/trinity_optimization_run01_replays.json",
+      "sidecar_sha256": "37561af3054ad5dec10a63e397acad6d569301a1209b5c2eca9a6a2980e20716"
+    },
+    "review_sources": {
+      "path": "artifacts/trinity_optimization_run01_review_sources.zip",
+      "bytes": 1024656,
+      "sha256": "b9e6af680dc89eb2c0d7c8d8e14d5a7e1d117ad55af06564e272569e0df728d1",
+      "entries": 113,
+      "crc_passed": true,
+      "sidecar_path": "artifacts/trinity_optimization_run01_review_sources.json",
+      "sidecar_sha256": "f8eb30d74c9e81d37f6dac32c01f2829f1df555d52731dca09d0ce3110144856"
+    }
+  },
+  "proofs_sha256": {
+    "artifacts/trinity_optimization_run01_validation.json": "e31e4c8e1708ad76f3613baab0db252dd0eadc58ed2a8fe2b108fc0fcdf2c494",
+    "artifacts/trinity_optimization_final_checks.json": "5f18c8486bf8ed2a0486fc200dba8083c53ca624720ab33a3a954c0ccbf0913f",
+    "artifacts/trinity_optimization_geometry_validation.json": "29b23fdc904218924ef51e7b3fdd94df277e7e26f4105558bf243c659d53bc06",
+    "artifacts/trinity_optimization_run01_summary.json": "1529558e2a0d32d3ece2c890f28d937047925b51a029f5f5e9d7535eb5a1edf1",
+    "artifacts/trinity_optimization_run01_independent_analysis.json": "10c3bfcbcb36a53311429989bbd99e7e0fcc49f3bd390f2219176277784de38f",
+    "artifacts/trinity_optimization_run01_reviewed_report.json": "2c1f5fb9016816749781409cfb9a69385ee5a848e81995b3bf9001ed8c92c234",
+    "artifacts/trinity_optimization_pilot_integrity.json": "ac81c7c13fa17aff708333dbdcc8b2564b87f4bf3868aa62c937dafae049413a",
+    "artifacts/trinity_optimization_pilot_disposition.json": "a0a609b64419679d6d4287674a3e4d202f753891f46012a1fe37088cba2d8235"
+  },
+  "outcomes": {
+    "v0_5_performance_target_met": true,
+    "fixed_n31_time_ratio": 0.73093242244,
+    "fixed_n63_time_ratio": 0.58829335535,
+    "n31_peak_memory_ratio": 1.01221714,
+    "n63_peak_memory_ratio": 1.049132474,
+    "v0_6_correctness_validated": true,
+    "architectural_performance_advantage_demonstrated": false,
+    "native_regional_selective_growth_observed": false
+  },
+  "limits": [
+    "FlatControl is a transport ablation with identical numerical work, not a real network benchmark.",
+    "No measured v0.6 case triggered selective geometric expansion; native regional stagnation benefit remains unproven.",
+    "Presentation reviewer is separate from the 69 frozen scientific sources."
+  ]
+}

@@ -1,0 +1,199 @@
+{
+  "iterations": 31,
+  "history": [
+    [
+      0,
+      1.0
+    ],
+    [
+      10,
+      0.00012292931842707166
+    ],
+    [
+      20,
+      8.400069516144468e-09
+    ],
+    [
+      30,
+      6.397403130715817e-13
+    ],
+    [
+      31,
+      2.2486142343601073e-13
+    ]
+  ],
+  "converged": true,
+  "passed": true,
+  "revision": "v0.6",
+  "n": 15,
+  "method": "multilevel",
+  "local_tolerance": 0.5,
+  "policy": "full",
+  "recursive": false,
+  "seconds": 0.37393479999445844,
+  "phases_seconds": {
+    "setup": 0.003662100003566593,
+    "numeric": 0.12788429976353655,
+    "coordination": 0.0,
+    "certification": 0.049077899937401526,
+    "trace": 0.00028059999749530107,
+    "final": 0.0016806999992695637,
+    "other": 0.19134920029318891
+  },
+  "work": {
+    "coarse_factorizations": 3,
+    "factor_nonzeros": 79698,
+    "local_factorizations": 6,
+    "krylov_point_visits": 6037875,
+    "global_reductions": 590,
+    "boundary_point_copies": 372297,
+    "local_operator_nonzero_visits": 12247812,
+    "transfer_nonzero_visits": 548052,
+    "coarse_triangular_nonzero_visits": 1930282,
+    "coarse_solves": 109,
+    "coarse_certificates": 109,
+    "certificate_nonzero_visits": 1912541,
+    "local_triangular_nonzero_visits": 966176,
+    "local_solves": 311,
+    "local_iterations": 327,
+    "local_certificates": 311,
+    "seed_point_updates": 32700,
+    "regional_point_updates": 234608,
+    "operator_nonzero_visits": 779625,
+    "operator_applications": 35,
+    "final_operator_nonzero_visits": 22275,
+    "weighted_visits": 24711946
+  },
+  "communication": {},
+  "routes": {},
+  "ledger": [
+    [
+      10,
+      "0000000000000000000000000000000000000000000000000000000000000000",
+      "81c960babcba8eab1feb9cab2326afa3bd59e24fb636b00629588f7d1791231b",
+      [
+        0,
+        1,
+        2
+      ]
+    ],
+    [
+      20,
+      "0000000000000000000000000000000000000000000000000000000000000000",
+      "2b83b8e0046ad756db6c21dd915aba96342183e7c83341eae4186580018ec4af",
+      [
+        0,
+        1,
+        2
+      ]
+    ],
+    [
+      30,
+      "0000000000000000000000000000000000000000000000000000000000000000",
+      "dd3ffe57214f15222b33e2a6e26f7ba94fd68a97d389695894eb164469caf2fd",
+      [
+        0,
+        1,
+        2
+      ]
+    ],
+    [
+      31,
+      "0000000000000000000000000000000000000000000000000000000000000000",
+      "c0037be33ec2642399c42ea54e99801ca5c1a7a2704aa6eb1e12cf024cfa2a78",
+      [
+        0,
+        1,
+        2
+      ]
+    ]
+  ],
+  "activations": [
+    {
+      "region": 1,
+      "iteration": 0,
+      "modules": 11,
+      "tier": 3
+    },
+    {
+      "region": 2,
+      "iteration": 0,
+      "modules": 14,
+      "tier": 3
+    },
+    {
+      "region": 3,
+      "iteration": 0,
+      "modules": 17,
+      "tier": 3
+    }
+  ],
+  "regional_history": [
+    [
+      [
+        0,
+        1.0
+      ],
+      [
+        10,
+        0.00010155208573748582
+      ],
+      [
+        20,
+        7.24803263391243e-09
+      ],
+      [
+        30,
+        5.940561440607808e-13
+      ]
+    ],
+    [
+      [
+        0,
+        1.0
+      ],
+      [
+        10,
+        0.0001891942369878843
+      ],
+      [
+        20,
+        1.107470619601613e-08
+      ],
+      [
+        30,
+        7.088584955013564e-13
+      ]
+    ],
+    [
+      [
+        0,
+        1.0
+      ],
+      [
+        10,
+        0.0001691773961606757
+      ],
+      [
+        20,
+        1.1693782364064308e-08
+      ],
+      [
+        30,
+        5.688630477598088e-13
+      ]
+    ]
+  ],
+  "structure_passed": true,
+  "module_count": 17,
+  "relative_residual": 2.248614234360107e-13,
+  "peak_rss_bytes": 67575808,
+  "model": "C-multilevel-full",
+  "pid": 36028,
+  "process_seconds": 1.3731486000033328,
+  "supervised_pid": 36028,
+  "supervisor_peak_rss_bytes": 67600384,
+  "worker_returncode": 0,
+  "error_relative": 5.074981198004505e-14,
+  "residual_relative": 2.2482695251843195e-13
+}

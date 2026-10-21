@@ -1,0 +1,9 @@
+{
+  "path": "artifacts/trinity_optimization_run01_evidence.zip",
+  "bytes": 1141241291,
+  "sha256": "757c6b0083b1af2f1b8de3bf5b206daedb6dc8038515d6b0d58b8bbe05cded00",
+  "entries": 22880,
+  "crc_passed": true,
+  "source_artifacts_verified": 22879,
+  "source_manifest_sha256": "6c6d4535ad0c87d40d8ec465049adfbaf4d02db32a9d30606e75983b3747d766"
+}

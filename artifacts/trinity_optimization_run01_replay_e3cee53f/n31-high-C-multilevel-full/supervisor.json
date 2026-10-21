@@ -1,0 +1,197 @@
+{
+  "iterations": 38,
+  "history": [
+    [
+      0,
+      1.0
+    ],
+    [
+      10,
+      1.4740354311828074e-05
+    ],
+    [
+      20,
+      2.2997998793169336e-08
+    ],
+    [
+      30,
+      7.463657069738271e-11
+    ],
+    [
+      38,
+      2.625972129173278e-13
+    ]
+  ],
+  "converged": true,
+  "passed": true,
+  "revision": "v0.6",
+  "n": 31,
+  "method": "multilevel",
+  "local_tolerance": 0.5,
+  "policy": "full",
+  "recursive": false,
+  "seconds": 1.487433999995119,
+  "phases_seconds": {
+    "setup": 0.011474000006273855,
+    "numeric": 0.7106113001646008,
+    "coordination": 0.0,
+    "certification": 0.13344550007604994,
+    "trace": 0.0008286999945994467,
+    "final": 0.0005505000008270144,
+    "other": 0.6305239997527678
+  },
+  "work": {
+    "coarse_factorizations": 9,
+    "factor_nonzeros": 109826,
+    "krylov_point_visits": 72690040,
+    "global_reductions": 807,
+    "boundary_point_copies": 3829386,
+    "local_operator_nonzero_visits": 295123736,
+    "transfer_nonzero_visits": 13592134,
+    "coarse_triangular_nonzero_visits": 10367554,
+    "coarse_solves": 850,
+    "coarse_certificates": 850,
+    "certificate_nonzero_visits": 22285755,
+    "local_solves": 680,
+    "local_iterations": 850,
+    "local_certificates": 680,
+    "seed_point_updates": 700142,
+    "regional_point_updates": 2472584,
+    "operator_nonzero_visits": 8516382,
+    "operator_applications": 42,
+    "final_operator_nonzero_visits": 202771,
+    "weighted_visits": 425951098
+  },
+  "communication": {},
+  "routes": {},
+  "ledger": [
+    [
+      10,
+      "0000000000000000000000000000000000000000000000000000000000000000",
+      "1583e529e9a0fe135aef754a320cd76dfcf8237862d88f7876359ef3a8036018",
+      [
+        0,
+        1,
+        2
+      ]
+    ],
+    [
+      20,
+      "0000000000000000000000000000000000000000000000000000000000000000",
+      "bc9822e65dc8f60cb661cc02d192710b26e183e1655b1dc1596aa96b23389a59",
+      [
+        0,
+        1,
+        2
+      ]
+    ],
+    [
+      30,
+      "0000000000000000000000000000000000000000000000000000000000000000",
+      "6720adc995c43d884faf874b1229f5515f64894cf7bc6966e6c31e5fe1909182",
+      [
+        0,
+        1,
+        2
+      ]
+    ],
+    [
+      38,
+      "0000000000000000000000000000000000000000000000000000000000000000",
+      "1e0ad2c45b9af12d896e7fa5eee4b2d4ec4aeed41141626cac0f4ae5423fae59",
+      [
+        0,
+        1,
+        2
+      ]
+    ]
+  ],
+  "activations": [
+    {
+      "region": 1,
+      "iteration": 0,
+      "modules": 11,
+      "tier": 3
+    },
+    {
+      "region": 2,
+      "iteration": 0,
+      "modules": 14,
+      "tier": 3
+    },
+    {
+      "region": 3,
+      "iteration": 0,
+      "modules": 17,
+      "tier": 3
+    }
+  ],
+  "regional_history": [
+    [
+      [
+        0,
+        1.0
+      ],
+      [
+        10,
+        1.279899902109337e-05
+      ],
+      [
+        20,
+        1.5527714964512155e-08
+      ],
+      [
+        30,
+        4.9515991925412356e-11
+      ]
+    ],
+    [
+      [
+        0,
+        1.0
+      ],
+      [
+        10,
+        0.04195837914074911
+      ],
+      [
+        20,
+        0.00010709533368456878
+      ],
+      [
+        30,
+        2.8409741480407805e-07
+      ]
+    ],
+    [
+      [
+        0,
+        1.0
+      ],
+      [
+        10,
+        0.011264131323714234
+      ],
+      [
+        20,
+        5.0919969909940135e-05
+      ],
+      [
+        30,
+        2.643667685224801e-07
+      ]
+    ]
+  ],
+  "structure_passed": true,
+  "module_count": 17,
+  "relative_residual": 2.6259721291732773e-13,
+  "peak_rss_bytes": 106209280,
+  "model": "C-multilevel-full",
+  "pid": 41608,
+  "process_seconds": 2.2268646999946213,
+  "supervised_pid": 41608,
+  "supervisor_peak_rss_bytes": 106209280,
+  "worker_returncode": 0,
+  "error_relative": 1.3372103081143657e-10,
+  "residual_relative": 2.622322492999335e-13
+}

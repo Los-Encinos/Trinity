@@ -1,0 +1,189 @@
+{
+  "iterations": 37,
+  "history": [
+    [
+      0,
+      1.0
+    ],
+    [
+      10,
+      8.369105052744141e-06
+    ],
+    [
+      20,
+      1.5682380039843996e-08
+    ],
+    [
+      30,
+      7.389540837087751e-11
+    ],
+    [
+      37,
+      4.369692255736561e-13
+    ]
+  ],
+  "converged": true,
+  "passed": true,
+  "revision": "v0.6",
+  "n": 31,
+  "method": "multilevel",
+  "local_tolerance": 0.5,
+  "policy": "selective",
+  "recursive": true,
+  "seconds": 1.471190000003844,
+  "phases_seconds": {
+    "setup": 0.011781499997596256,
+    "numeric": 0.5612680998456199,
+    "coordination": 0.22683779987710295,
+    "certification": 0.22995669997908408,
+    "trace": 0.0007573999901069328,
+    "final": 0.0004819000023417175,
+    "other": 0.4401066003119922
+  },
+  "work": {
+    "coarse_factorizations": 3,
+    "factor_nonzeros": 57590,
+    "krylov_point_visits": 69383239,
+    "global_reductions": 770,
+    "boundary_point_copies": 3732057,
+    "local_operator_nonzero_visits": 211133790,
+    "transfer_nonzero_visits": 9605056,
+    "coarse_triangular_nonzero_visits": 4280334,
+    "coarse_solves": 223,
+    "coarse_certificates": 223,
+    "certificate_nonzero_visits": 16600186,
+    "local_solves": 111,
+    "local_iterations": 223,
+    "local_certificates": 111,
+    "regional_point_updates": 2407516,
+    "operator_nonzero_visits": 8313611,
+    "operator_applications": 41,
+    "final_operator_nonzero_visits": 202771,
+    "weighted_visits": 321926503
+  },
+  "communication": {
+    "peak_pending": 1,
+    "root_messages": 2679,
+    "root_bytes": 871329,
+    "regional_messages": 1158,
+    "regional_bytes": 88624542
+  },
+  "routes": {
+    "P1>E:WORLD_RESULT": 849,
+    "P2>E:WORLD_RESULT": 849,
+    "P3>E:WORLD_RESULT": 849,
+    "P1>L1:WORK_REQUEST": 37,
+    "L1>P1:WORLD_RESULT": 37,
+    "P1>H:CONTRIBUTION": 193,
+    "H>P2:REGIONAL_RESULT": 156,
+    "P2>L2:WORK_REQUEST": 37,
+    "L2>P2:WORLD_RESULT": 37,
+    "P2>H:CONTRIBUTION": 156,
+    "H>P3:REGIONAL_RESULT": 193,
+    "P3>L3:WORK_REQUEST": 37,
+    "L3>P3:WORLD_RESULT": 37,
+    "P3>H:CONTRIBUTION": 119,
+    "H>P1:REGIONAL_RESULT": 119,
+    "E>P1:WORK_REQUEST": 41,
+    "E>P2:WORK_REQUEST": 41,
+    "E>P3:WORK_REQUEST": 41,
+    "P1>E:PROGRESS": 3,
+    "P2>E:PROGRESS": 3,
+    "P3>E:PROGRESS": 3
+  },
+  "ledger": [
+    [
+      10,
+      "4c4cb281fad88e16c0fbfe4585413644aca4bf09636a2366d2bd5f3dcc04b21b",
+      "d3f9004c507d4f2990be9d7603462fcda3f7cdc4e27c4c50a279cd832777d045",
+      []
+    ],
+    [
+      20,
+      "03decb84248673e24af40279ebb9d6bab5dacece41b09805b30a8b8ddcc4026d",
+      "79dc0013bea33b6329b8e45fcf80a0771cbd606e9060e531d35f0feb9def3c85",
+      []
+    ],
+    [
+      30,
+      "24a592db3ca8e64c29f603b3254dca0a7c07d3bac766b0959a4b6faad1aac58b",
+      "40e5227df7417d246ae14ab86347c8970d8a89255c0dabf67a78f295799226f9",
+      []
+    ],
+    [
+      37,
+      "38c353eae7cd19a2913542e53f47192fc72143a6cb1f52c48598070a833c5ebc",
+      "76deccf5e049c8f5f0df6aeb66b80c500e22042d4dc434e48b0a565ba2a528ee",
+      []
+    ]
+  ],
+  "activations": [],
+  "regional_history": [
+    [
+      [
+        0,
+        1.0
+      ],
+      [
+        10,
+        4.373398475346175e-06
+      ],
+      [
+        20,
+        1.0174557749318199e-08
+      ],
+      [
+        30,
+        3.790006119541708e-11
+      ]
+    ],
+    [
+      [
+        0,
+        1.0
+      ],
+      [
+        10,
+        0.023252574472343805
+      ],
+      [
+        20,
+        7.860165309588964e-05
+      ],
+      [
+        30,
+        2.701555695313665e-07
+      ]
+    ],
+    [
+      [
+        0,
+        1.0
+      ],
+      [
+        10,
+        0.018221560728653177
+      ],
+      [
+        20,
+        3.166760284206632e-05
+      ],
+      [
+        30,
+        1.0980149200835629e-07
+      ]
+    ]
+  ],
+  "structure_passed": true,
+  "module_count": 8,
+  "relative_residual": 4.3696922557365583e-13,
+  "peak_rss_bytes": 98521088,
+  "model": "R-multilevel-selective",
+  "pid": 34052,
+  "process_seconds": 2.237770100000489,
+  "supervised_pid": 34052,
+  "supervisor_peak_rss_bytes": 98521088,
+  "worker_returncode": 0,
+  "error_relative": 1.457100310892536e-10,
+  "residual_relative": 4.367345577736742e-13
+}

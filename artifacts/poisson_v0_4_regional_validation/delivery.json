@@ -1,0 +1,11 @@
+{
+  "validation_sha256": "a9b2cdb7e3a8a5beec5cfea22f233acd39436ba3c3bf672df2aadfc59b927c25",
+  "report_sha256": "f0e5085de5315616b9f95b98b022f5de49134daa01a01ec212d632b7516a5b00",
+  "report_presentation_reviewed": true,
+  "report_numeric_source": "validation.json and frozen report.json",
+  "review_sources_sha256": "811c28b6f0a5bd6f4617153c6848924e162eed532402b01d156e21a062122f0a",
+  "review_source_files": 96,
+  "maximum_relative_error": 1.7191446755884292e-10,
+  "maximum_relative_residual": 4.940393095879119e-11,
+  "maximum_process_MiB": 147.71875
+}

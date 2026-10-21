@@ -1,0 +1,230 @@
+{
+  "model": "O-T-full",
+  "n": 7,
+  "seconds": 0.012390600000799168,
+  "phases_seconds": {
+    "setup": 0.0014919999957783148,
+    "numeric": 0.003738999948836863,
+    "coordination": 0.0020183999949949794,
+    "certification": 0.002376500066020526,
+    "trace": 0.00021349999587982893,
+    "final": 0.0002471000043442473,
+    "other": 0.0023040999949444085
+  },
+  "phases_cpu_seconds": {
+    "setup": 0.0,
+    "numeric": 0.0,
+    "coordination": 0.0,
+    "certification": 0.015625,
+    "trace": 0.0,
+    "final": 0.0
+  },
+  "iterations": 14,
+  "history": [
+    {
+      "iteration": 0,
+      "residual": 1.0
+    },
+    {
+      "iteration": 1,
+      "residual": 0.08376326354104116,
+      "restart": false
+    },
+    {
+      "iteration": 2,
+      "residual": 0.01174690944340096,
+      "restart": false
+    },
+    {
+      "iteration": 3,
+      "residual": 0.0019334290370926583,
+      "restart": false
+    },
+    {
+      "iteration": 4,
+      "residual": 0.0003325991316888174,
+      "restart": false
+    },
+    {
+      "iteration": 5,
+      "residual": 4.133969519563689e-05,
+      "restart": false
+    },
+    {
+      "iteration": 6,
+      "residual": 7.340894313040056e-06,
+      "restart": false
+    },
+    {
+      "iteration": 7,
+      "residual": 1.5901357443898453e-06,
+      "restart": false
+    },
+    {
+      "iteration": 8,
+      "residual": 2.984718348082184e-07,
+      "restart": false
+    },
+    {
+      "iteration": 9,
+      "residual": 6.118483092100696e-08,
+      "restart": false
+    },
+    {
+      "iteration": 10,
+      "residual": 1.3290404214369062e-08,
+      "restart": false
+    },
+    {
+      "iteration": 11,
+      "residual": 2.6602931916953282e-09,
+      "restart": false
+    },
+    {
+      "iteration": 12,
+      "residual": 6.17470755276044e-10,
+      "restart": false
+    },
+    {
+      "iteration": 13,
+      "residual": 8.56509192986591e-11,
+      "restart": false
+    },
+    {
+      "iteration": 14,
+      "residual": 1.1657343138708409e-11,
+      "restart": false
+    }
+  ],
+  "native_stagnation": false,
+  "eligible_iterations": [],
+  "activations": [
+    {
+      "iteration": 0,
+      "coarse_unknowns": 343
+    }
+  ],
+  "work": {
+    "coarse_factorizations": 1,
+    "coarse_factor_nonzeros": 30098,
+    "regional_point_updates": 11382,
+    "regional_certificates": 42,
+    "coarse_solves": 14,
+    "coarse_triangular_nonzero_visits": 421372,
+    "transfer_nonzero_visits": 9604,
+    "coarse_certificates": 14,
+    "operator_applications": 16,
+    "operator_nonzero_visits": 33712,
+    "global_reductions": 44,
+    "krylov_point_visits": 43218,
+    "weighted_visits": 97916
+  },
+  "communication": {
+    "root_messages": 84,
+    "root_bytes": 184368,
+    "peak_pending": 3,
+    "regional_messages": 126,
+    "regional_bytes": 276715
+  },
+  "ledger": [
+    [
+      1,
+      "103af80d3ec20b2dac18a8bc2815f152adebca1768b653bc2e8a90e4b2b9744e",
+      "7dfa8858c91b2d7552e452b424452e8b0672fd3f9522a68011da3f1985b3cb69",
+      true
+    ],
+    [
+      2,
+      "f4e955a1d829244f672b04141a41771bef79407d02e56e8e134484d219eda1c4",
+      "9bcb93630b691dbe1fbc61f1429a8a2974523b720d3cf46d35870896a98601b7",
+      true
+    ],
+    [
+      3,
+      "715500dad910d87eb6aba2eceab322dbb40f8324db4e9c7f427981786f147fe2",
+      "e1c2911096aacbed28b1c6146607d217579f4c1b9421af6f99a0cbbafef21e85",
+      true
+    ],
+    [
+      4,
+      "662db232259c8c789223763c18b0b597564d863651fd85c7db9b432fa5aab9eb",
+      "5cd45e5bd35017716ce5cf12cee9f9f220ca485d981bd5a854072b2031bac733",
+      true
+    ],
+    [
+      5,
+      "4d344e0dc5818a6b013449d8f5a42abeb2e02b4b915c28388e6f40cf6ac196f8",
+      "b6b914e1a316b2c104b4994e15acc199187f1b83bc023dc39e881d11e6f9a8b4",
+      true
+    ],
+    [
+      6,
+      "83b3e8d09e5bc795f830c65aa5052c04be5c5261005cda3a5bdb507e451515b6",
+      "2d92927502351ca1c539e6c2d6d0edfa1e30242622e50a6f6348e42b42cead27",
+      true
+    ],
+    [
+      7,
+      "1c5df6f767b3e32fc472749a5b81807d69fffeee1f0e3ed8469f1e09b9d4e190",
+      "6733571b562d19b42457d97c3b206bba8ff51e9bf1cf50f35f66019ea1c6a489",
+      true
+    ],
+    [
+      8,
+      "9630e3694a80ec5b947e8540de2af2002aa7762d268efd60c7f8a9a81e437560",
+      "61cb3b4d5246dbb39ceed4516f693526da5f93ccc0d03734fc516dcc42ef1b4b",
+      true
+    ],
+    [
+      9,
+      "889d2389e69dfc9a3eb558669b321ca90a4e1e3d95b01f1d85bb94dc88276570",
+      "4f2759311f785e49020eb68e7d5a8eee20176e699b3e6d6901a2f83dfe71677d",
+      true
+    ],
+    [
+      10,
+      "d122dfcbab5b24f83467d502d4331130c39239b1f9fb4468e0d580de5b830b23",
+      "401b934a9629eb559c9dcb5682feda26ecf3be36c4b970d4b6e5c7dfb08322a3",
+      true
+    ],
+    [
+      11,
+      "59a05625f3cc5b18a7b15769133b46f1bcb1440b0582f544a576bc529bc40de3",
+      "7581273a38c7f1bff1e8961064e0bda24c2d1bf8603ebb80b38f68b9e30f9d3c",
+      true
+    ],
+    [
+      12,
+      "fa77dc2ab565186e7a43988623e545d43d6f80774e73ca4d2125c29f4c1002d4",
+      "12165a869efa4c93ce95cf555be9e90fbff9feb367ca50a4a50fee191a1ba165",
+      true
+    ],
+    [
+      13,
+      "b50aa99d1135b8ac5e12f95006811f05982e86a4011d0b2920b31c5df760805c",
+      "26572ddc6f5e7b8faac3c37626bfc3c253bab395791c7126fefb1c4582180232",
+      true
+    ],
+    [
+      14,
+      "1d469db52a8d752f1c2c004369b1bcd8e2a4b28181a24f98e08e04f4e3b63062",
+      "5b45ad24720f025c20b0e69eea2ec612b6a95d91696e0379e73361df6fe3d250",
+      true
+    ]
+  ],
+  "independent_residual": 1.1657322474299242e-11,
+  "peak_rss_bytes": 60063744,
+  "passed": true,
+  "details_seconds": {
+    "contract_fingerprint": 7.360000017797574e-05,
+    "serialization_copy": 0.0009883000166155398,
+    "message_finiteness": 0.00031190003937808797,
+    "payload_hashing": 0.00027260000206297264,
+    "ledger_hashing": 0.0002906999725382775,
+    "regional_arithmetic_checks": 0.00047289998474298045,
+    "state_hashing": 0.00015089999214978889
+  },
+  "cache_key": "0eaa26d3cfd398d66ebbc63ae4fe70722e0fdc94dc0e31746a9d30366d76f61c",
+  "revision": "v0.5",
+  "pid": 33544
+}

@@ -1,0 +1,155 @@
+{
+  "iterations": 37,
+  "history": [
+    [
+      0,
+      1.0
+    ],
+    [
+      10,
+      8.369105052744141e-06
+    ],
+    [
+      20,
+      1.5682380039843996e-08
+    ],
+    [
+      30,
+      7.389540837087751e-11
+    ],
+    [
+      37,
+      4.369692255736561e-13
+    ]
+  ],
+  "converged": true,
+  "passed": true,
+  "revision": "v0.6",
+  "n": 31,
+  "method": "multilevel",
+  "local_tolerance": 0.5,
+  "policy": "fixed",
+  "recursive": false,
+  "seconds": 0.574811900005443,
+  "phases_seconds": {
+    "setup": 0.011921299999812618,
+    "numeric": 0.30737779974151636,
+    "coordination": 0.0,
+    "certification": 0.0399728999909712,
+    "trace": 0.0007054999950923957,
+    "final": 0.00045900000259280205,
+    "other": 0.21437540027545765
+  },
+  "work": {
+    "coarse_factorizations": 3,
+    "factor_nonzeros": 57590,
+    "krylov_point_visits": 69383239,
+    "global_reductions": 770,
+    "boundary_point_copies": 3732057,
+    "local_operator_nonzero_visits": 211133790,
+    "transfer_nonzero_visits": 9605056,
+    "coarse_triangular_nonzero_visits": 4280334,
+    "coarse_solves": 223,
+    "coarse_certificates": 223,
+    "certificate_nonzero_visits": 16600186,
+    "local_solves": 111,
+    "local_iterations": 223,
+    "local_certificates": 111,
+    "regional_point_updates": 2407516,
+    "operator_nonzero_visits": 8313611,
+    "operator_applications": 41,
+    "final_operator_nonzero_visits": 202771,
+    "weighted_visits": 321926503
+  },
+  "communication": {},
+  "routes": {},
+  "ledger": [
+    [
+      10,
+      "0000000000000000000000000000000000000000000000000000000000000000",
+      "d3f9004c507d4f2990be9d7603462fcda3f7cdc4e27c4c50a279cd832777d045",
+      []
+    ],
+    [
+      20,
+      "0000000000000000000000000000000000000000000000000000000000000000",
+      "79dc0013bea33b6329b8e45fcf80a0771cbd606e9060e531d35f0feb9def3c85",
+      []
+    ],
+    [
+      30,
+      "0000000000000000000000000000000000000000000000000000000000000000",
+      "40e5227df7417d246ae14ab86347c8970d8a89255c0dabf67a78f295799226f9",
+      []
+    ],
+    [
+      37,
+      "0000000000000000000000000000000000000000000000000000000000000000",
+      "76deccf5e049c8f5f0df6aeb66b80c500e22042d4dc434e48b0a565ba2a528ee",
+      []
+    ]
+  ],
+  "activations": [],
+  "regional_history": [
+    [
+      [
+        0,
+        1.0
+      ],
+      [
+        10,
+        4.373398475346175e-06
+      ],
+      [
+        20,
+        1.0174557749318199e-08
+      ],
+      [
+        30,
+        3.790006119541708e-11
+      ]
+    ],
+    [
+      [
+        0,
+        1.0
+      ],
+      [
+        10,
+        0.023252574472343805
+      ],
+      [
+        20,
+        7.860165309588964e-05
+      ],
+      [
+        30,
+        2.701555695313665e-07
+      ]
+    ],
+    [
+      [
+        0,
+        1.0
+      ],
+      [
+        10,
+        0.018221560728653177
+      ],
+      [
+        20,
+        3.166760284206632e-05
+      ],
+      [
+        30,
+        1.0980149200835629e-07
+      ]
+    ]
+  ],
+  "structure_passed": true,
+  "module_count": 8,
+  "relative_residual": 4.3696922557365583e-13,
+  "peak_rss_bytes": 98226176,
+  "model": "C-multilevel-fixed",
+  "pid": 26728
+}

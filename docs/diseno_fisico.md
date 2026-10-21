@@ -17,7 +17,8 @@ paquete sigue siendo 0.1.0; este trabajo prepara el fundamento para Trinity v0.2
 | Centros, estado y observable del caso de tres cúbits | Convención de implementación | Parámetros de prueba declarados abajo |
 | Activar solo parejas circulares seleccionadas | Convención de implementación | Satisface la implicación de (1), sin definir la política general |
 | Orden tensorial, precisión y tolerancias | Convención de implementación | Contratos numéricos de esta entrega |
-| Interacciones triples, recursividad y canales | Problema pendiente | `RESEARCH_ROADMAP.md` |
+| Primera generación de parejas iguales | Construcción candidata y elección R1 | Sección 8 y protocolo R1 |
+| Interacciones triples, generaciones sucesivas y canales | Problema pendiente | `RESEARCH_ROADMAP.md` |
 
 ## Componentes y flujo
 
@@ -25,6 +26,21 @@ paquete sigue siendo 0.1.0; este trabajo prepara el fundamento para Trinity v0.2
 su ángulo; `operations` construye y aplica matrices; `evaluation` coordina el caso.
 El álgebra es independiente de la geometría: recibe soportes, ángulos y registros.
 `cases` aporta configuraciones de referencia. Ninguna capa inferior importa la evaluación.
+`protocol_3q` verifica el caso versionado y sus controles sobre esas capas;
+`protocol_record` añade procedencia y escritura de informes a su resultado.
+
+`entanglement` calcula diagnósticos puros de tres cúbits y negatividad de parejas,
+sin depender de geometría. `protocol_entanglement` añade referencias independientes,
+controles y barrido simétrico con aceptación por etapas. `entanglement_record`
+exporta registros y figuras. Ambos protocolos comparten comparación numérica,
+serialización y procedencia; conservan preparaciones y referencias distintas.
+
+`recursion` construye una primera generación de parejas iguales y registra linajes
+sin importar el motor cuántico. `protocol_recursion` contrasta la construcción
+con referencias y cuadratura; `recursion_record` exporta procedencia y figuras.
+`generate_first_generation(geometry, selected_pairs, eta=0.5)` devuelve
+`FirstGenerationResult`: G0, G1, intentos y auditoría de coincidencias. La vista
+acumulada admite radios diferentes y no se convierte en `Geometry`.
 
 - `Sphere(id, center, radius)` conserva datos finitos y un radio positivo.
 - `Geometry(spheres, length_unit="arbitrary")` conserva orden e identificadores únicos.
@@ -47,7 +63,7 @@ El álgebra es independiente de la geometría: recibe soportes, ángulos y regis
 
 La evaluación geométrica está limitada a dos o tres cúbits. El contrato algebraico
 admite soportes mayores, sin inferir para ellos activación, volumen ni acoplamiento.
-No hay un protocolo de generaciones implementado.
+El protocolo R1 implementa solo G0 -> G1, con geometría independiente del registro cuántico.
 
 ## Convenciones numéricas
 
@@ -111,7 +127,27 @@ Aplicar B y después A produce una fase global `exp(-i*beta)` multiplicando
 Los valores de referencia son aproximadamente `0.2222148834901989` y `0`.
 La comparación de densidades comprueba que la diferencia excede una fase global.
 
+### Protocolo 3Q v0.1
+
+`three_qubit_protocol_case` conserva un caso distinto con centros `(-1.5,0,0)`,
+`(0,0,0)`, `(1.5,0,0)`, radios uno y unidad L. Las parejas seleccionadas 12 y 23
+son circulares; la pareja 13 está separada. Se obtienen fracciones `11/128` y
+ángulos `11*pi/512`. Añade el observable YXZ y verifica explícitamente que el
+tercer cúbit permanece separable en `|0>` para esta preparación.
+
+`run_protocol_3q` evalúa 14 casos y contrasta sus predicciones, controles e
+invariancias. La especificación y el comando de reproducción están en
+[Trinity_Protocolo_3Q_v0_1.md](Trinity_Protocolo_3Q_v0_1.md). Los valores y
+referencias se conservan en el informe, sin renormalizar estados para aceptarlos.
+
 ## Verificación y uso
+
+El [protocolo de entrelazamiento](Trinity_Protocolo_3Q_Entanglement_v0_1.md) añade
+`three_qubit_entanglement_case`, `ThreeQubitDiagnostics`, `pair_negativity`,
+`three_tangle`, `diagnose_three_qubit_state` y `run_entanglement_protocol`.
+Sus constructores aceptan exclusivamente la familia y dimensiones documentadas.
+La clasificación numérica no confunde un valor por debajo del umbral con una
+demostración de separabilidad. Las preparaciones GHZ y W calibran esa distinción.
 
 ```python
 from trinity import evaluate, three_qubit_case, two_qubit_case

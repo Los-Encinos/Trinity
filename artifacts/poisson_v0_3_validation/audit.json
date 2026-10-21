@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "errors": [],
+  "replayed_samples": 192,
+  "verified_certificates": 74112,
+  "manifest_sha256": "ed92a5dbd5f62815211b12a5accb80e9539fb0b638cd04aa8fd8ed284f73d771",
+  "full_replay": true,
+  "run": "results/poisson_v0_3_run03",
+  "audited_at": "2026-10-18 22:30:34 UTC"
+}

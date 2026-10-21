@@ -1,0 +1,217 @@
+{
+  "iterations": 49,
+  "history": [
+    [
+      0,
+      1.0
+    ],
+    [
+      10,
+      0.008256742743084425
+    ],
+    [
+      20,
+      7.0235116588901515e-06
+    ],
+    [
+      30,
+      3.4410795349341e-08
+    ],
+    [
+      40,
+      4.4564850897209633e-11
+    ],
+    [
+      49,
+      3.282738350440146e-13
+    ]
+  ],
+  "converged": true,
+  "passed": true,
+  "revision": "v0.6",
+  "n": 31,
+  "method": "multilevel",
+  "local_tolerance": 0.5,
+  "policy": "full",
+  "recursive": false,
+  "seconds": 1.5412973999991664,
+  "phases_seconds": {
+    "setup": 0.01040790000843117,
+    "numeric": 0.7504693001246778,
+    "coordination": 0.0,
+    "certification": 0.14738770014810143,
+    "trace": 0.0009724000046844594,
+    "final": 0.001015699999697972,
+    "other": 0.6310443997135735
+  },
+  "work": {
+    "coarse_factorizations": 9,
+    "factor_nonzeros": 109826,
+    "krylov_point_visits": 88836762,
+    "global_reductions": 988,
+    "boundary_point_copies": 4932726,
+    "local_operator_nonzero_visits": 281565738,
+    "transfer_nonzero_visits": 12697072,
+    "coarse_triangular_nonzero_visits": 9734328,
+    "coarse_solves": 800,
+    "coarse_certificates": 800,
+    "certificate_nonzero_visits": 26721890,
+    "local_solves": 675,
+    "local_iterations": 800,
+    "local_certificates": 675,
+    "seed_point_updates": 653136,
+    "regional_point_updates": 3188332,
+    "operator_nonzero_visits": 10949634,
+    "operator_applications": 54,
+    "final_operator_nonzero_visits": 202771,
+    "weighted_visits": 434549663
+  },
+  "communication": {},
+  "routes": {},
+  "ledger": [
+    [
+      10,
+      "0000000000000000000000000000000000000000000000000000000000000000",
+      "729c9d6cd9e4352bc41c02c3de2b4ac2b7675b245f4bba6aa5d91f2bad9b0645",
+      [
+        0,
+        1,
+        2
+      ]
+    ],
+    [
+      20,
+      "0000000000000000000000000000000000000000000000000000000000000000",
+      "1fb2155e74496a82e8f0ecac40e420efc79eac1887636548c3bc78aa3ad0814a",
+      [
+        0,
+        1,
+        2
+      ]
+    ],
+    [
+      30,
+      "0000000000000000000000000000000000000000000000000000000000000000",
+      "9f2dbd64e40fb7e8687ef4cf2686819bd13d54fe8c0e7b17e5e1d7a6865f42dc",
+      [
+        0,
+        1,
+        2
+      ]
+    ],
+    [
+      40,
+      "0000000000000000000000000000000000000000000000000000000000000000",
+      "5611107a99153630c4b76634c4de11f69ad57bf5f3fb253d55a17ef7106edd2b",
+      [
+        0,
+        1,
+        2
+      ]
+    ],
+    [
+      49,
+      "0000000000000000000000000000000000000000000000000000000000000000",
+      "e587f8c65cd6173b0fa71ee70b20594857a9feb463885b24067a3b5a8ae4c818",
+      [
+        0,
+        1,
+        2
+      ]
+    ]
+  ],
+  "activations": [
+    {
+      "region": 1,
+      "iteration": 0,
+      "modules": 11,
+      "tier": 3
+    },
+    {
+      "region": 2,
+      "iteration": 0,
+      "modules": 14,
+      "tier": 3
+    },
+    {
+      "region": 3,
+      "iteration": 0,
+      "modules": 17,
+      "tier": 3
+    }
+  ],
+  "regional_history": [
+    [
+      [
+        0,
+        1.0
+      ],
+      [
+        10,
+        0.005808751349327834
+      ],
+      [
+        20,
+        5.489799578167192e-06
+      ],
+      [
+        30,
+        2.3596149595193204e-08
+      ],
+      [
+        40,
+        2.6605165987644685e-11
+      ]
+    ],
+    [
+      [
+        0,
+        1.0
+      ],
+      [
+        10,
+        0.010328913289236272
+      ],
+      [
+        20,
+        8.270990783957284e-06
+      ],
+      [
+        30,
+        3.8218540054921985e-08
+      ],
+      [
+        40,
+        4.237265235261665e-11
+      ]
+    ],
+    [
+      [
+        0,
+        1.0
+      ],
+      [
+        10,
+        0.012914183281734595
+      ],
+      [
+        20,
+        8.266817531289839e-06
+      ],
+      [
+        30,
+        4.006649913043966e-08
+      ],
+      [
+        40,
+        5.982333798252097e-11
+      ]
+    ]
+  ],
+  "structure_passed": true,
+  "module_count": 17,
+  "relative_residual": 3.282738350440147e-13,
+  "peak_rss_bytes": 105746432,
+  "model": "C-multilevel-full",
+  "pid": 23984
+}
