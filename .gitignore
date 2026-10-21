@@ -1,3 +1,4 @@
+# Entornos y cachés de Python
 .venv/
 .venv-*/
 __pycache__/
@@ -5,15 +6,30 @@ __pycache__/
 *.egg-info/
 .pytest_cache/
 .ruff_cache/
+.mypy_cache/
+.tox/
+.nox/
 .ipynb_checkpoints/
+
+# Paquetes y cobertura
 build/
 dist/
-.coverage
 htmlcov/
-tmp/
-*.log
+.coverage
+.coverage.*
+
+# Configuración local y temporales
 .env
 .env.*
 !.env.example
+*.log
+tmp/
+.tgrep/
+
+# Resultados generados: conservar solo la guía versionada
 results/*
 !results/README.md
+
+# Salidas y evidencias locales de corridas
+output/
+artifacts/
