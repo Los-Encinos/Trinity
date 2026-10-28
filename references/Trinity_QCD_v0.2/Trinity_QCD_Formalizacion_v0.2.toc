@@ -1,0 +1,18 @@
+\babel@toc {spanish}{}\relax 
+\contentsline {section}{0. Síntesis y alcance de la formalización}{1}{Doc-Start}%
+\contentsline {section}{1. Problema y motivación}{2}{figure.caption.1}%
+\contentsline {section}{2. Definiciones fundamentales}{3}{Item.5}%
+\contentsline {section}{3. Modelo matemático mínimo}{5}{figure.caption.2}%
+\contentsline {section}{4. Correspondencia con la esfera de Bloch y el punto «0.33»}{10}{figure.caption.3}%
+\contentsline {section}{5. Ejemplo mínimo: dos caminos que llegan al mismo destino}{11}{figure.caption.4}%
+\contentsline {section}{6. Arquitectura propuesta}{14}{figure.caption.6}%
+\contentsline {section}{7. Hipótesis científicas separables}{15}{figure.caption.6}%
+\contentsline {section}{8. Programa experimental por etapas}{16}{table.1}%
+\contentsline {section}{9. Validaciones obligatorias}{19}{table.2}%
+\contentsline {section}{10. Riesgos y límites de interpretación}{19}{table.2}%
+\contentsline {section}{11. Decisiones de diseño pendientes}{20}{table.2}%
+\contentsline {section}{12. Conexión con el desarrollo previo de Trinity}{20}{table.3}%
+\contentsline {section}{13. Definición consolidada de la propuesta}{21}{table.3}%
+\contentsline {section}{14. Bibliografía de referencia}{21}{Item.18}%
+\contentsline {section}{Apéndice A. Guía de lectura de conceptos}{22}{Item.24}%
+\contentsline {section}{Apéndice B. Procedencia y reproducción de esta edición}{23}{table.4}%

@@ -12,6 +12,7 @@ from math import dist
 from time import monotonic, perf_counter
 
 from .growth import GrowthBudget, GrowthManager
+from .mailbox import serve
 from .structure import StructuralRegistry, verify_structure
 from .task_spec import (
     PAYLOADS,
@@ -317,19 +318,13 @@ class TrinityEngine:
             raise ValueError(f"{kind}: {answer}")
 
     async def _actor(self, module_id, queue):
-        while True:
-            message, acknowledgement = await queue.get()
-            try:
-                try:
-                    decision = self._accept(module_id, message)
-                except Exception as error:
-                    decision = f"rejected: {type(error).__name__}: {error}"
-                self._event("DELIVERY", message=asdict(message), decision=decision)
-                if not acknowledgement.done():
-                    acknowledgement.set_result(decision)
-            finally:
-                self._pending -= 1
-                queue.task_done()
+        def delivered(message, decision):
+            self._event("DELIVERY", message=asdict(message), decision=decision)
+
+        def released():
+            self._pending -= 1
+
+        await serve(module_id, queue, self._accept, delivered, released)
 
     def _accept(self, receiver, message):
         if not isinstance(message.message_id, str) or not message.message_id.strip():

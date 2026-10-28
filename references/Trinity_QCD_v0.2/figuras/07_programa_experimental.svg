@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="363.06pt" height="255.456pt" viewBox="0 0 363.06 255.456" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-10-24T14:35:34.707884</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 255.456 
+L 363.06 255.456 
+L 363.06 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Arial', sans-serif; text-anchor: start" x="16.3062" y="25.23868" transform="rotate(-0 16.3062 25.23868)">E0</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Arial', sans-serif; text-anchor: start" x="58.491" y="17.9568" transform="rotate(-0 58.491 17.9568)">Contrato geométrico</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 9.5px; font-family: 'Arial', sans-serif; text-anchor: start" x="58.491" y="30.5232" transform="rotate(-0 58.491 30.5232)">Identificadores, regiones y enlaces</text>
+   </g>
+   <g id="patch_2">
+    <path d="M 24.04008 32.522252 
+Q 24.04008 37.543765 24.04008 41.447243 
+" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+    <path d="M 26.04008 37.447243 
+L 24.04008 41.447243 
+L 22.04008 37.447243 
+" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Arial', sans-serif; text-anchor: start" x="16.3062" y="57.76348" transform="rotate(-0 16.3062 57.76348)">E1</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Arial', sans-serif; text-anchor: start" x="58.491" y="50.4816" transform="rotate(-0 58.491 50.4816)">Validez de la evolución</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 9.5px; font-family: 'Arial', sans-serif; text-anchor: start" x="58.491" y="63.048" transform="rotate(-0 58.491 63.048)">Unitariedad, norma y reversibilidad</text>
+   </g>
+   <g id="patch_3">
+    <path d="M 24.04008 65.047052 
+Q 24.04008 70.068565 24.04008 73.972043 
+" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+    <path d="M 26.04008 69.972043 
+L 24.04008 73.972043 
+L 22.04008 69.972043 
+" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Arial', sans-serif; text-anchor: start" x="16.3062" y="90.28828" transform="rotate(-0 16.3062 90.28828)">E2</text>
+   </g>
+   <g id="text_8">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Arial', sans-serif; text-anchor: start" x="58.491" y="83.0064" transform="rotate(-0 58.491 83.0064)">Interferencia</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 9.5px; font-family: 'Arial', sans-serif; text-anchor: start" x="58.491" y="95.5728" transform="rotate(-0 58.491 95.5728)">Fase y marcadores de camino</text>
+   </g>
+   <g id="patch_4">
+    <path d="M 24.04008 97.571852 
+Q 24.04008 102.593365 24.04008 106.496843 
+" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+    <path d="M 26.04008 102.496843 
+L 24.04008 106.496843 
+L 22.04008 102.496843 
+" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+   </g>
+   <g id="text_10">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Arial', sans-serif; text-anchor: start" x="16.3062" y="122.81308" transform="rotate(-0 16.3062 122.81308)">E3</text>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Arial', sans-serif; text-anchor: start" x="58.491" y="115.5312" transform="rotate(-0 58.491 115.5312)">Entrada y control</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 9.5px; font-family: 'Arial', sans-serif; text-anchor: start" x="58.491" y="128.0976" transform="rotate(-0 58.491 128.0976)">Dependencia explícita de x</text>
+   </g>
+   <g id="patch_5">
+    <path d="M 24.04008 130.096652 
+Q 24.04008 135.118165 24.04008 139.021643 
+" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+    <path d="M 26.04008 135.021643 
+L 24.04008 139.021643 
+L 22.04008 135.021643 
+" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+   </g>
+   <g id="text_13">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Arial', sans-serif; text-anchor: start" x="16.3062" y="155.33788" transform="rotate(-0 16.3062 155.33788)">E4</text>
+   </g>
+   <g id="text_14">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Arial', sans-serif; text-anchor: start" x="58.491" y="148.056" transform="rotate(-0 58.491 148.056)">Aprendizaje</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 9.5px; font-family: 'Arial', sans-serif; text-anchor: start" x="58.491" y="160.6224" transform="rotate(-0 58.491 160.6224)">Generalización y variación entre semillas</text>
+   </g>
+   <g id="patch_6">
+    <path d="M 24.04008 162.621452 
+Q 24.04008 167.642965 24.04008 171.546443 
+" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+    <path d="M 26.04008 167.546443 
+L 24.04008 171.546443 
+L 22.04008 167.546443 
+" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+   </g>
+   <g id="text_16">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Arial', sans-serif; text-anchor: start" x="16.3062" y="187.86268" transform="rotate(-0 16.3062 187.86268)">E5</text>
+   </g>
+   <g id="text_17">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Arial', sans-serif; text-anchor: start" x="58.491" y="180.5808" transform="rotate(-0 58.491 180.5808)">Ablaciones y costes</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 9.5px; font-family: 'Arial', sans-serif; text-anchor: start" x="58.491" y="193.1472" transform="rotate(-0 58.491 193.1472)">Controles con recursos comparables</text>
+   </g>
+   <g id="patch_7">
+    <path d="M 24.04008 195.146252 
+Q 24.04008 200.167765 24.04008 204.071243 
+" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+    <path d="M 26.04008 200.071243 
+L 24.04008 204.071243 
+L 22.04008 200.071243 
+" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+   </g>
+   <g id="text_19">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Arial', sans-serif; text-anchor: start" x="16.3062" y="220.38748" transform="rotate(-0 16.3062 220.38748)">E6</text>
+   </g>
+   <g id="text_20">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Arial', sans-serif; text-anchor: start" x="58.491" y="213.1056" transform="rotate(-0 58.491 213.1056)">Decisión</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 9.5px; font-family: 'Arial', sans-serif; text-anchor: start" x="58.491" y="225.672" transform="rotate(-0 58.491 225.672)">Continuar, reformular o conservar el modelo clásico</text>
+   </g>
+  </g>
+ </g>
+</svg>

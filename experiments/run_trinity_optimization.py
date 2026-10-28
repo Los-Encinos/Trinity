@@ -57,6 +57,12 @@ def sha(data):
 
 
 def coefficient(n, variant):
+    if variant == "localized-bars":
+        indices = np.indices((n, n, n))
+        x, y, z = (indices + 1) / (n + 1) - 0.5
+        inclusion = (x + 0.25) ** 2 + y**2 + z**2 < 0.25**2
+        bars = (indices[1] % 4 < 2) & (indices[2] % 4 < 2)
+        return np.where(inclusion & bars, 1e4, 1.0)
     points = (np.indices((n, n, n)) + 1) / (n + 1) - 0.5
     center = np.array([0.1, -0.05, 0.05]) if variant.startswith("shifted") else np.zeros(3)
     distance = np.sum((points - center[:, None, None, None]) ** 2, axis=0)
@@ -104,7 +110,7 @@ def prepare(output, cases):
         directory.mkdir()
         matrix = operator(n, variant)
         exact = manufactured(n)
-        if variant.startswith("shifted"):
+        if variant.startswith("shifted") or variant == "localized-bars":
             x, y, z = (np.indices((n, n, n)) + 1) / (n + 1)
             exact = (np.sin(np.pi * x) * np.sin(2 * np.pi * y) * np.sin(3 * np.pi * z)).ravel()
         np.savez(

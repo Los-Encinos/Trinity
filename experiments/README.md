@@ -44,3 +44,14 @@ Con OPENBLAS_NUM_THREADS, OMP_NUM_THREADS y MKL_NUM_THREADS fijados a 1, ejecuta
 `review_trinity_report.py <carpeta>` publica el informe revisado a partir de
 los artefactos de aceptación, las comprobaciones y el análisis independiente.
 Los tres pilotos se conservan; ninguno sustituye la corrida canónica.
+
+## Dificultad localizada y crecimiento selectivo
+
+El [caso exploratorio de barras conductoras](poisson_localized.md) provoca
+estancamiento regional nativo sin inyectar observaciones. Compara fija, completa
+y selectiva, con controles planos que ejecutan el mismo trabajo numérico.
+`run_poisson_localized.py --output <carpeta-nueva>` conserva entradas, soluciones,
+trazas, supervisión, fuentes y hashes; `--verify <carpeta>` verifica la evidencia.
+La [corrida conservada](evidence/poisson_localized_v1/summary.json) y el
+[informe](../docs/Trinity_Resultado_Poisson_Localizado.md) limitan las conclusiones
+a esta PDE seleccionada exploratoriamente.

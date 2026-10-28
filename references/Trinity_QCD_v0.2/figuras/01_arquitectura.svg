@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="442.288631pt" height="272.088pt" viewBox="0 0 442.288631 272.088" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-10-24T14:35:21.738515</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 272.088 
+L 442.288631 272.088 
+L 442.288631 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 9.2754 64.896 
+L 153.4068 64.896 
+L 153.4068 15 
+L 9.2754 15 
+L 9.2754 64.896 
+z
+" clip-path="url(#p2db226ace1)" style="fill: none; stroke: #000000; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 195.5916 64.896 
+L 353.7846 64.896 
+L 353.7846 15 
+L 195.5916 15 
+L 195.5916 64.896 
+z
+" clip-path="url(#p2db226ace1)" style="fill: none; stroke: #000000; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 9.2754 149.904 
+L 153.4068 149.904 
+L 153.4068 100.008 
+L 9.2754 100.008 
+L 9.2754 149.904 
+z
+" clip-path="url(#p2db226ace1)" style="fill: none; stroke: #000000; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 195.5916 149.904 
+L 353.7846 149.904 
+L 353.7846 100.008 
+L 195.5916 100.008 
+L 195.5916 149.904 
+z
+" clip-path="url(#p2db226ace1)" style="fill: none; stroke: #000000; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 9.2754 234.912 
+L 153.4068 234.912 
+L 153.4068 185.016 
+L 9.2754 185.016 
+L 9.2754 234.912 
+z
+" clip-path="url(#p2db226ace1)" style="fill: none; stroke: #000000; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 195.5916 234.912 
+L 353.7846 234.912 
+L 353.7846 185.016 
+L 195.5916 185.016 
+L 195.5916 234.912 
+z
+" clip-path="url(#p2db226ace1)" style="fill: none; stroke: #000000; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Arial', sans-serif; text-anchor: start" x="15.25158" y="30.411473" transform="rotate(-0 15.25158 30.411473)">1. Geometría fija</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 9.5px; font-family: 'Arial', sans-serif" transform="translate(15.25158 43.016982)">Esferas, marcos y Tiers</text>
+    <text style="font-size: 9.5px; font-family: 'Arial', sans-serif" transform="translate(15.25158 55.957671)">Enlaces válidos</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Arial', sans-serif; text-anchor: start" x="201.56778" y="30.411473" transform="rotate(-0 201.56778 30.411473)">2. Puertos y operaciones</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 9.5px; font-family: 'Arial', sans-serif" transform="translate(201.56778 43.016982)">Regiones → referencias</text>
+    <text style="font-size: 9.5px; font-family: 'Arial', sans-serif" transform="translate(201.56778 55.957671)">Permutación reversible</text>
+   </g>
+   <g id="patch_8">
+    <path d="M 155.407385 40.872 
+Q 174.501264 40.872 192.477109 40.872 
+" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+    <path d="M 188.477109 38.872 
+L 192.477109 40.872 
+L 188.477109 42.872 
+" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Arial', sans-serif; text-anchor: start" x="15.25158" y="115.419473" transform="rotate(-0 15.25158 115.419473)">3. Preparación</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 9.5px; font-family: 'Arial', sans-serif" transform="translate(15.25158 128.911154)">Entrada x → estado inicial</text>
+    <text style="font-size: 9.5px; font-family: 'Arial', sans-serif" transform="translate(15.25158 140.116608)">Controles explícitos</text>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Arial', sans-serif; text-anchor: start" x="201.56778" y="115.419473" transform="rotate(-0 201.56778 115.419473)">4. Evolución coherente</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 9.5px; font-family: 'Arial', sans-serif" transform="translate(201.56778 128.080646)">Mezcla C → desplazamiento S</text>
+    <text style="font-size: 9.5px; font-family: 'Arial', sans-serif" transform="translate(201.56778 140.077272)">Repetir sin medición intermedia</text>
+   </g>
+   <g id="patch_9">
+    <path d="M 274.6881 66.897624 
+Q 274.6881 82.452468 274.6881 96.889278 
+" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+    <path d="M 276.6881 92.889278 
+L 274.6881 96.889278 
+L 272.6881 92.889278 
+" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 155.407385 124.032 
+Q 174.501264 124.032 192.477109 124.032 
+" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+    <path d="M 188.477109 122.032 
+L 192.477109 124.032 
+L 188.477109 126.032 
+" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Arial', sans-serif; text-anchor: start" x="15.25158" y="200.427473" transform="rotate(-0 15.25158 200.427473)">6. Optimización clásica</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 9.5px; font-family: 'Arial', sans-serif" transform="translate(15.25158 213.035951)">Objetivo y gradientes</text>
+    <text style="font-size: 9.5px; font-family: 'Arial', sans-serif" transform="translate(15.25158 226.013007)">Actualización de θ</text>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Arial', sans-serif; text-anchor: start" x="201.56778" y="200.427473" transform="rotate(-0 201.56778 200.427473)">5. Lectura final</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 9.5px; font-family: 'Arial', sans-serif" transform="translate(201.56778 213.030756)">Mediciones repetidas</text>
+    <text style="font-size: 9.5px; font-family: 'Arial', sans-serif" transform="translate(201.56778 225.085272)">Estimación de probabilidades</text>
+   </g>
+   <g id="patch_11">
+    <path d="M 274.6881 151.905624 
+Q 274.6881 167.460468 274.6881 181.897278 
+" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+    <path d="M 276.6881 177.897278 
+L 274.6881 181.897278 
+L 272.6881 177.897278 
+" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 193.591015 210.888 
+Q 174.497136 210.888 156.521291 210.888 
+" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+    <path d="M 160.521291 212.888 
+L 156.521291 210.888 
+L 160.521291 208.888 
+" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 81.3411 183.014376 
+Q 81.3411 167.459532 81.3411 153.022722 
+" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+    <path d="M 79.3411 157.022722 
+L 81.3411 153.022722 
+L 83.3411 157.022722 
+" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 9px; font-family: 'Arial', sans-serif; text-anchor: start" x="86.6142" y="168.384" transform="rotate(-0 86.6142 168.384)">nueva ejecución</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 9px; font-family: 'Arial', sans-serif; text-anchor: start" x="195.5916" y="260.784" transform="rotate(-0 195.5916 260.784)">Visor: amplitudes del simulador o estimaciones de medición.</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p2db226ace1">
+   <rect x="5.76" y="5.76" width="351.54" height="260.568"/>
+  </clipPath>
+ </defs>
+</svg>

@@ -51,6 +51,14 @@ def main() -> int:
     integrated.add_argument(
         "--skip-regression", action="store_true", help="Desarrollo: nunca acepta la corrida"
     )
+    sid = commands.add_parser("verify-sid", help="Verificar variables y épocas SID v0.1")
+    sid.add_argument("--stage", choices=("behavior", "all"), default="behavior")
+    sid.add_argument("--output", type=Path, required=True)
+    sid.add_argument("--repetitions", type=int, default=30)
+    sid.add_argument("--sizes", type=int, nargs="+", default=[16, 64, 256])
+    sid.add_argument(
+        "--skip-regression", action="store_true", help="Desarrollo: nunca acepta la corrida"
+    )
     poisson = commands.add_parser(
         "verify-poisson", help="Validar el experimento numérico Poisson v0.3"
     )
@@ -61,6 +69,28 @@ def main() -> int:
         "--skip-regression", action="store_true", help="Desarrollo: nunca acepta la corrida"
     )
     args = parser.parse_args()
+    if args.command == "verify-sid":
+        from .sid_record import execute_sid_protocol
+
+        if (
+            args.repetitions < 1
+            or any(n < 2 for n in args.sizes)
+            or len(set(args.sizes)) != len(args.sizes)
+        ):
+            parser.error("Repeticiones positivas y tamaños únicos >=2 requeridos")
+        try:
+            outcome = execute_sid_protocol(
+                args.output,
+                [sys.executable, "-m", "trinity", *sys.argv[1:]],
+                stage=args.stage,
+                sizes=tuple(args.sizes),
+                repetitions=args.repetitions,
+                regression=not args.skip_regression,
+            )
+        except (OSError, ValueError) as error:
+            parser.error(f"No se pudo crear el registro SID: {error}")
+        print(json.dumps(outcome, indent=2, ensure_ascii=True))
+        return 0 if outcome["passed"] else 1
     if args.command == "verify-poisson":
         from .poisson_record import execute_poisson_protocol
 

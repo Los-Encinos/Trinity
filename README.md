@@ -175,3 +175,12 @@ La corrida conserva fuentes, hashes, mensajes, certificados, estados y regresió
 `--stage behavior` omite la comparación; `--stage all` agrega 270 mediciones de
 los mismos flujos frente a grafo y jerarquía. Una carpeta nueva es obligatoria;
 `--skip-regression` y las mallas personalizadas no cierran la corrida completa.
+
+## Perfil SID v0.1
+
+El perfil de variables versionadas, épocas e incrementalidad se ejecuta con
+`uv run --locked python -m trinity verify-sid --stage behavior --output results/sid_run01`.
+El directorio de salida debe ser nuevo. La etapa `all` añade los tres comparadores
+y la malla experimental; omitir regresión o reducir la malla no acepta el cierre.
+Véanse el [protocolo SID](docs/Trinity_Protocolo_SID_v0_1.md) y el
+[contrato experimental](experiments/sid_v0_1.md). El motor v0.2 conserva sus contratos.

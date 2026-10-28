@@ -1,0 +1,2 @@
+# Preserve supervisor logs as part of the reproducible evidence manifest.
+!*.log
