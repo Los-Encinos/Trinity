@@ -184,3 +184,5 @@ El directorio de salida debe ser nuevo. La etapa `all` añade los tres comparado
 y la malla experimental; omitir regresión o reducir la malla no acepta el cierre.
 Véanse el [protocolo SID](docs/Trinity_Protocolo_SID_v0_1.md) y el
 [contrato experimental](experiments/sid_v0_1.md). El motor v0.2 conserva sus contratos.
+- [SID + CRC v0.2: planificación opcional, CPU local y contratos](docs/Trinity_SID_CRC_v0_2.md)
+- [Malla y criterios de evaluación CRC](experiments/crc_v0_2.md)

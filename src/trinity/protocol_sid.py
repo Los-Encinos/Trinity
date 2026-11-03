@@ -18,7 +18,9 @@ SOURCES = (
 PROPOSAL_SHA256 = "f8eefe65e314eedc23eeab20c44632f366756bb7b2bcc3685b256c938a10b5c7"
 
 
-async def run_sid_protocol(*, stage="behavior", sizes=(16, 64, 256), repetitions=30):
+async def run_sid_protocol(
+    *, stage="behavior", sizes=(16, 64, 256), repetitions=30, sample_sink=None
+):
     if stage not in {"behavior", "all"}:
         raise ValueError("unknown SID stage")
     checks, evidence, errors = [], {}, []
@@ -236,7 +238,7 @@ async def run_sid_protocol(*, stage="behavior", sizes=(16, 64, 256), repetitions
     if stage == "all":
         from .sid_benchmark import run_sid_benchmark
 
-        benchmark = await run_sid_benchmark(sizes=sizes, repetitions=repetitions)
+        benchmark = await run_sid_benchmark(sizes=sizes, repetitions=repetitions, sink=sample_sink)
         check("P7/equivalent-comparators", benchmark["passed"])
     failed = [c["name"] for c in checks if not c["passed"]]
     return {

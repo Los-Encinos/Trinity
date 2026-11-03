@@ -1,12 +1,12 @@
 """Session history and atomic acceptance. Every check precedes the commit without await."""
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, fields
 from time import monotonic, perf_counter
 from types import MappingProxyType
 from uuid import uuid4
 
-from .model import ValidationRecord, ValueRecord, ValueRef
-from .types import canonical, digest, validate_scalar
+from .model import TemporalValueRecord, ValidationRecord, ValueRecord, ValueRef
+from .types import canonical, digest, validate_value
 from .validity import is_valid_for_epoch, signature, source_contract
 
 
@@ -48,6 +48,7 @@ class SidStore:
         self.max_records, self.max_bytes, self.index_hash = max_records, max_bytes, index_hash
         self._records, self._revisions, self._epochs = {}, {}, {}
         self._index, self._acceptances, self._messages = {}, {}, {}
+        self._reuse_candidates = set()
         self.bytes_used = 0
         self.publication_seconds = 0.0
         self.max_epochs, self.max_messages = max_epochs, max_messages
@@ -75,17 +76,31 @@ class SidStore:
             raise ValueError("history budget exhausted")
         return size
 
-    def source(self, compiled, key, value, *, authorizer_id, origin=None):
+    def source(self, compiled, key, value, *, authorizer_id, origin=None, previous=None):
         definition = compiled.definitions[key]
         if definition.role == "derived" or authorizer_id != definition.authority_id:
             raise PermissionError("source authority mismatch")
-        validate_scalar(value, definition.value_type, definition.domain)
+        validate_value(value, definition.value_type, definition.domain)
         if definition.role == "imported":
             if origin is None or compiled.ports is None:
                 raise ValueError("import origin required")
             compiled.ports.validate_origin(compiled, key, self.get(origin), value)
         elif origin is not None:
             raise ValueError("ordinary source cannot claim an import")
+        if previous is not None:
+            prior = self.get(previous)
+            prior_definition = compiled.definitions.get(previous.key)
+            if (
+                definition.role != "input"
+                or prior_definition is None
+                or prior.plan_digest != compiled.fingerprint
+                or prior_definition.role != "derived"
+                or not prior.validation.passed
+                or (prior_definition.value_type, prior_definition.unit)
+                != (definition.value_type, definition.unit)
+                or canonical(prior.value) != canonical(value)
+            ):
+                raise ValueError("invalid temporal state origin")
         revision_key = (key, authorizer_id)
         revision = self._revisions.get(revision_key, 0) + 1
         ref = ValueRef(uuid4().hex, key, revision)
@@ -107,6 +122,10 @@ class SidStore:
             ValidationRecord("source-contract-v1", True, source_contract(compiled, key)),
             origin,
         )
+        if previous is not None:
+            record = TemporalValueRecord(
+                **{f.name: getattr(record, f.name) for f in fields(record)}, previous=previous
+            )
         size = self._capacity((record,))
         self._records[ref.value_id] = record
         self._revisions[revision_key] = revision
@@ -155,6 +174,10 @@ class SidStore:
         epoch.attempts[operation_id] = attempt_id
         return attempt_id
 
+    def attempt_active(self, epoch_id, operation_id, attempt_id):
+        epoch = self._epochs[epoch_id]
+        return epoch.active and epoch.attempts.get(operation_id) == attempt_id
+
     def finish(self, epoch_id):
         epoch = self._epochs[epoch_id]
         epoch.active = False
@@ -168,6 +191,16 @@ class SidStore:
         if not all(k in epoch.satisfied for k in operation.inputs):
             return None
         inputs = tuple(epoch.satisfied[k] for k in operation.inputs)
+        # Exact immutable keys are a negative filter, never an acceptance rule.
+        # A fresh input tuple cannot match any recorded full signature. Retain
+        # full canonical comparison and recursive validation for actual candidates.
+        if (
+            key,
+            epoch.compiled.fingerprint,
+            operation.operation_id,
+            inputs,
+        ) not in self._reuse_candidates:
+            return None
         full = signature(epoch.compiled, operation, inputs)
         for value_id in reversed(self._index.get(self.index_hash(full), ())):
             record = self._records[value_id]
@@ -260,7 +293,7 @@ class SidStore:
             raise ValueError("incomplete batch or variable already accepted")
         for key, value in zip(operation.outputs, values, strict=True):
             definition = compiled.definitions[key]
-            validate_scalar(value, definition.value_type, definition.domain)
+            validate_value(value, definition.value_type, definition.domain)
         operator = compiled.operators.get(operation.operator_id, operation.operator_revision)
         if not operator.validate(
             tuple(self.get(ref).value for ref in inputs), values, operation.parameters
@@ -299,6 +332,9 @@ class SidStore:
             epoch.satisfied[record.ref.key] = record.ref
             epoch.validity[record.ref] = True
             self._index.setdefault(index_key, []).append(record.ref.value_id)
+            self._reuse_candidates.add(
+                (record.ref.key, record.plan_digest, record.operation_id, record.inputs)
+            )
         self.bytes_used += size
         self._acceptances[acceptance_key] = acceptance
         self._messages[message_id] = statement

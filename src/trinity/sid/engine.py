@@ -7,10 +7,12 @@ from uuid import uuid4
 
 from trinity.mailbox import MailboxHost
 
+from .dispatch import Dispatcher
 from .messages import SidMessage, SidPayload
 from .model import DemandState, EpochSpec, SidResult
 from .planner import Planner
 from .routes import BlockedRoute, Routes
+from .snapshot import ExecutionSnapshot, OperationSnapshot, ResourceSnapshot, WorkKey
 from .store import SidStore
 from .types import canonical
 
@@ -29,6 +31,13 @@ class _Run:
     runner: object = None
     timer: object = None
     workers: set = field(default_factory=set)
+    states: dict = field(default_factory=dict)
+    reasons: dict = field(default_factory=dict)
+    observations: dict = field(default_factory=dict)
+    started: float = field(default_factory=perf_counter)
+    first_valid_seconds: float | None = None
+    planner: object = None
+    required: frozenset = frozenset()
 
 
 class SidEngine:
@@ -45,6 +54,10 @@ class SidEngine:
         activation_validator=None,
         max_events=100000,
         max_event_bytes=64 * 1024 * 1024,
+        capacity=None,
+        selection_policy=None,
+        executor=None,
+        reuse_results=True,
     ):
         if any(type(v) is not int or v < 1 for v in (max_events, max_event_bytes)):
             raise ValueError("positive event history budgets required")
@@ -56,9 +69,205 @@ class SidEngine:
         self.host = MailboxHost(self._accept, self._delivered, max_pending=max_pending)
         self.closed = False
         self.planning_seconds = 0.0
+        self.compute_seconds = self.crc_seconds = 0.0
         self.max_events, self.max_event_bytes = max_events, max_event_bytes
         self.event_bytes = 0
         self.event_budget_exhausted = False
+        self._group_sessions, self._group_packets = {}, {}
+        if selection_policy not in {None, "sid", "fifo", "adaptive", "crc", "graph"}:
+            raise ValueError("unknown selection policy")
+        self.selection_policy = selection_policy
+        self.executor = executor
+        self.reuse_results = bool(reuse_results)
+        self._owned_executor = False
+        self._crc = None
+        if selection_policy is not None:
+            from trinity.crc import CRCPlanner, RegionMapper, RelevanceField, SignalEstimator
+
+            self._crc = (
+                RegionMapper(),
+                SignalEstimator(),
+                RelevanceField(),
+                CRCPlanner(mode=selection_policy),
+            )
+        self.dispatcher = (
+            None
+            if capacity is None and selection_policy is None
+            else Dispatcher(
+                capacity if capacity is not None else 1,
+                rank=self._rank if selection_policy is not None else None,
+                record=self._event,
+                max_pending=max_pending,
+            )
+        )
+
+    def _work_key(self, run, operation_id):
+        return WorkKey(
+            run.compiled.plan.world_id,
+            run.compiled.plan.task_id,
+            run.compiled.fingerprint,
+            run.spec.epoch_id,
+            operation_id,
+        )
+
+    def snapshot(self, epoch_id):
+        run = self.runs[epoch_id]
+        satisfied = self.store.satisfied(epoch_id)
+        required = run.required
+        bindings = {b.operation_id: b for b in run.bindings}
+        operations = []
+        for operation in (run.compiled.operations[k] for k in run.compiled.order):
+            state = run.states.get(operation.operation_id, "MISSING_INPUT")
+            if all(k in satisfied for k in operation.outputs):
+                state = "VALID"
+            elif run.state in {DemandState.CANCELLED, DemandState.FAILED}:
+                state = str(run.state)
+            elif not any(k in required for k in operation.outputs):
+                state = "UNREQUIRED"
+            elif state not in {"RUNNING", "WAITING_CAPACITY", "BLOCKED_ROUTE"} and all(
+                k in satisfied for k in operation.inputs
+            ):
+                state = "READY"
+            operations.append(
+                OperationSnapshot(
+                    self._work_key(run, operation.operation_id),
+                    operation.inputs,
+                    operation.outputs,
+                    state,
+                    operation.estimated_cost,
+                    bindings[operation.operation_id].executor_id,
+                    tuple(k for k in operation.outputs if k in required),
+                    run.reasons.get(
+                        operation.operation_id,
+                        state if state not in {"VALID", "RUNNING", "READY"} else "",
+                    ),
+                )
+            )
+        resources = (
+            self.dispatcher.snapshot()
+            if self.dispatcher
+            else ResourceSnapshot(len(run.compiled.operations), len(run.workers), 0)
+        )
+        return ExecutionSnapshot(
+            epoch_id,
+            run.compiled.fingerprint,
+            str(run.state),
+            run.spec.deadline,
+            run.spec.sources,
+            tuple(satisfied.values()),
+            run.spec.outputs,
+            tuple(operations),
+            resources,
+            len(self.events),
+        )
+
+    def _rank(self, candidates, resources):
+        started = perf_counter()
+        try:
+            return self._crc_rank(candidates, resources)
+        finally:
+            self.crc_seconds += perf_counter() - started
+
+    def _crc_rank(self, candidates, resources):
+        from trinity.crc.mapping import RegionMapping
+        from trinity.crc.model import FieldSnapshot
+
+        mapper, estimator, field, policy = self._crc
+        if policy.mode in {"sid", "fifo"}:
+            return policy.rank(candidates, None, resources)
+        masses, signals, assignments, regions = {}, [], [], set()
+        expires_at = 1e300
+        for eid in sorted({c.key.epoch_id for c in candidates}):
+            run = self.runs[eid]
+            snapshot = self.snapshot(eid)
+            if policy.mode == "adaptive":
+                signals.extend(estimator.estimate(snapshot, run.observations.items()).signals)
+                continue
+            mapping = mapper.compile(run.compiled, self.registry.state, snapshot=snapshot)
+            observed = field.update(estimator.estimate(snapshot, run.observations.items()), mapping)
+            expires_at = min(expires_at, observed.expires_at)
+            signals.extend(observed.signals)
+            assignments.extend(mapping.assignments)
+            regions.update(mapping.regions)
+            for region, mass in observed.masses:
+                masses[region] = masses.get(region, 0.0) + mass
+        if policy.mode == "adaptive":
+            masses = {"logical-work": sum(s.relevance for s in signals)}
+        combined = FieldSnapshot(
+            "engine",
+            len(self.events),
+            "combined",
+            estimator.version,
+            tuple(signals),
+            tuple(sorted(masses.items())),
+            expires_at,
+        )
+        mapping = RegionMapping(tuple(sorted(regions)), tuple(assignments), "combined")
+        return policy.rank(candidates, combined, resources, mapping=mapping)
+
+    def observe(
+        self, epoch_id, operation_id, *, authorizer_id, residual=None, residual_scale=1.0, gain=None
+    ):
+        from trinity.crc.model import nonnegative
+
+        run = self.runs[epoch_id]
+        self._admit_after_compute(run)
+        binding = next(b for b in run.bindings if b.operation_id == operation_id)
+        if authorizer_id not in {binding.authority_id, binding.executor_id}:
+            raise PermissionError("observation requires operation authority or executor")
+        if not 0 < residual_scale < float("inf"):
+            raise ValueError("finite positive residual scale required")
+        if residual is not None:
+            nonnegative(residual)
+        if gain is not None:
+            nonnegative(gain)
+        work = self._work_key(run, operation_id)
+        run.observations[work] = (None if residual is None else residual / residual_scale, gain)
+        self._event(
+            "OBSERVATION",
+            work=work,
+            residual=residual,
+            residual_scale=residual_scale,
+            gain=gain,
+            authorizer_id=authorizer_id,
+        )
+
+    async def apply_adaptation(
+        self, controller, request, *, epoch_id, authorizer_id, activate=None
+    ):
+        run = self.runs[epoch_id]
+        self._admit_after_compute(run)
+        actors = tuple(self.host.actors)
+        module = await controller.apply(
+            request,
+            snapshot=self.snapshot(epoch_id),
+            growth=self.routes.growth,
+            authorizer_id=authorizer_id,
+            activate=self._activate if activate is None else activate,
+            validate=lambda: self._admit_after_compute(run),
+            rollback_activation=lambda: self.host.rollback_activation(actors),
+        )
+        self._event("ADAPTATION", epoch_id=epoch_id, request=request, module_id=module.id)
+        return module
+
+    def _admit(self, run, operation):
+        if (
+            run.state not in {DemandState.RUNNING, DemandState.WAITING}
+            or monotonic() >= run.spec.deadline
+        ):
+            raise ValueError("inactive epoch or deadline at dispatch")
+        satisfied = self.store.satisfied(run.spec.epoch_id)
+        if not all(
+            k in satisfied
+            and self.store.valid_for_epoch(run.spec.epoch_id, self.store.get(satisfied[k]))
+            for k in operation.inputs
+        ):
+            raise ValueError("inputs changed before dispatch")
+        if (
+            not all(k in satisfied for k in operation.outputs)
+            and run.executions >= run.spec.max_operations
+        ):
+            raise ValueError("BUDGET: operation budget exhausted")
 
     async def __aenter__(self):
         return self
@@ -106,7 +315,10 @@ class SidEngine:
         outputs, bindings = tuple(outputs), tuple(bindings)
         if not outputs or len(set(outputs)) != len(outputs):
             raise ValueError("unique demanded outputs required")
-        Planner(compiled).required(outputs)
+        planning_started = perf_counter()
+        planner = Planner(compiled)
+        required = planner.required(outputs)
+        self.planning_seconds += perf_counter() - planning_started
         world = self.registry.state.world(compiled.plan.world_id)
         if world.envelope_id != compiled.plan.owner_id:
             raise PermissionError("plan owner must be the immediate envelope")
@@ -130,7 +342,14 @@ class SidEngine:
         self.store.open_epoch(
             compiled, spec, tuple((b.operation_id, b.executor_id) for b in bindings)
         )
-        run = _Run(compiled, spec, bindings, asyncio.get_running_loop().create_future())
+        run = _Run(
+            compiled,
+            spec,
+            bindings,
+            asyncio.get_running_loop().create_future(),
+            planner=planner,
+            required=required,
+        )
         self.runs[eid] = run
         run.runner = asyncio.create_task(self._run(run), name=f"sid-epoch:{eid}")
         run.timer = asyncio.get_running_loop().call_later(
@@ -197,7 +416,9 @@ class SidEngine:
             await self.delivery_hook(message)
         return await self.host.send(message)
 
-    async def _transport(self, run, sender, receiver, kind, payload, *, boundary=False):
+    async def _transport(
+        self, run, sender, receiver, kind, payload, *, boundary=False, group_token=None
+    ):
         path = self.routes.path(sender, receiver, boundary=boundary)
         if sender == receiver:
             path = ((sender, receiver, run.compiled.plan.world_id),)
@@ -213,8 +434,18 @@ class SidEngine:
                 run.compiled.plan.task_id,
                 kind,
                 payload,
+                schema_revision=2
+                if any(type(v) not in (int, float, bool) for v in payload.values)
+                else 1,
             )
-            decision = await self.send(message)
+            if group_token is not None:
+                if (source, destination, world) not in self._group_sessions.get(group_token, ()):
+                    raise PermissionError("unregistered group boundary hop")
+                self._group_packets[message.message_id] = (group_token, canonical(message))
+            try:
+                decision = await self.send(message)
+            finally:
+                self._group_packets.pop(message.message_id, None)
             if decision not in {"accepted", "duplicate"}:
                 if "SUSPENDED_RELATION" in decision or "BLOCKED_ROUTE" in decision:
                     raise BlockedRoute(decision)
@@ -261,6 +492,10 @@ class SidEngine:
                 authorizer_id=binding.authority_id,
                 message_id=message.message_id,
             )
+            if run.first_valid_seconds is None and any(
+                k in run.spec.outputs for k in operation.outputs
+            ):
+                run.first_valid_seconds = perf_counter() - run.started
         elif message.kind == "CANCEL":
             if message.sender_id != run.spec.owner_id:
                 raise PermissionError("PERMISSION: cancel")
@@ -271,10 +506,10 @@ class SidEngine:
             if binding is None or operation is None:
                 raise ValueError("unknown operation")
             if message.kind == "CONTRIBUTION":
+                selected = set(self.store.satisfied(run.spec.epoch_id).values())
+                required_inputs = set(operation.inputs)
                 if not payload.refs or any(
-                    ref not in tuple(self.store.satisfied(run.spec.epoch_id).values())
-                    or ref.key not in operation.inputs
-                    for ref in payload.refs
+                    ref not in selected or ref.key not in required_inputs for ref in payload.refs
                 ):
                     raise ValueError("unselected contribution")
                 for ref in payload.refs:
@@ -310,12 +545,52 @@ class SidEngine:
             ):
                 raise ValueError("invalid result report")
         elif message.kind in {"PROGRESS", "RESOURCE_REQUEST", "ERROR"}:
-            if message.sender_id not in {run.spec.owner_id, *(b.executor_id for b in run.bindings)}:
+            packet = self._group_packets.get(message.message_id)
+            if message.kind == "PROGRESS" and payload.reason.startswith("GROUP_STEP:"):
+                if (
+                    packet is None
+                    or packet[1] != encoded
+                    or packet[0] not in self._group_sessions
+                    or not self.store.attempt_active(
+                        run.spec.epoch_id, payload.operation_id, payload.attempt_id
+                    )
+                ):
+                    raise PermissionError("unregistered or obsolete group step")
+            elif message.sender_id not in {
+                run.spec.owner_id,
+                *(b.executor_id for b in run.bindings),
+            }:
                 raise PermissionError("PERMISSION: control")
         self._seen[message.message_id] = encoded
         return "accepted"
 
     async def _operation(self, run, operation, binding):
+        lease = None
+        try:
+            run.reasons.pop(operation.operation_id, None)
+            from .coordinator import CoordinatedJacobi
+
+            operator = run.compiled.operators.get(
+                operation.operator_id, operation.operator_revision
+            )
+            coordinated = isinstance(getattr(operator.execute, "__self__", None), CoordinatedJacobi)
+            if self.dispatcher is not None and not coordinated:
+                run.states[operation.operation_id] = "WAITING_CAPACITY"
+                lease = await self.dispatcher.dispatch(
+                    self._work_key(run, operation.operation_id),
+                    operation.estimated_cost,
+                    run.spec.deadline,
+                    lambda: self._admit(run, operation),
+                )
+            if self.dispatcher is not None:
+                self._admit(run, operation)
+            run.states[operation.operation_id] = "RUNNING"
+            await self._perform_operation(run, operation, binding)
+        finally:
+            if lease is not None:
+                lease.release()
+
+    async def _perform_operation(self, run, operation, binding):
         eid = run.spec.epoch_id
         previous_receivers = tuple(self.host.actors)
         try:
@@ -349,24 +624,21 @@ class SidEngine:
             attempt_id=attempt,
             reads=inputs,
         )
+        transfers = {}
         for ref in inputs:
             record = self.store.get(ref)
             if record.origin is not None:
                 origin = self.store.get(record.origin)
-                await self._transport(
-                    run,
-                    origin.producer_id,
-                    record.producer_id,
-                    "CONTRIBUTION",
-                    SidPayload(operation.operation_id, attempt, (ref,)),
-                    boundary=True,
-                )
+                transfers.setdefault((origin.producer_id, record.producer_id, True), []).append(ref)
+            transfers.setdefault((record.producer_id, binding.executor_id, False), []).append(ref)
+        for (sender, receiver, boundary), refs in transfers.items():
             await self._transport(
                 run,
-                record.producer_id,
-                binding.executor_id,
+                sender,
+                receiver,
                 "CONTRIBUTION",
-                SidPayload(operation.operation_id, attempt, (ref,)),
+                SidPayload(operation.operation_id, attempt, tuple(refs)),
+                boundary=boundary,
             )
         await self._transport(
             run,
@@ -379,9 +651,33 @@ class SidEngine:
             raise ValueError("BUDGET: operation budget exhausted")
         run.executions += 1
         operator = run.compiled.operators.get(operation.operator_id, operation.operator_revision)
-        values = tuple(
-            operator.execute(tuple(self.store.get(r).value for r in inputs), operation.parameters)
-        )
+        started = perf_counter()
+        arguments = tuple(self.store.get(r).value for r in inputs)
+        from .coordinator import CoordinatedJacobi, execution_context
+
+        if isinstance(getattr(operator.execute, "__self__", None), CoordinatedJacobi):
+            token = execution_context.set((self, run, operation, attempt))
+            try:
+                values = tuple(await operator.execute(arguments, operation.parameters))
+            finally:
+                execution_context.reset(token)
+        else:
+            values = (
+                tuple(operator.execute(arguments, operation.parameters))
+                if self.executor is None
+                else await self.executor.execute(operator, arguments, operation.parameters)
+            )
+        elapsed = perf_counter() - started
+        self.compute_seconds += elapsed
+        if self._crc:
+            self._crc[1].observe_cost((run.compiled.fingerprint, operation.operation_id), elapsed)
+            self._event(
+                "COST_OBSERVATION",
+                work=self._work_key(run, operation.operation_id),
+                seconds=elapsed,
+                estimator="arithmetic-mean-seconds-v1",
+            )
+        self._admit_after_compute(run)
         await self._transport(
             run,
             binding.executor_id,
@@ -404,8 +700,8 @@ class SidEngine:
         running = {}
         blocked = {}
         planning_started = perf_counter()
-        planner = Planner(run.compiled)
-        required = planner.required(run.spec.outputs)
+        planner = run.planner
+        required = run.required
         self.planning_seconds += perf_counter() - planning_started
         wake_task = None
         try:
@@ -419,10 +715,14 @@ class SidEngine:
                     already_published = all(key in satisfied for key in operation.outputs)
                     reused = (
                         None
-                        if already_published
+                        if already_published or not self.reuse_results
                         else self.store.reuse_batch(eid, operation.outputs)
                     )
                     if reused is not None:
+                        if run.first_valid_seconds is None and any(
+                            k in run.spec.outputs for k in operation.outputs
+                        ):
+                            run.first_valid_seconds = perf_counter() - run.started
                         run.reuses += 1
                         pending.remove(operation.operation_id)
                         self._event(
@@ -478,6 +778,8 @@ class SidEngine:
                     try:
                         worker.result()
                     except BlockedRoute as error:
+                        run.states[opid] = "BLOCKED_ROUTE"
+                        run.reasons[opid] = str(error)
                         pending.add(opid)
                         blocked[opid] = str(error)
                         run.state, run.reason = DemandState.WAITING, str(error)
@@ -514,6 +816,22 @@ class SidEngine:
                         )
             run.timer.cancel()
             self.store.finish(eid)
+            if self._crc:
+                mapper, estimator, field, policy = self._crc
+                snap = self.snapshot(eid)
+                try:
+                    if policy.mode in {"crc", "graph"}:
+                        mapping = mapper.compile(run.compiled, self.registry.state, snapshot=snap)
+                    else:
+                        from trinity.crc.mapping import RegionMapping
+
+                        mapping = RegionMapping((), (), "logical-work")
+                    # Terminal epochs carry no outstanding relevance.
+                    from trinity.crc.model import SignalBatch
+
+                    field.update(SignalBatch(eid, len(self.events) + 1, ()), mapping)
+                except ValueError:
+                    pass  # Missing future geometry never changes a valid SID result.
             records = tuple(
                 self.store.get(self.store.satisfied(eid)[key])
                 for key in run.spec.outputs
@@ -532,4 +850,53 @@ class SidEngine:
             self._stop(run, DemandState.CANCELLED, "ENGINE_SHUTDOWN")
         await asyncio.gather(*(r.runner for r in self.runs.values()), return_exceptions=True)
         await self.host.close()
+        if self.executor is not None and self._owned_executor:
+            self.executor.close()
         self.closed = True
+
+    def _admit_after_compute(self, run):
+        if (
+            run.state not in {DemandState.RUNNING, DemandState.WAITING}
+            or monotonic() >= run.spec.deadline
+        ):
+            raise ValueError("inactive epoch or deadline after compute")
+
+    def open_group_session(self, run, operation, attempt, ports):
+        hops = set()
+        for port in ports:
+            world = self.registry.state.world(port.world_id)
+            module = self.registry.state.module(port.executor_id)
+            if (
+                world.envelope_id != port.authority_id
+                or module.world_id != world.id
+                or port.coordinator_id != run.spec.owner_id
+            ):
+                raise PermissionError("step port needs explicit immediate envelope authority")
+            hops.update(self.routes.path(port.coordinator_id, port.executor_id, boundary=True))
+            hops.update(self.routes.path(port.executor_id, port.coordinator_id, boundary=True))
+        self._group_sessions[(run.spec.epoch_id, operation.operation_id, attempt)] = frozenset(hops)
+
+    def close_group_session(self, run, operation, attempt):
+        self._group_sessions.pop((run.spec.epoch_id, operation.operation_id, attempt), None)
+
+    async def group_transfer(self, run, operation, attempt, port, values, iteration, *, outward):
+        self._admit_after_compute(run)
+        source, destination = (
+            (port.coordinator_id, port.executor_id)
+            if outward
+            else (port.executor_id, port.coordinator_id)
+        )
+        await self._transport(
+            run,
+            source,
+            destination,
+            "PROGRESS",
+            SidPayload(
+                operation.operation_id,
+                attempt,
+                values=tuple(values),
+                reason=f"GROUP_STEP:{port.port_id}:{iteration}",
+            ),
+            boundary=True,
+            group_token=(run.spec.epoch_id, operation.operation_id, attempt),
+        )

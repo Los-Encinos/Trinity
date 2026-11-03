@@ -39,6 +39,10 @@ class OperatorRegistry:
         except KeyError as error:
             raise ValueError("unknown operator revision") from error
 
+    @property
+    def entries(self):
+        return tuple(self._operators.values())
+
 
 def _same(inputs, outputs, parameters):
     if parameters or not inputs or len(outputs) != 1:

@@ -35,7 +35,13 @@ class SidPayload:
         object.__setattr__(self, "refs", tuple(self.refs))
         object.__setattr__(self, "values", tuple(self.values))
         if any(type(v) not in (int, float, bool) for v in self.values):
-            raise ValueError("scalar SID payload required")
+            from trinity.poisson_spec import NumericArray
+
+            if any(
+                type(v) not in (int, float, bool) and not isinstance(v, NumericArray)
+                for v in self.values
+            ):
+                raise ValueError("immutable typed SID payload required")
 
 
 @dataclass(frozen=True, slots=True)
@@ -55,7 +61,11 @@ class SidMessage:
         if (
             not self.message_id
             or self.kind not in PAYLOADS
-            or self.schema_revision != 1
+            or self.schema_revision not in (1, 2)
             or not isinstance(self.payload, SidPayload)
         ):
             raise ValueError("invalid SID envelope")
+        if self.schema_revision == 1 and any(
+            type(v) not in (int, float, bool) for v in self.payload.values
+        ):
+            raise ValueError("numeric arrays require SID schema revision 2")

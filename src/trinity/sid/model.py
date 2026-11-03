@@ -135,6 +135,13 @@ class ValueRecord:
 
 
 @dataclass(frozen=True, slots=True)
+class TemporalValueRecord(ValueRecord):
+    """A new state source with a retained historical origin, not an instantaneous read."""
+
+    previous: ValueRef | None = None
+
+
+@dataclass(frozen=True, slots=True)
 class EpochSpec:
     epoch_id: str
     plan_digest: str

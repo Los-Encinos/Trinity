@@ -58,10 +58,22 @@ def execute_sid_protocol(
     except Exception as error:
         manifest["errors"].append(f"Source archive: {type(error).__name__}: {error}")
     regression_report = (
-        run_regression(root) if regression else {"executed": False, "passed": False, "runs": []}
+        run_regression(root, timeout=900)
+        if regression
+        else {"executed": False, "passed": False, "runs": []}
     )
     try:
-        report = asyncio.run(run_sid_protocol(stage=stage, sizes=sizes, repetitions=repetitions))
+        with (output / "progress.jsonl").open("w", encoding="utf-8") as progress:
+
+            def sink(sample):
+                progress.write(canonical(sample) + "\n")
+                progress.flush()
+
+            report = asyncio.run(
+                run_sid_protocol(
+                    stage=stage, sizes=sizes, repetitions=repetitions, sample_sink=sink
+                )
+            )
     except Exception as error:
         report = {
             "protocol_id": PROTOCOL_ID,

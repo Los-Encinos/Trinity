@@ -2,6 +2,9 @@
 
 from .compiler import CompiledPlan, compile_plan
 from .engine import SidEngine
+from .execution import LocalExecutor
+from .groups import GroupSpec, evaluate_recurrence
+from .guards import GuardSpec
 from .model import (
     DemandState,
     Derivation,
@@ -15,6 +18,7 @@ from .model import (
 )
 from .operators import Operator, OperatorRegistry, default_registry
 from .routes import ExecutionBinding, Routes
+from .snapshot import ExecutionSnapshot, ResourceSnapshot, WorkKey
 from .store import SidStore
 from .types import Domain, UnitSpec, ValueType
 
@@ -36,6 +40,13 @@ __all__ = [
     "ValueRecord",
     "ValueRef",
     "ValueType",
+    "ExecutionSnapshot",
+    "ResourceSnapshot",
+    "WorkKey",
+    "LocalExecutor",
+    "GroupSpec",
+    "GuardSpec",
+    "evaluate_recurrence",
     "VariableDefinition",
     "VariableKey",
     "compile_plan",

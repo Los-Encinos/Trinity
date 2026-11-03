@@ -33,3 +33,16 @@ results/*
 # Salidas y evidencias locales de corridas
 output/
 artifacts/
+
+# Secret files (added by Tokalator)
+.env*
+*.pem
+*.key
+id_rsa*
+*.p12
+*.pfx
+credentials.json
+service-account*.json
+.npmrc
+.pypirc
+token.json

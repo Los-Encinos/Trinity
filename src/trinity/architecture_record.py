@@ -14,7 +14,7 @@ from .protocol_architecture import PROTOCOL_ID, SOURCES, run_architecture_protoc
 from .protocol_record import collect_provenance
 
 
-def run_regression(root):
+def run_regression(root, *, timeout=300):
     commands = [
         [sys.executable, "-m", "pytest", "-q"],
         [sys.executable, "-m", "ruff", "check", "."],
@@ -30,7 +30,7 @@ def run_regression(root):
                 text=True,
                 encoding="utf-8",
                 errors="replace",
-                timeout=300,
+                timeout=timeout,
                 check=False,
             )
             runs.append(

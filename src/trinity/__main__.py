@@ -59,6 +59,22 @@ def main() -> int:
     sid.add_argument(
         "--skip-regression", action="store_true", help="Desarrollo: nunca acepta la corrida"
     )
+    crc = commands.add_parser(
+        "verify-crc", help="Verificar SID + campo de relevancia computacional"
+    )
+    crc.add_argument(
+        "--stage", choices=("behavior", "benchmark", "adaptation", "all"), default="behavior"
+    )
+    crc.add_argument("--output", type=Path, required=True)
+    crc.add_argument("--sizes", type=int, nargs="+", default=[16, 64, 256])
+    crc.add_argument("--numeric-sizes", type=int, nargs="+", default=[3, 5, 7])
+    crc.add_argument("--repetitions", type=int, default=30)
+    crc.add_argument(
+        "--skip-regression", action="store_true", help="Desarrollo: no acepta la corrida"
+    )
+    crc.add_argument(
+        "--skip-native", action="store_true", help="Desarrollo: omite la comparación PDE nativa"
+    )
     poisson = commands.add_parser(
         "verify-poisson", help="Validar el experimento numérico Poisson v0.3"
     )
@@ -69,6 +85,33 @@ def main() -> int:
         "--skip-regression", action="store_true", help="Desarrollo: nunca acepta la corrida"
     )
     args = parser.parse_args()
+    if args.command == "verify-crc":
+        import os
+
+        for name in (
+            "OMP_NUM_THREADS",
+            "OPENBLAS_NUM_THREADS",
+            "MKL_NUM_THREADS",
+            "NUMEXPR_NUM_THREADS",
+        ):
+            os.environ[name] = "1"
+        from .crc_record import execute_crc_protocol
+
+        try:
+            outcome = execute_crc_protocol(
+                args.output,
+                [sys.executable, "-m", "trinity", *sys.argv[1:]],
+                stage=args.stage,
+                sizes=tuple(args.sizes),
+                numeric_sizes=tuple(args.numeric_sizes),
+                repetitions=args.repetitions,
+                regression=not args.skip_regression,
+                native=not args.skip_native,
+            )
+        except (OSError, ValueError) as error:
+            parser.error(f"No se pudo registrar CRC: {error}")
+        print(json.dumps(outcome, indent=2, ensure_ascii=False))
+        return 0 if outcome["passed"] else 1
     if args.command == "verify-sid":
         from .sid_record import execute_sid_protocol
 

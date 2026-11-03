@@ -28,8 +28,10 @@ def test_localized_operator_and_independent_boundary_stencil(localized):
     value = np.random.default_rng(13).normal(size=n**3)
     assert value @ (matrix @ value) > 0
     np.testing.assert_allclose(
-        matrix @ value, localized.external_stencil(value, n, "localized-bars"),
-        rtol=2e-14, atol=1e-7,
+        matrix @ value,
+        localized.external_stencil(value, n, "localized-bars"),
+        rtol=2e-14,
+        atol=1e-7,
     )
 
 
@@ -64,6 +66,4 @@ def test_native_localized_growth_and_same_work_controls(localized, tmp_path):
     first = min(a["iteration"] for a in selective["activations"])
     for a, b in zip(fixed["regional_history"], selective["regional_history"], strict=True):
         assert [p for p in a if p[0] <= first] == [p for p in b if p[0] <= first]
-    assert any(
-        stagnated(h[:i + 1]) for h in fixed["regional_history"] for i in range(3, len(h))
-    )
+    assert any(stagnated(h[: i + 1]) for h in fixed["regional_history"] for i in range(3, len(h)))

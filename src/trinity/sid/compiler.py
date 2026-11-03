@@ -53,7 +53,19 @@ class CompiledPlan:
         return tuple(v.key for v in self.plan.variables if v.role != "derived")
 
 
-def compile_plan(plan, operator_registry, port_catalog=None):
+def compile_plan(
+    plan, operator_registry, port_catalog=None, *, groups=(), guards=(), active_values=None
+):
+    if guards:
+        from .guards import lower_guards
+
+        plan, operator_registry = lower_guards(
+            plan, operator_registry, guards, active_values=active_values
+        )
+    if groups:
+        from .groups import lower_groups
+
+        plan, operator_registry = lower_groups(plan, operator_registry, groups)
     definitions = {v.key: v for v in plan.variables}
     operations = {d.operation_id: d for d in plan.derivations}
     if not definitions or len(definitions) != len(plan.variables):

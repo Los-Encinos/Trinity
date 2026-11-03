@@ -5,10 +5,15 @@ class Planner:
     def __init__(self, compiled):
         self.compiled = compiled
         self.producers = compiled.producers
-        self.consumers = {
-            key: tuple(d.operation_id for d in compiled.plan.derivations if key in d.inputs)
-            for key in compiled.definitions
-        }
+        consumers = {key: [] for key in compiled.definitions}
+        self._inputs = {d.operation_id: frozenset(d.inputs) for d in compiled.plan.derivations}
+        for operation, inputs in self._inputs.items():
+            for key in inputs:
+                consumers[key].append(operation)
+        self.consumers = {key: tuple(values) for key, values in consumers.items()}
+        self._available = None
+        self._missing = {}
+        self._ready = set()
 
     def required(self, outputs):
         found, todo = set(), list(outputs)
@@ -33,14 +38,23 @@ class Planner:
         return frozenset(found)
 
     def ready(self, required, satisfied, pending):
+        available = set(satisfied)
+        if self._available is None or not self._available.issubset(available):
+            self._missing = {op: len(inputs - available) for op, inputs in self._inputs.items()}
+            self._ready = {op for op, count in self._missing.items() if count == 0}
+        else:
+            for key in available - self._available:
+                for op in self.consumers.get(key, ()):
+                    self._missing[op] -= 1
+                    if self._missing[op] == 0:
+                        self._ready.add(op)
+        self._available = available
         return tuple(
             sorted(
                 (
-                    d
-                    for d in self.compiled.plan.derivations
-                    if d.operation_id in pending
-                    and any(k in required for k in d.outputs)
-                    and all(k in satisfied for k in d.inputs)
+                    self.compiled.operations[operation]
+                    for operation in self._ready.intersection(pending)
+                    if any(k in required for k in self.compiled.operations[operation].outputs)
                 ),
                 key=lambda d: (
                     not any(k in required for k in d.outputs),

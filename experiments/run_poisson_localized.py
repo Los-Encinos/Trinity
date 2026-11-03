@@ -81,8 +81,13 @@ def check_records(output, rows):
         if model.endswith("fixed") and not any(evidence):
             raise ValueError("fixed trajectory did not reproduce native stagnation")
         signature = (
-            value.tobytes(), row["work"], row["regional_history"], row["activations"],
-            row["ledger"], row["communication"], row["routes"],
+            value.tobytes(),
+            row["work"],
+            row["regional_history"],
+            row["activations"],
+            row["ledger"],
+            row["communication"],
+            row["routes"],
         )
         if model in baseline and baseline[model] != signature:
             raise ValueError("fresh process replay mismatch")
@@ -101,28 +106,42 @@ def check_records(output, rows):
     for left, right in zip(fixed, selective[2], strict=True):
         if [p for p in left if p[0] <= first] != [p for p in right if p[0] <= first]:
             raise ValueError("selective observations changed before growth")
-    return {"attempts_verified": len(rows), "flat_equivalence": True,
-            "native_subset_growth": True, "deterministic_replays": True}
+    return {
+        "attempts_verified": len(rows),
+        "flat_equivalence": True,
+        "native_subset_growth": True,
+        "deterministic_replays": True,
+    }
 
 
 def summary(rows):
     result = []
     for policy in POLICIES:
-        samples = [r for r in rows if r["model"] == f"R-multilevel-{policy}"
-                   and r["sample_kind"] == "measured"]
+        samples = [
+            r
+            for r in rows
+            if r["model"] == f"R-multilevel-{policy}" and r["sample_kind"] == "measured"
+        ]
         row = samples[0]
-        result.append({
-            "policy": policy, "samples": len(samples), "iterations": row["iterations"],
-            "activations": row["activations"], "modules": row["module_count"],
-            "weighted_visits": row["work"]["weighted_visits"],
-            "seconds_median": statistics.median(r["seconds"] for r in samples),
-            "seconds_range": [min(r["seconds"] for r in samples),
-                              max(r["seconds"] for r in samples)],
-            "max_error": max(r["error_relative"] for r in samples),
-            "max_residual": max(r["residual_relative"] for r in samples),
-            "peak_rss_bytes": max(r["supervisor_peak_rss_bytes"] for r in samples),
-            "native_eligibility": [eligibility(h) for h in row["regional_history"]],
-        })
+        result.append(
+            {
+                "policy": policy,
+                "samples": len(samples),
+                "iterations": row["iterations"],
+                "activations": row["activations"],
+                "modules": row["module_count"],
+                "weighted_visits": row["work"]["weighted_visits"],
+                "seconds_median": statistics.median(r["seconds"] for r in samples),
+                "seconds_range": [
+                    min(r["seconds"] for r in samples),
+                    max(r["seconds"] for r in samples),
+                ],
+                "max_error": max(r["error_relative"] for r in samples),
+                "max_residual": max(r["residual_relative"] for r in samples),
+                "peak_rss_bytes": max(r["supervisor_peak_rss_bytes"] for r in samples),
+                "native_eligibility": [eligibility(h) for h in row["regional_history"]],
+            }
+        )
     return result
 
 
@@ -133,26 +152,52 @@ def run(output, repetitions):
         raise ValueError("one numerical thread required")
     output.mkdir(parents=True, exist_ok=False)
     paths = list((ROOT / "src/trinity").glob("*.py"))
-    paths += [Path(__file__).resolve(), ROOT / "pyproject.toml", ROOT / "uv.lock",
-              ROOT / "tests/test_poisson_localized.py", ROOT / "experiments/poisson_localized.md"]
-    paths += [ROOT / "experiments" / name for name in (
-        "run_trinity_optimization.py", "run_poisson_scaling.py", "assess_poisson_scaling.py")]
+    paths += [
+        Path(__file__).resolve(),
+        ROOT / "pyproject.toml",
+        ROOT / "uv.lock",
+        ROOT / "tests/test_poisson_localized.py",
+        ROOT / "experiments/poisson_localized.md",
+    ]
+    paths += [
+        ROOT / "experiments" / name
+        for name in (
+            "run_trinity_optimization.py",
+            "run_poisson_scaling.py",
+            "assess_poisson_scaling.py",
+        )
+    ]
     sources = {p.relative_to(ROOT).as_posix(): sha(p) for p in paths}
     with zipfile.ZipFile(output / "sources.zip", "w", zipfile.ZIP_DEFLATED) as archive:
         for p in paths:
             archive.write(p, p.relative_to(ROOT).as_posix())
     manifest = {
-        "study": "localized-bars-v1", "exploratory": True,
-        "created_at": datetime.now(UTC).isoformat(), "sources_sha256": sources,
-        "python": platform.python_version(), "numpy": np.__version__,
-        "scipy": scipy.__version__, "platform": platform.platform(),
+        "study": "localized-bars-v1",
+        "exploratory": True,
+        "created_at": datetime.now(UTC).isoformat(),
+        "sources_sha256": sources,
+        "python": platform.python_version(),
+        "numpy": np.__version__,
+        "scipy": scipy.__version__,
+        "platform": platform.platform(),
         "numeric_threads": {k: os.environ[k] for k in study.THREADS},
-        "repetitions": repetitions, "argv": sys.argv,
-        "common_contract": {"n": 31, "method": "multilevel", "initial_value": 0,
-                            "outer_tolerance": 5e-13, "local_tolerance": 0.5,
-                            "external_residual_tolerance": 1e-10, "error_tolerance": 1e-8,
-                            "max_iterations": 2000, "seconds": 300, "rss_bytes": 512*1024**2,
-                            "max_modules": 32, "max_tier": 3, "restart": 20},
+        "repetitions": repetitions,
+        "argv": sys.argv,
+        "common_contract": {
+            "n": 31,
+            "method": "multilevel",
+            "initial_value": 0,
+            "outer_tolerance": 5e-13,
+            "local_tolerance": 0.5,
+            "external_residual_tolerance": 1e-10,
+            "error_tolerance": 1e-8,
+            "max_iterations": 2000,
+            "seconds": 300,
+            "rss_bytes": 512 * 1024**2,
+            "max_modules": 32,
+            "max_tier": 3,
+            "restart": 20,
+        },
     }
     write(output / "manifest.json", manifest)
     study.prepare(output, [(31, "localized-bars")])
@@ -167,21 +212,34 @@ def run(output, repetitions):
         for model in ordered:
             sample = f"{model}_{repetition}"
             row = study.isolated(output / CASE, output / CASE / sample, model)
-            row.update(sample=sample, repetition=repetition,
-                       sample_kind="warmup" if repetition == -1 else
-                       "replay" if repetition == repetitions else "measured")
+            row.update(
+                sample=sample,
+                repetition=repetition,
+                sample_kind="warmup"
+                if repetition == -1
+                else "replay"
+                if repetition == repetitions
+                else "measured",
+            )
             rows.append(row)
             write(output / "rows.json", rows)
-            print(json.dumps({k: row.get(k) for k in
-                              ("model", "repetition", "passed", "iterations", "error")}),
-                  flush=True)
+            print(
+                json.dumps(
+                    {
+                        k: row.get(k)
+                        for k in ("model", "repetition", "passed", "iterations", "error")
+                    }
+                ),
+                flush=True,
+            )
     verified = check_records(output, rows)
     write(output / "summary.json", {"verification": verified, "policies": summary(rows)})
     manifest["sources_stable"] = all(sha(ROOT / name) == h for name, h in sources.items())
     if not manifest["sources_stable"]:
         raise ValueError("sources changed during experiment")
     manifest["artifacts_sha256"] = {
-        p.relative_to(output).as_posix(): sha(p) for p in output.rglob("*")
+        p.relative_to(output).as_posix(): sha(p)
+        for p in output.rglob("*")
         if p.is_file() and p.name != "manifest.json"
     }
     write(output / "manifest.json", manifest)
@@ -197,8 +255,12 @@ def verify(output):
             if hashlib.sha256(archive.read(name)).hexdigest() != digest:
                 raise ValueError(f"source snapshot changed: {name}")
     rows = json.loads((output / "rows.json").read_text())
-    expected = {(f"{e}-multilevel-{p}", r) for p in POLICIES for e in ("R", "C")
-                for r in range(-1, manifest["repetitions"] + 1)}
+    expected = {
+        (f"{e}-multilevel-{p}", r)
+        for p in POLICIES
+        for e in ("R", "C")
+        for r in range(-1, manifest["repetitions"] + 1)
+    }
     if len(rows) != len(expected) or {(r["model"], r["repetition"]) for r in rows} != expected:
         raise ValueError("missing or duplicate attempts")
     result = check_records(output, rows)

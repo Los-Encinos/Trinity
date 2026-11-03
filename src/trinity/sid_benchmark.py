@@ -237,6 +237,7 @@ async def run_sid_benchmark(
     shapes=SHAPES,
     percentages=CHANGE_PERCENT,
     locations=LOCATIONS,
+    sink=None,
 ):
     sizes, shapes, percentages, locations = map(tuple, (sizes, shapes, percentages, locations))
     if (
@@ -266,14 +267,20 @@ async def run_sid_benchmark(
             for percent in percentages:
                 for location in locations:
                     for model in MODELS:
-                        warmups.append(
-                            await _sample(size, shape, percent, location, -1, model, warmup=True)
+                        sample = await _sample(
+                            size, shape, percent, location, -1, model, warmup=True
                         )
+                        warmups.append(sample)
+                        if sink:
+                            sink(sample)
                     for repetition in range(repetitions):
                         for model in MODELS:
-                            rows.append(
-                                await _sample(size, shape, percent, location, repetition, model)
+                            sample = await _sample(
+                                size, shape, percent, location, repetition, model
                             )
+                            rows.append(sample)
+                            if sink:
+                                sink(sample)
                         await asyncio.sleep(0)  # yield to cancellation between matched samples
     groups = {}
     for row in rows:

@@ -24,6 +24,10 @@ def source_contract(compiled, key):
 
 def is_valid_for_epoch(store, compiled, epoch, record, memo=None):
     memo = {} if memo is None else memo
+    if store.get(record.ref) != record:
+        return False
+    if record.ref in memo:
+        return memo[record.ref]
     visiting, stack = set(), [(record, False)]
     sources = set(epoch.sources)
     source_keys = set(compiled.sources)
