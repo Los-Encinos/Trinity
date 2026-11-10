@@ -1,5 +1,10 @@
 # Convenciones de investigación
 
+La [capa TVS](Trinity_TVS_Guia_Operacion.md) añade manifiestos visuales y un archivo
+de fuentes explícito que incluye subpaquetes, estilos, plantillas y datos consumidos.
+Separa integridad de la fuente científica, compilación técnica y revisión editorial
+humana. Una demo o un render correcto no acredita aceptación científica adicional.
+
 El [experimento clásico Poisson v0.3](../experiments/poisson_v0_3.md) añade
 un protocolo comparativo prerregistrado y un ejecutor numérico separado de los
 contratos exactos de v0.2. Su manifiesto y sus fuentes archivadas identifican cada

@@ -1,0 +1,13 @@
+schema_version: 1
+root: ../..
+profile: base
+demo: true
+sources: {}
+figures:
+- id: fig-tri-demo-campo
+  family: synthetic
+  source: null
+  caption: Campo escalar sintético en escala de grises
+  alt: Máximo sintético central con escala lineal de cero a uno.
+  width_mm: 90
+  height_mm: 80

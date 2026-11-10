@@ -1,0 +1,11 @@
+digraph TVS {
+ graph [rankdir=TB, bgcolor="white", fontname="DejaVu Serif"];
+ node [shape=box, color="#111111", fontname="DejaVu Serif", fontsize=11];
+ edge [color="#444444"];
+ scientific [label="Corrida científica\nreport + manifest"];
+ read [label="viz.manifest.read_source\naceptación + hashes"];
+ adapters [label="viz.adapters\nseries / esferas"];
+ export [label="viz.pipeline.build\nSVG / PNG / tablas"];
+ quarto [label="Quarto\nHTML + PDF"];
+ scientific -> read -> adapters -> export -> quarto;
+}

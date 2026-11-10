@@ -1,0 +1,28 @@
+name: TVS publication
+on: [push, pull_request]
+jobs:
+  document:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: '1.11.9'
+      - run: uv sync --locked --group docs
+      - run: uv run --locked ruff check src tests publication/tvs/samples
+      - run: uv run --locked ruff format --check src tests publication/tvs/samples
+      - run: uv run --locked --group docs pytest tests/test_viz_manifest.py tests/test_viz_adapters.py tests/test_viz_exports.py tests/test_viz_tables.py tests/test_viz_pipeline.py
+      - run: uv run --locked --group docs python -m trinity.viz build --config publication/tvs/demo.yml --output output/tvs/ci-demo
+      - run: uv run --locked --group docs python -m trinity.viz validate --build output/tvs/ci-demo
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tvs-demo
+          path: output/tvs/ci-demo
+  geometry:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --locked --group docs --extra visualization
+      - run: uv run --locked --group docs --extra visualization pytest tests/test_viz_geometry.py

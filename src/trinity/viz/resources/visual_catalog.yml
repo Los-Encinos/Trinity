@@ -1,0 +1,38 @@
+standard: TRINITY-TVS-1.0
+identity: scientific-monochrome
+default_color_mode: grayscale
+families:
+  structural_diagram:
+    tool: graphviz
+    source: dot
+    output: svg
+  quantitative_2d:
+    tool: matplotlib
+    style: styles/trinity.mplstyle
+    output: svg
+    max_series_per_panel: 4
+  geometry_3d:
+    tool: pyvista
+    output: png
+    dpi_target: 300
+  data_table:
+    tool: pandas+quarto
+    output: native_table
+  equation:
+    tool: quarto_math
+    output: native_math
+  existing_image:
+    tool: quarto
+    output: native_image
+palette:
+  ink: '#111111'
+  graphite: '#444444'
+  slate: '#777777'
+  silver: '#AFAFAF'
+  grid: '#D9D9D9'
+  wash: '#F2F2F2'
+  paper: '#FFFFFF'
+color_exceptions:
+  phase_cyclic: twilight
+  continuous_distinction: cividis
+  rule: Requires justification and scale bar

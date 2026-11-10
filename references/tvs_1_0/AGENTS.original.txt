@@ -1,0 +1,30 @@
+# Trinity — Reglas obligatorias para agentes de documentación
+
+Trabaja según `ESTANDAR_VISUAL_TRINITY_v1.0.md` (TVS 1.0). El objetivo es conservar **consistencia, verificabilidad y legibilidad**, no adornar figuras.
+
+## Selección cerrada
+
+1. Relaciones, arquitectura y jerarquías: **Graphviz DOT**.
+2. Datos cuantitativos, estadística y mapas escalares 2D: **Matplotlib** con `styles/trinity.mplstyle`.
+3. Superficies, mallas, escenas y geometría 3D: **PyVista**.
+4. Tablas: **Pandas + Quarto**.
+5. Ecuaciones: matemáticas nativas de **Quarto**.
+6. Imágenes existentes: inserción nativa en **Quarto**.
+
+No introducir Plotly, Mermaid, Plotnine, Seaborn, SciencePlots ni otro motor visual sin autorización y justificación de una limitación concreta. NumPy se permite para cálculos, no como reemplazo del motor de visualización.
+
+## Reglas de salida
+
+- Monocromo de forma predeterminada. Para color se debe justificar una necesidad científica y documentar variable, rango y paleta.
+- `twilight` solo cuando se represente fase u otra variable periódica. No colorear entidades solo por diferenciar.
+- Evitar más de 4 series por panel. Cuando son 5 o más, proponer paneles, selección analítica o small multiples.
+- No hacer diagramas de estructura densos si el resultado será ilegible: pedir cortes, niveles o proyecciones.
+- Mantener ejes, unidades, anotaciones, leyendas y texto alternativo.
+- No presentar muestras simuladas como resultados verificados de Trinity. No inventar tiempos, estadísticos, valores de error ni datos experimentales.
+- Cada figura real debe tener dataset, script, versión y metadatos de generación. No afirmar procedencia inexistente.
+- Exportar SVG para 2D/Graphviz; PNG ≥300 dpi para escenas 3D. Revisar a tamaño de impresión.
+- En Graphviz PDF: usar SVG generado por `dot` e insertarlo como imagen si se necesita vectorial; los bloques `{dot}` de Quarto pueden convertirse en PNG.
+
+## Revisión mínima
+
+Comprobar consistencia científica, reproducibilidad, legibilidad, compatibilidad Quarto, IDs `fig-`/`tbl-` y fidelidad a la marca. Si el color mejora materialmente la lectura, **no forzar monocromo**.

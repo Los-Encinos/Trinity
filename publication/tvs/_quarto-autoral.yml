@@ -1,0 +1,4 @@
+format:
+  typst:
+    mainfont: Michelangelus
+    include-in-header: templates/autoral.typ

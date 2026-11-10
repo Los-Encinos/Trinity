@@ -1,5 +1,10 @@
 # Herramientas y prioridades
 
+La capa de publicación TVS usa Quarto, Graphviz, Matplotlib, Pandas y PyVista.
+El grupo `docs` incorpora Pandas y PyYAML; el extra `visualization` conserva PyVista
+optativo. Véase [operación TVS](Trinity_TVS_Guia_Operacion.md). No se alteran los
+exportadores históricos de los protocolos científicos.
+
 La tabla aportada por el autor orienta la selección. El núcleo actual utiliza
 NumPy/SciPy para el modelo y QuTiP como contraste independiente en pruebas.
 

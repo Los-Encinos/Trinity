@@ -1,0 +1,21 @@
+project:
+  type: default
+lang: es
+execute:
+  enabled: false
+format:
+  html:
+    embed-resources: true
+    toc: false
+    theme: [default, styles/tvs.scss]
+  typst:
+    papersize: us-letter
+    fontsize: 11pt
+    mainfont: DejaVu Serif
+    margin:
+      top: 2.3cm
+      bottom: 2.4cm
+      left: 2.6cm
+      right: 2.6cm
+    number-sections: false
+    keep-typ: true

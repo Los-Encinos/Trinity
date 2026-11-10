@@ -1,0 +1,37 @@
+# Trinity Visual Standard v1.0 — Matplotlib
+figure.facecolor: white
+axes.facecolor: white
+savefig.facecolor: white
+font.family: serif
+font.serif: DejaVu Serif, Liberation Serif, serif
+font.size: 8.5
+axes.labelsize: 9
+axes.titlesize: 10
+axes.edgecolor: 0.067
+axes.labelcolor: 0.067
+axes.linewidth: 0.8
+axes.spines.top: False
+axes.spines.right: False
+xtick.labelsize: 8
+ytick.labelsize: 8
+xtick.color: 0.267
+ytick.color: 0.267
+xtick.major.width: 0.6
+ytick.major.width: 0.6
+xtick.direction: out
+ytick.direction: out
+lines.linewidth: 1.6
+lines.markersize: 4
+grid.color: 0.851
+grid.linewidth: 0.45
+grid.alpha: 0.85
+legend.fontsize: 8
+legend.frameon: False
+figure.figsize: 3.45, 2.55
+figure.dpi: 150
+savefig.dpi: 300
+savefig.bbox: tight
+pdf.fonttype: 42
+ps.fonttype: 42
+svg.fonttype: none
+axes.unicode_minus: True

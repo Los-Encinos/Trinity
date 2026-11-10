@@ -1,0 +1,14 @@
+---
+title: "Trinity · Atlas TVS 1.0"
+subtitle: "Evidencia determinista 3Q y geometría R1"
+---
+
+Este atlas reproduce datos de corridas aceptadas con integridad comprobada.
+La representación no añade evidencia de hardware ni acredita ventaja científica.
+La revisión editorial de la edición se registra por separado.
+
+La separación normalizada se define en @eq-tri-distancia.
+
+$$
+x = d/r
+$$ {#eq-tri-distancia}

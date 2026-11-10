@@ -1,0 +1,30 @@
+schema_version: 1
+root: ../..
+profile: base
+sources:
+  3q:
+    manifest: results/trinity_3q_entanglement_v0_1_run01/manifest.json
+    sha256: 1180186a0c586002245c25575c00e46e918b1535c0567e238cdd1ee94f4cf7d8
+    protocol: trinity-3q-entanglement-v0.1
+  r1:
+    manifest: results/trinity_recursion_r1_v0_1_run02/manifest.json
+    sha256: e8f07f020033bff6db5778ba5825cd6a8ad1682d675969f433cc4ce156c44168
+    protocol: trinity-recursion-r1-v0.1
+figures:
+- id: fig-tri-3q-particiones
+  family: entanglement
+  source: 3q
+  caption: Entropía y 3-tangle según el orden AB/BA
+  alt: Curvas analíticas y puntos calculados para AB y BA, con umbrales symlog explícitos.
+- id: fig-tri-r1-geometria
+  family: recursion
+  source: r1
+  caption: 'Generación R1: superficies y corte complementario'
+  alt: Esferas progenitoras transparentes y esfera hija opaca; vista ortográfica a
+    escala igual.
+- id: fig-tri-tvs-arquitectura
+  family: diagram
+  source: null
+  caption: Flujo de publicación implementado en Trinity
+  alt: De la corrida validada a los adaptadores, exportación y composición Quarto.
+  width_mm: 90

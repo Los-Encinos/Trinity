@@ -48,6 +48,8 @@ reglas geométricas adicionales. Véanse contratos y tolerancias en el diseño f
 
 ## Documentación
 
+- [TVS 1.0: construcción del atlas Quarto y verificación visual](docs/Trinity_TVS_Guia_Operacion.md)
+
 - [v0.5–v0.6: optimización y autonomía regional; resultados validados](docs/Trinity_Resultado_Optimizacion_Autonomia_v0_5_v0_6.md)
 - [v0.5–v0.6: contrato de optimización y autonomía regional](experiments/trinity_optimization_v0_5_v0_6.md)
 - [Diseño y uso de los solucionadores regionales](docs/Trinity_Optimizacion_Autonomia_Diseno.md)

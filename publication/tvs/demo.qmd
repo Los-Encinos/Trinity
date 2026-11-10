@@ -1,0 +1,11 @@
+---
+title: "Trinity · Demostración TVS 1.0"
+subtitle: "Datos sintéticos; prueba de infraestructura"
+---
+
+Todas las magnitudes de esta demostración son sintéticas e ilustrativas.
+No son resultados científicos de Trinity.
+
+$$
+f(x,y) = e^{-(x^2+y^2)}
+$$ {#eq-tri-demo-campo}
