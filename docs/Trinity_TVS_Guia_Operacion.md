@@ -84,8 +84,22 @@ se identifican en el manifiesto. No modificar manualmente el estado `accepted`.
 `autoral` requiere Michelangelus, Courier Prime y TeX Gyre Heros instaladas; incorpora
 el encabezado con logo del proyecto y ajustes Typst. La plantilla autoral es una base
 que necesita revisión de las reglas completas de `SISTEMA_EDITORIAL_OFICIAL.md`.
+La portada debe usar Michelangelus Bold para el título e Italic para el subtítulo;
+Courier Prime Regular para clasificación, descripción, rótulo «Investigadores»,
+especialidades y valores, y Courier Prime Bold para nombres y etiquetas con sus
+dos puntos. El cuerpo usa Michelangelus Regular. La distribución y las escalas
+se detallan en la [identidad editorial de TVS](../publication/tvs/IDENTIDAD_EDITORIAL.md).
+La plantilla actual selecciona Michelangelus y algunos estilos interiores, pero
+todavía no aplica los estilos de portada con Courier Prime.
 No declara conformidad autoral si faltan fuentes o no se ha inspeccionado esa edición.
-El logo se toma del recurso local del proyecto, sin ampliar derechos de distribución.
+El icono obligatorio es `references/Trinity_Negro_sobre_Blanco.png`; su copia de
+compilación `publication/tvs/assets/logo.png` debe ser idéntica. Se coloca en la
+esquina superior derecha del encabezado, a 2,8 cm de ancho en carta y conservando
+proporción, como en `Trinity_Analisis_Integral_2026-11-02_Portada_revisada.pdf`.
+Aplicar la [norma de identidad editorial de TVS](../publication/tvs/IDENTIDAD_EDITORIAL.md)
+en portada e interiores y comprobarla durante la revisión visual. El perfil `base`
+no incorpora este encabezado y no acredita conformidad editorial.
+El uso del recurso local no amplía derechos de distribución.
 
 Rendimiento permanece diferido: las corridas locales seleccionadas en el plan no
 están aceptadas. No se reconstruyen tiempos desde medianas. Campo escalar y cualquier
