@@ -9,16 +9,23 @@ jobs:
       - uses: quarto-dev/quarto-actions/setup@v2
         with:
           version: '1.11.9'
+      - run: sudo apt-get update
+      - run: sudo apt-get install -y poppler-utils graphviz
       - run: uv sync --locked --group docs
+      - run: uv run --locked python publication/tvs/samples/sync_resources.py --check
       - run: uv run --locked ruff check src tests publication/tvs/samples
       - run: uv run --locked ruff format --check src tests publication/tvs/samples
-      - run: uv run --locked --group docs pytest tests/test_viz_manifest.py tests/test_viz_adapters.py tests/test_viz_exports.py tests/test_viz_tables.py tests/test_viz_pipeline.py
+      - run: uv run --locked --group docs pytest tests/test_viz_manifest.py tests/test_viz_adapters.py tests/test_viz_exports.py tests/test_viz_tables.py tests/test_viz_pipeline.py tests/test_viz_editorial.py tests/test_viz_consolidation.py
+      - run: uv run --locked --group docs python publication/tvs/samples/build_editorial_sample.py --output output/tvs/ci-editorial-sample
+      - run: pdftoppm -scale-to 1200 -png output/tvs/ci-editorial-sample/sample.pdf output/tvs/ci-editorial-sample/page
       - run: uv run --locked --group docs python -m trinity.viz build --config publication/tvs/demo.yml --output output/tvs/ci-demo
       - run: uv run --locked --group docs python -m trinity.viz validate --build output/tvs/ci-demo
       - uses: actions/upload-artifact@v4
         with:
           name: tvs-demo
-          path: output/tvs/ci-demo
+          path: |
+            output/tvs/ci-demo
+            output/tvs/ci-editorial-sample
   geometry:
     runs-on: windows-latest
     steps:

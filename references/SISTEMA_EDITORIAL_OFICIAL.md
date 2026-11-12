@@ -1,7 +1,7 @@
 # Sistema editorial de autor
 
-**Versión:** 3.1  
-**Fecha de revisión:** 2 de noviembre de 2026  
+**Versión:** 3.3
+**Fecha de revisión:** 10 de noviembre de 2026
 **Estado:** especificación adoptada  
 **Referencia visual elegida:** «Michelangelus autoral», con la negrita original de la familia.  
 
@@ -58,7 +58,7 @@ Courier Prime se conserva con su licencia OFL; los archivos Regular y Bold puede
 
 ## 5. Escala tipográfica
 
-La notación **11/14 pt** significa tamaño de letra de 11 puntos y distancia entre líneas base de 14 puntos. Se usa interlineado explícito; no se acumula un factor adicional como 1.14 encima de estos valores.
+La notación **11/15 pt** significa tamaño de letra de 11 puntos y distancia entre líneas base de 14 puntos. Se usa interlineado explícito; no se acumula un factor adicional como 1.14 encima de estos valores.
 
 | Elemento | Familia y estilo | Tamaño/interlineado |
 |---|---|---:|
@@ -76,7 +76,7 @@ La notación **11/14 pt** significa tamaño de letra de 11 puntos y distancia en
 | Sección principal | Michelangelus Bold | 17/21 pt |
 | Subsección | Michelangelus Bold | 13/17 pt |
 | Tercer nivel | Michelangelus Bold Italic | 11/14 pt |
-| Cuerpo | Michelangelus Regular | 11/14 pt |
+| Cuerpo | Michelangelus Regular | 11/15 pt |
 | Cita extensa | Michelangelus Regular | 10.5/13.5 pt |
 | Frase clave | Michelangelus Bold | 12/15 pt |
 | Tabla | Michelangelus Regular; cabecera Bold | 10/12.5 pt |
@@ -205,7 +205,7 @@ Puede precederse por una regla negra de 0.5 pt y 1.2 cm de longitud, con 6 pt ha
 
 Categorías admitidas: Definición, Principio, Proposición, Observación, Resultado y Nota.
 
-Componer el bloque en 11/14 pt, sobre blanco y sin marco. Integrar la etiqueta en negrita al comienzo: **Definición 1. Continuidad.** El contenido posterior se mantiene regular. Dejar 12 pt antes y después, sin sangría en el primer párrafo.
+Componer el bloque en 11/15 pt, sobre blanco y sin marco. Integrar la etiqueta en negrita al comienzo: **Definición 1. Continuidad.** El contenido posterior se mantiene regular. Dejar 12 pt antes y después, sin sangría en el primer párrafo.
 
 Si una etiqueta debe ocupar una línea independiente, dejar 3 pt hasta el texto. Numerar solamente cuando se necesiten referencias cruzadas. No crear un color ni una ornamentación diferentes para cada categoría.
 
@@ -215,7 +215,7 @@ Bloques breves: conservar unidos cuando sea razonable. Bloques extensos: permiti
 
 Usarlas para enumeraciones reales, procedimientos o criterios paralelos. Mantener la prosa continua cuando las relaciones sean argumentativas.
 
-- Cuerpo 11/14 pt.
+- Cuerpo 11/15 pt.
 - 9 pt antes y después de la lista.
 - 3 pt entre ítems breves; 6 pt cuando contienen varios párrafos.
 - Sangría del texto del ítem: 0.6 cm desde el margen de columna; marcador aproximadamente en 0.2 cm.
@@ -410,7 +410,7 @@ No es una plantilla completa ni implementa por sí solo todas las reglas de este
 \renewcommand{\baselinestretch}{1}
 \makeatletter
 \renewcommand\normalsize{%
-  \@setfontsize\normalsize{11}{14}%
+  \@setfontsize\normalsize{11}{15}%
   \abovedisplayskip=9pt
   \belowdisplayskip=9pt
   \abovedisplayshortskip=9pt
@@ -497,3 +497,81 @@ En el desarrollo de la plantilla completa:
 Una modificación debe mejorar lectura, jerarquía, identidad o adecuación al contenido. Comparar siempre con la referencia elegida usando el mismo texto y tamaño de página.
 
 La dirección adoptada es **Michelangelus original, negro profundo, títulos con presencia y espacios medidos**. El sistema debe sostener tanto una página de apertura como varias páginas de lectura continua; la contundencia de la primera no justifica sobrecargar las siguientes.
+
+
+## 24. Revisión editorial 3.2: legibilidad, escala y narración
+
+El cuerpo, las listas y los bloques formales usan 11/15 pt. El cambio afecta la
+distancia efectiva entre líneas base, sin aplicar un multiplicador adicional.
+Las escalas específicas de tablas, pies, bibliografía y portada se conservan.
+
+Los 12 pt exteriores pertenecen al conjunto completo de figura o tabla, pie y
+fuente; los 6 pt interiores separan imagen y pie o título y tabla. Los espacios
+contiguos se resuelven por el mayor, sin acumularlos. Las composiciones deben
+comprobar encabezados, rótulos y notas: no se admiten solapamientos, recortes ni
+correcciones mediante desplazamientos negativos. Una tabla larga puede dividirse,
+con cabecera repetida y rótulo de continuación; no debe empujar su introducción
+a una página casi vacía.
+
+Los diagramas se dimensionan por información y legibilidad, sin ampliar todos al
+ancho de columna. Un esquema simple tiene como referencia 110–140 mm de ancho,
+55 mm de altura gráfica y unos 75 mm incluyendo pie y fuente. Se preservan
+proporciones y rótulos de al menos 9 pt efectivos como objetivo de aceptación.
+Recomponer etiquetas y conexiones precede a aumentar superficie. Para diagramas
+generales se utiliza inicialmente un máximo de 140 × 70 mm; dimensiones mayores
+requieren justificación editorial registrada. El número de nodos por sí solo
+no determina la complejidad. Las gráficas cuantitativas y la geometría 3D
+conservan dimensiones justificadas por sus detalles.
+
+En prosa, tablas, pies y textos alternativos se describen las relaciones mediante
+oraciones o pasos numerados. No se utilizan flechas textuales, ASCII o Unicode
+como sustituto de una explicación. La notación matemática de aplicaciones,
+implicaciones o evolución se conserva cuando tiene significado formal definido.
+Las flechas de diagramas y lenguajes técnicos son legítimas. Un control automático
+señala casos narrativos para revisión, sin reemplazarlos mecánicamente.
+
+Esta revisión conserva la identidad autoral, fuentes originales, logo, márgenes
+y monocromo. TVS 1.0 incorpora estos criterios como revisión editorial r2,
+sin modificar los protocolos científicos ni su esquema de resultados.
+
+
+## 25. Componentes de composición y revisión editorial r3
+
+La portada agrupa título y subtítulo en una sola unidad. Aplicar las métricas
+38/42 y 15/19 pt en bloques explícitos, con 12 pt entre ambos; no obtener estas
+distancias acumulando separaciones de párrafos. Cada investigador tiene un
+bloque equivalente, con nombre en Courier Prime Bold 11/15 pt y contribución
+en Regular 11/15 pt. Conservar la asociación individual y la atribución de las
+fuentes; la portada no sustituye sus registros históricos de autoría.
+
+El resumen presenta la síntesis científica. Convenciones epistemológicas y guía
+de lectura forman una unidad preliminar separada, con rótulo propio. En estos
+bloques, todos los párrafos comienzan sin sangría y se separan 6 pt. El cuerpo
+ordinario conserva su sangría de 0,5 cm y el interlineado 11/15 pt.
+
+Reutilizar los componentes de templates/composition.typ y filters/composition.lua.
+Las etiquetas formales se reconocen al principio de un párrafo en negrita:
+Definición, Proposición, Demostración, Principio, Resultado, Observación y Nota.
+El bloque usa 12 pt exteriores, primer párrafo sin sangría y texto regular tras
+la etiqueta. No aplicar una caja indivisible a demostraciones extensas.
+
+Las tablas textuales usan alineación izquierda y superior; conservar las
+alineaciones numéricas explícitas. La continuación ocupa una fila de ancho
+completo antes de las cabeceras repetidas. No insertar el rótulo en la columna
+de identificadores. La clase tvs-continued recibe reference con el ID de tabla.
+Revisar también los delimitadores Markdown: una barra de cardinalidad no puede
+convertirse en separador de columnas.
+
+La clase tvs-references aplica 10,5/13,5 pt, texto a la izquierda, columna de
+rótulos de 0,5 cm y 3 pt adicionales entre entradas. La regla debe alcanzar las
+entradas producidas por citeproc; no basta con seleccionar bibliography cuando
+el exportador genera bloques. Los bloques independientes requieren restituir
+el leading entre sus líneas base antes de sumar los 3 pt de separación.
+Conservar entradas cortas unidas y permitir tratamiento específico de entradas
+que excedan una página. La nota metodológica de consulta pertenece a procedencia.
+
+Las matrices y expresiones de varias filas se componen fuera de línea, con
+9 pt exteriores y relación narrativa explícita. Una prueba de interlineado
+con texto sencillo no acredita ausencia de colisiones matemáticas. La revisión
+incluye fórmulas altas, párrafos posteriores, entradas bibliográficas y una
+continuación de tabla. Registrar hashes del PDF y HTML realmente inspeccionados.

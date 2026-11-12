@@ -1,0 +1,120 @@
+---
+title: "TVS · Muestra de composición r4"
+bibliography: sample.bib
+---
+
+# Lectura y bloques
+
+Ritmo verificable.  
+Ritmo verificable.  
+Ritmo verificable.
+
+Sangría verificable en un párrafo ordinario posterior al primero.
+
+::: {.tvs-preliminary}
+
+Esta muestra comprueba el ritmo de lectura con cuerpo de once puntos y una
+distancia entre líneas base de quince puntos. Las reglas se aplican después de
+los valores predeterminados de Quarto. El párrafo debe conservar un ritmo uniforme,
+sin variaciones locales para resolver cortes de página.
+
+:::
+
+**Definición de muestra.** Un bloque formal conserva el mismo interlineado del
+cuerpo y una etiqueta distinguible, sin fondo decorativo.
+
+| Caso | Resultado esperado |
+|---|---|
+| Texto antes de tabla | Doce puntos exteriores sin acumulación. |
+| Texto después de tabla | Separación respecto de la última nota. |
+| Cabecera multipágina | Repetida, con identificación de continuación. |
+
+: Tabla de prueba de espaciado. {#tbl-muestra}
+
+El texto posterior debe quedar separado del conjunto de la tabla. Las muestras
+de diagramas simples y complejos se generan mediante el pipeline y sus límites
+físicos se registran en el manifiesto; un rótulo ilegible exige recomposición.
+
+La matemática alta se separa de la narración:
+
+$$
+G=\begin{pmatrix}1&0\\0&1\end{pmatrix}.
+$$
+
+**Proposición de muestra.** El párrafo posterior conserva su separación respecto de la matriz.
+
+
+# Título de dos líneas que comprueba la reserva de espacio antes de comenzar un bloque de lectura
+
+- Primera entrada de una lista con el ritmo del cuerpo.
+- Segunda entrada que conserva su separación y permite comprobar el retorno a un párrafo ordinario.
+
+::: {.tvs-formal}
+
+**Demostración de muestra.** Este bloque extenso admite separación entre páginas y mantiene la relación entre sus párrafos.
+
+
+
+Este párrafo de prueba se repite para comprobar que una demostración larga puede continuar sin formar una caja indivisible. El texto mantiene sus medidas y no reduce el tamaño para resolver la paginación.
+
+
+Este párrafo de prueba se repite para comprobar que una demostración larga puede continuar sin formar una caja indivisible. El texto mantiene sus medidas y no reduce el tamaño para resolver la paginación.
+
+
+Este párrafo de prueba se repite para comprobar que una demostración larga puede continuar sin formar una caja indivisible. El texto mantiene sus medidas y no reduce el tamaño para resolver la paginación.
+
+
+Este párrafo de prueba se repite para comprobar que una demostración larga puede continuar sin formar una caja indivisible. El texto mantiene sus medidas y no reduce el tamaño para resolver la paginación.
+
+
+Este párrafo de prueba se repite para comprobar que una demostración larga puede continuar sin formar una caja indivisible. El texto mantiene sus medidas y no reduce el tamaño para resolver la paginación.
+
+
+Este párrafo de prueba se repite para comprobar que una demostración larga puede continuar sin formar una caja indivisible. El texto mantiene sus medidas y no reduce el tamaño para resolver la paginación.
+
+
+Este párrafo de prueba se repite para comprobar que una demostración larga puede continuar sin formar una caja indivisible. El texto mantiene sus medidas y no reduce el tamaño para resolver la paginación.
+
+
+Este párrafo de prueba se repite para comprobar que una demostración larga puede continuar sin formar una caja indivisible. El texto mantiene sus medidas y no reduce el tamaño para resolver la paginación.
+
+
+Este párrafo de prueba se repite para comprobar que una demostración larga puede continuar sin formar una caja indivisible. El texto mantiene sus medidas y no reduce el tamaño para resolver la paginación.
+
+
+Este párrafo de prueba se repite para comprobar que una demostración larga puede continuar sin formar una caja indivisible. El texto mantiene sus medidas y no reduce el tamaño para resolver la paginación.
+
+
+Este párrafo de prueba se repite para comprobar que una demostración larga puede continuar sin formar una caja indivisible. El texto mantiene sus medidas y no reduce el tamaño para resolver la paginación.
+
+
+Este párrafo de prueba se repite para comprobar que una demostración larga puede continuar sin formar una caja indivisible. El texto mantiene sus medidas y no reduce el tamaño para resolver la paginación.
+
+
+:::
+
+La expresión alta permite comprobar la separación con el párrafo posterior:
+
+$$
+M=\begin{pmatrix}
+1 & 0 & 0 & 0 \\
+0 & 1 & 0 & 0 \\
+0 & 0 & 1 & 0 \\
+0 & 0 & 0 & 1
+\end{pmatrix}.
+$$ {#eq-matriz-muestra}
+
+El párrafo posterior a @eq-matriz-muestra conserva su espacio, sin colisiones.
+
+# Tabla extensa
+
+Véase @tbl-larga para comprobar la continuidad entre páginas.
+
+{{< include sample-long-table.qmd >}}
+
+# Bibliografía de muestra
+
+Entradas ficticias para comprobar composición: [@sample1; @sample2; @sample3; @sample4; @sample5; @sample6; @sample7; @sample8; @sample9; @sample10; @sample11; @sample12].
+
+::: {#refs .tvs-references}
+:::

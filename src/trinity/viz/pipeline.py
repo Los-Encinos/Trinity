@@ -2,6 +2,7 @@
 
 import csv
 import importlib.metadata
+import json
 import os
 import platform
 import shutil
@@ -12,9 +13,14 @@ from dataclasses import asdict
 from datetime import UTC, datetime
 from pathlib import Path
 
+import yaml
+
 from . import diagrams
 from .adapters import entanglement, recursion
+from .editorial import diagram_placement, prepare_resources, rules
 from .export import placement, save
+from .fonts import font_audit
+from .lint import lint_html, lint_publication, render_warnings
 from .manifest import PROTOCOLS, digest, validate, write_json
 from .models import BuildConfig, contained
 from .theme import use_style
@@ -33,6 +39,14 @@ def doctor():
 
     fonts = sorted({f.name for f in font_manager.fontManager.ttflist})
     packages = {}
+    audit = font_audit()
+    quarto = version_command(["quarto", "--version"])
+    graphviz = version_command([diagrams.dot_executable() or "dot", "-V"])
+    missing_tools = [
+        name
+        for name, version in (("quarto", quarto), ("graphviz", graphviz))
+        if version.startswith("unavailable:")
+    ]
     for name in ("numpy", "scipy", "matplotlib", "pandas", "pyyaml", "pyvista", "vtk"):
         try:
             packages[name] = importlib.metadata.version(name)
@@ -49,11 +63,18 @@ def doctor():
             for f in font_manager.fontManager.ttflist
             if f.name in {"Michelangelus", "Courier Prime", "TeX Gyre Heros", "DejaVu Serif"}
         },
-        "autoral_fonts_available": all(
-            n in fonts for n in ("Michelangelus", "Courier Prime", "TeX Gyre Heros")
-        ),
-        "quarto": version_command(["quarto", "--version"]),
-        "graphviz": version_command([diagrams.dot_executable() or "dot", "-V"]),
+        "autoral_fonts_available": audit["profiles"]["autoral"]["ready"],
+        "font_audit": audit,
+        "quarto": quarto,
+        "graphviz": graphviz,
+        "profiles": {
+            name: {
+                **value,
+                "missing_tools": missing_tools,
+                "ready": value["ready"] and not missing_tools,
+            }
+            for name, value in audit["profiles"].items()
+        },
     }
 
 
@@ -77,6 +98,7 @@ def build(config_path, output, *, render=True):
         "artifacts_complete": False,
         "render_passed": False,
         "editorial_reviewed": False,
+        "editorial_checks_passed": False,
         "demo": config.demo,
         "profile": config.profile,
         "started_at": datetime.now(UTC).isoformat(),
@@ -116,7 +138,15 @@ def build(config_path, output, *, render=True):
 
                 manifest["sources_sha256"][name] = hashlib.sha256(payload).hexdigest()
         publication = config.root / "publication/tvs"
-        for name in ("_quarto.yml", "_quarto-autoral.yml", "styles", "templates", "assets"):
+        for name in (
+            "_quarto.yml",
+            "_quarto-autoral.yml",
+            "styles",
+            "templates",
+            "filters",
+            "assets",
+            "editorial.json",
+        ):
             src = publication / name
             if src.is_dir():
                 shutil.copytree(src, output / name)
@@ -125,6 +155,19 @@ def build(config_path, output, *, render=True):
         blocks = [
             (publication / ("demo.qmd" if config.demo else "atlas.qmd")).read_text(encoding="utf-8")
         ]
+        frontmatter = yaml.safe_load(blocks[0].split("---", 2)[1])
+        metadata_path = publication / "publication.json"
+        metadata = (
+            json.loads(metadata_path.read_text(encoding="utf-8")) if metadata_path.exists() else {}
+        )
+        metadata.update({k: frontmatter[k] for k in ("title", "subtitle") if k in frontmatter})
+        metadata["entrypoint"] = "atlas.qmd"
+        manifest["editorial"] = prepare_resources(output, metadata, profile=config.profile)
+        staged_config = yaml.safe_load((output / "_quarto.yml").read_text(encoding="utf-8"))
+        staged_config["format"]["html"].update({"toc": metadata.get("toc", True), "toc-depth": 2})
+        (output / "_quarto.yml").write_text(
+            yaml.safe_dump(staged_config, allow_unicode=True), encoding="utf-8"
+        )
         (output / "figures").mkdir()
         table_done = False
         for spec in config.figures:
@@ -159,12 +202,27 @@ def build(config_path, output, *, render=True):
                     )
                     ax.set(xlabel="x (u.a.)", ylabel="y (u.a.)")
                     fig.colorbar(image, ax=ax, label="Campo sintético (u.a.)")
-                    paths = save(fig, output / "figures", spec)
+                    try:
+                        paths = save(fig, output / "figures", spec)
+                    finally:
+                        plt.close(fig)
                     generator = "src/trinity/viz/pipeline.py"
+            final_width = spec.width_mm
+            if spec.family == "diagram":
+                parameters = diagram_placement(
+                    paths[0],
+                    spec.width_mm,
+                    spec.height_mm,
+                    spec.layout,
+                    spec.justification,
+                    settings=rules(output),
+                )
+                final_width = parameters["width_mm"]
             relative = [p.relative_to(output).as_posix() for p in paths]
             record = {
                 **asdict(spec),
-                **placement(paths[0], spec.width_mm),
+                **placement(paths[0], final_width),
+                "effective_width_mm": final_width,
                 "schema_version": 1,
                 "figure_id": spec.id,
                 "nature": "synthetic"
@@ -186,16 +244,21 @@ def build(config_path, output, *, render=True):
                 "status": "generated",
                 "outputs": relative,
                 "output_properties": {
-                    p.relative_to(output).as_posix(): placement(p, spec.width_mm) for p in paths
+                    p.relative_to(output).as_posix(): placement(p, final_width) for p in paths
                 },
             }
             manifest["figures"].append(record)
+            if spec.family == "diagram":
+                # Keep a short diagram with its heading, reference and caption.
+                blocks.append("\n```{=typst}\n#block(breakable: false)[\n```\n")
             blocks.append(
-                ("\n{{< pagebreak >}}\n" if spec.family in {"recursion", "diagram"} else "")
+                ("\n{{< pagebreak >}}\n" if spec.family == "recursion" else "")
                 + f"\n## {spec.caption}\n\nVéase @{spec.id}.\n\n"
                 f"![{spec.caption}]({relative[0]})"
-                f'{{#{spec.id} fig-alt="{spec.alt}" width="{spec.width_mm}mm"}}\n'
+                f'{{#{spec.id} fig-alt="{spec.alt}" width="{final_width}mm"}}\n'
             )
+            if spec.family == "diagram":
+                blocks.append("\n```{=typst}\n]\n```\n")
             if spec.family == "recursion":
                 section_spec = type(spec)(
                     spec.id + "-corte",
@@ -265,7 +328,30 @@ def build(config_path, output, *, render=True):
                     "{#tbl-tri-3q-resumen}\n"
                 )
                 table_done = True
-        (output / "atlas.qmd").write_text("\n".join(blocks), encoding="utf-8")
+        document = "\n".join(blocks)
+        (output / "atlas.qmd").write_text(document, encoding="utf-8")
+        report = lint_publication(output)
+        for figure in manifest["figures"]:
+            for warning in figure.get("parameters", {}).get("editorial_warnings", []):
+                report["findings"].append(
+                    {
+                        "rule": "diagram-label",
+                        "severity": "warning",
+                        "location": {"file": "atlas.qmd", "figure": figure["figure_id"]},
+                        "message": warning,
+                        "correction": "Recompose labels and connections before accepting.",
+                    }
+                )
+        write_json(output / "editorial-report.json", report)
+        manifest["editorial"].update(
+            {
+                "report": "editorial-report.json",
+                "report_sha256": digest(output / "editorial-report.json"),
+            }
+        )
+        manifest["editorial_checks_passed"] = report["passed"]
+        if not report["passed"]:
+            raise ValueError("Editorial AST checks failed; see editorial-report.json")
         with (output / "figure_manifest.csv").open("w", encoding="utf-8", newline="") as stream:
             fields = [
                 "figure_id",
@@ -289,10 +375,17 @@ def build(config_path, output, *, render=True):
         manifest["artifacts_complete"] = True
         if render:
             env = dict(os.environ, QUARTO_PYTHON=sys.executable)
+            env["TYPST_FONT_PATHS"] = os.pathsep.join(
+                sorted(
+                    {
+                        str(Path(font["path"]).parent)
+                        for font in manifest["toolchain"]["font_audit"]["files"]
+                    }
+                    | {p for p in os.environ.get("TYPST_FONT_PATHS", "").split(os.pathsep) if p}
+                )
+            )
             for target in ("html", "typst"):
                 args = ["quarto", "render", "atlas.qmd", "--to", target]
-                if config.profile == "autoral":
-                    args += ["--profile", "autoral"]
                 run = subprocess.run(
                     args,
                     cwd=output,
@@ -305,11 +398,18 @@ def build(config_path, output, *, render=True):
                 )
                 log = run.stdout + run.stderr
                 (output / f"render-{target}.log").write_text(log, encoding="utf-8")
-                if run.returncode or "Unable to resolve crossref" in log or "WARNING" in log:
+                if run.returncode or "Unable to resolve crossref" in log or render_warnings(log):
                     raise RuntimeError(f"Quarto {target} failed or warned; see render log")
             manifest["render_passed"] = all(
                 (output / ("atlas." + ext)).exists() for ext in ("html", "pdf")
             )
+            report["html"] = lint_html(output / "atlas.html")
+            report["passed"] = report["passed"] and report["html"]["passed"]
+            write_json(output / "editorial-report.json", report)
+            manifest["editorial"]["report_sha256"] = digest(output / "editorial-report.json")
+            manifest["editorial_checks_passed"] = report["passed"]
+            if not report["passed"]:
+                raise ValueError("Rendered HTML structural checks failed; see editorial report")
         for name, expected in manifest["sources_sha256"].items():
             if digest(contained(config.root, name)) != expected:
                 raise ValueError(f"Source changed during build: {name}")

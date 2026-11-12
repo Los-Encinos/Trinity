@@ -3,11 +3,14 @@ project:
 lang: es
 execute:
   enabled: false
+filters:
+  - filters/composition.lua
 format:
   html:
     embed-resources: true
     toc: false
     theme: [default, styles/tvs.scss]
+    css: styles/composition.css
   typst:
     papersize: us-letter
     fontsize: 11pt
@@ -19,3 +22,5 @@ format:
       right: 2.6cm
     number-sections: false
     keep-typ: true
+    include-in-header: templates/composition-header.typ
+    include-before-body: templates/composition-apply.typ

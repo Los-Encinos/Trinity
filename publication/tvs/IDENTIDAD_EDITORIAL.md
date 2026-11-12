@@ -18,7 +18,7 @@ simulada, contornos, sombras ni deformación de las letras.
 | Nombres de investigadores | Courier Prime Bold | 11/15 pt |
 | Etiquetas de datos de portada, incluidos los dos puntos | Courier Prime Bold | 9/12 pt |
 | Valores de datos de portada | Courier Prime Regular | 9/12 pt |
-| Cuerpo | Michelangelus Regular | 11/14 pt |
+| Cuerpo | Michelangelus Regular | 11/15 pt |
 
 Por ejemplo, en «Fecha de corte: 2 de noviembre de 2026», solo «Fecha de corte:»
 va en Courier Prime Bold; la fecha va en Courier Prime Regular. Aplicar lo mismo
@@ -37,12 +37,11 @@ Michelangelus a escala 1.00 y negro editorial sobre blanco.
 
 ### Estado de la plantilla
 
-`_quarto-autoral.yml` selecciona Michelangelus como fuente principal.
-`templates/autoral.typ` define algunos tamaños y pesos interiores, pero todavía
-no implementa los estilos de portada con Courier Prime ni toda la escala del
-sistema oficial. Exigir las fuentes instaladas no equivale a aplicar estos
-estilos. La edición final debe componer y revisar la portada conforme a esta
-tabla y al PDF de referencia; no declarar conformidad por seleccionar el perfil.
+La revisión r4 aplica la portada y la escala interior mediante los recursos
+empaquetados de `trinity.viz`. Los componentes comparten medidas de `editorial.json`
+y contenidos de `publication.json`. El perfil autoral comprueba los estilos
+originales y la fuente matemática. La selección del perfil no sustituye la
+inspección visual ni la aprobación humana de la edición.
 
 ## Logotipo obligatorio
 
@@ -75,8 +74,8 @@ Esta regla concreta para TVS las secciones 8.1 y 16.1 del
 
 [`assets/logo.png`](assets/logo.png) es la copia de compilación del PNG canónico;
 debe conservar exactamente sus bytes. Su procedencia se registra en
-[`assets/SOURCE.md`](assets/SOURCE.md). La plantilla
-[`templates/autoral.typ`](templates/autoral.typ) ya utiliza esta copia a 2,8 cm,
+[`assets/SOURCE.md`](assets/SOURCE.md). El componente
+[`templates/identity.typ`](templates/identity.typ) utiliza esta copia a 2,8 cm,
 alineada a la derecha y con separador de 0,35 pt.
 
 El perfil `base` es una salida de verificación técnica y no aplica actualmente
@@ -85,3 +84,29 @@ comprobar visualmente esta regla al tamaño final. El uso del perfil por sí sol
 no acredita conformidad: revisar también la reserva del encabezado, la portada
 y la continuidad de posición entre páginas. Véase la
 [guía de operación](../../docs/Trinity_TVS_Guia_Operacion.md).
+
+
+## Revisión editorial r2
+
+Cuerpo, listas y bloques formales: 11/15 pt. Aplicar la sección 24 del sistema oficial v3.2: espacios exteriores de 12 pt sin acumulación, interiores de 6 pt, diagramas proporcionados y narración sin flechas textuales. editorial.json y templates/composition.typ centralizan las medidas; el estilo de cuerpo se aplica después de los valores predeterminados de Quarto. Revisar al tamaño final y conservar la aprobación humana separada de la técnica.
+
+
+### Composición r3
+
+La norma oficial v3.3, sección 25, completa la composición de portada,
+preliminares, bloques formales, tablas continuadas, bibliografía y matemáticas.
+Activar filters/composition.lua y reutilizar templates/composition.typ.
+Las clases tvs-preliminary, tvs-formal, tvs-references y tvs-continued tienen
+estilos equivalentes en PDF y HTML. Para tvs-continued, indicar reference con
+el ID de tabla. Los investigadores se presentan individualmente con su
+contribución, conservando los registros históricos de las fuentes.
+Comprobar el ritmo ordinario y las colisiones con fórmulas altas por separado.
+
+
+### Recursos compartidos r4
+
+La implementación canónica reside en `src/trinity/viz/resources/editorial/`.
+Las plantillas, filtros y estilos de esta carpeta son copias de compatibilidad;
+ambos constructores consumen el paquete y registran sus hashes. PDF conserva
+las medidas físicas; HTML comparte identidad y contenido con lectura adaptable.
+La norma oficial vigente y sus requisitos de inspección se conservan.

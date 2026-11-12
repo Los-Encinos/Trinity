@@ -36,6 +36,8 @@ class FigureSpec:
     width_mm: float = 160
     height_mm: float = 85
     parameters: dict = field(default_factory=dict)
+    layout: str = "auto"
+    justification: str = ""
 
     def __post_init__(self):
         if not re.fullmatch(r"fig-tri-[a-z0-9-]+", self.id):
@@ -48,6 +50,10 @@ class FigureSpec:
             raise ValueError("Invalid final dimensions")
         if self.parameters:
             raise ValueError("This schema does not support parameter overrides")
+        if self.layout not in {"auto", "simple", "complex"}:
+            raise ValueError("Unknown editorial layout")
+        if self.layout == "complex" and not self.justification.strip():
+            raise ValueError("Complex diagram requires an editorial justification")
 
 
 @dataclass(frozen=True)

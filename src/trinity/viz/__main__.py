@@ -4,6 +4,7 @@ import argparse
 import json
 from pathlib import Path
 
+from .lint import lint_publication
 from .manifest import record_review, validate
 from .pipeline import build, doctor
 
@@ -12,6 +13,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("doctor")
+    lint = sub.add_parser("lint", help="Check assembled publication using the Pandoc AST")
+    lint.add_argument("--publication", type=Path, required=True)
     create = sub.add_parser("build")
     create.add_argument("--config", type=Path, required=True)
     create.add_argument("--output", type=Path, required=True)
@@ -26,6 +29,9 @@ def main():
         if args.command == "doctor":
             result = doctor()
             code = 0
+        elif args.command == "lint":
+            result = lint_publication(args.publication)
+            code = 0 if result["passed"] else 1
         elif args.command == "validate":
             result = validate(args.build)
             code = 0 if result["valid"] else 1

@@ -27,4 +27,6 @@ figures:
   source: null
   caption: Flujo de publicación implementado en Trinity
   alt: De la corrida validada a los adaptadores, exportación y composición Quarto.
-  width_mm: 90
+  width_mm: 120
+  height_mm: 55
+  layout: simple

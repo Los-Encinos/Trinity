@@ -82,15 +82,15 @@ se identifican en el manifiesto. No modificar manualmente el estado `accepted`.
 
 `base` genera carta, blanco y negro, DejaVu Serif y rótulos al tamaño de colocación.
 `autoral` requiere Michelangelus, Courier Prime y TeX Gyre Heros instaladas; incorpora
-el encabezado con logo del proyecto y ajustes Typst. La plantilla autoral es una base
-que necesita revisión de las reglas completas de `SISTEMA_EDITORIAL_OFICIAL.md`.
+el encabezado con logo del proyecto y ajustes Typst. La composición autoral comparte componentes con QCD y aplica las reglas de
+`SISTEMA_EDITORIAL_OFICIAL.md`; cada edición exige revisión visual.
 La portada debe usar Michelangelus Bold para el título e Italic para el subtítulo;
 Courier Prime Regular para clasificación, descripción, rótulo «Investigadores»,
 especialidades y valores, y Courier Prime Bold para nombres y etiquetas con sus
 dos puntos. El cuerpo usa Michelangelus Regular. La distribución y las escalas
 se detallan en la [identidad editorial de TVS](../publication/tvs/IDENTIDAD_EDITORIAL.md).
-La plantilla actual selecciona Michelangelus y algunos estilos interiores, pero
-todavía no aplica los estilos de portada con Courier Prime.
+La portada se genera desde `publication.json`, con estilos originales de
+Michelangelus y Courier Prime compartidos por PDF y HTML.
 No declara conformidad autoral si faltan fuentes o no se ha inspeccionado esa edición.
 El icono obligatorio es `references/Trinity_Negro_sobre_Blanco.png`; su copia de
 compilación `publication/tvs/assets/logo.png` debe ser idéntica. Se coloca en la
@@ -119,3 +119,64 @@ El CI documental usa datos sintéticos. Otro trabajo verifica PyVista en Windows
 Las corridas reales locales no se incorporan al repositorio ni se suponen disponibles
 en CI. No se ha activado el uso de `trinity.viz` dentro de los verificadores históricos;
 si se hace en otra entrega, ampliar primero su recolección de recursos/subpaquetes.
+
+
+## Revisión editorial r2
+
+Cuerpo, listas y bloques formales: 11/15 pt. Aplicar la sección 24 del sistema oficial v3.2: espacios exteriores de 12 pt sin acumulación, interiores de 6 pt, diagramas proporcionados y narración sin flechas textuales. editorial.json y templates/composition.typ centralizan las medidas; el estilo de cuerpo se aplica después de los valores predeterminados de Quarto. Revisar al tamaño final y conservar la aprobación humana separada de la técnica.
+
+
+### Composición r3
+
+La norma oficial v3.3, sección 25, completa la composición de portada,
+preliminares, bloques formales, tablas continuadas, bibliografía y matemáticas.
+Activar filters/composition.lua y reutilizar templates/composition.typ.
+Las clases tvs-preliminary, tvs-formal, tvs-references y tvs-continued tienen
+estilos equivalentes en PDF y HTML. Para tvs-continued, indicar reference con
+el ID de tabla. Los investigadores se presentan individualmente con su
+contribución, conservando los registros históricos de las fuentes.
+Comprobar el ritmo ordinario y las colisiones con fórmulas altas por separado.
+
+
+## Consolidación TVS 1.1, revisión editorial r4
+
+Los recursos canónicos se empaquetan en `src/trinity/viz/resources/editorial/`.
+`editorial.json` concentra medidas y familias; las copias de `publication/tvs/`
+son salidas de compatibilidad. `prepare_resources` prepara cada edición mediante
+`importlib.resources`, también desde el wheel y fuera del repositorio.
+
+`publication.json` define título, subtítulo, clasificación, descripción,
+`short_title`, `people` (nombre y contribución individuales), `details` (etiqueta
+y valor), nota, `toc`, `number_sections`, `long_title` e `integrated`. En TVS los
+títulos de atlas/demo conservan precedencia. En QCD las atribuciones siguen
+procediendo de `researchers.json`; no hay una segunda lista de autores.
+
+```powershell
+uv run --locked python -m trinity.viz lint --publication output/tvs/atlas01
+uv run --locked python publication/tvs/samples/build_editorial_sample.py --output output/tvs/muestra-nueva
+```
+
+Lint ensambla los includes y analiza el AST de Pandoc. Informa regla, archivo,
+ubicación AST, gravedad y corrección; las ubicaciones se refieren al documento
+ensamblado. Código 0: sin errores editoriales; 1: hallazgos; 2: entrada o
+configuración inválida. Requiere Quarto/Pandoc, también con `--no-render`.
+Los textos técnicos y matemáticos se excluyen estructuralmente.
+
+El manifiesto conserva la revisión, los hashes de recursos y el informe
+`editorial-report.json`. La validación vuelve a comprobarlos. Si existen avisos,
+el acta debe incorporar `acknowledged_warnings` con la lista exacta de mensajes
+que devuelve `validate`; no pueden omitirse al importar la revisión. La edición
+no se acepta con errores editoriales. Las construcciones históricas conservan su
+contrato de validación, sin atribuirles retrospectivamente la revisión r4.
+
+Doctor inspecciona archivos y estilos originales, la fuente matemática y el logo.
+`TYPST_FONT_PATHS` permite fuentes autorizadas sin instalarlas en el sistema.
+La salida HTML es adaptable y conserva navegación y enlaces visibles; no replica
+la paginación del PDF. Michelangelus no se redistribuye: la identidad HTML autoral
+requiere la familia instalada en el equipo lector. Courier Prime puede incorporarse
+con su licencia; el constructor QCD conserva sus descargas verificadas existentes.
+
+La muestra completa se construye e inspecciona en CI con perfil base. El perfil
+autoral se verifica en un entorno con los archivos originales autorizados mediante
+`--profile autoral`. Los renders y mediciones son evidencia técnica; la aprobación
+humana sigue siendo un acto independiente ligado a los hashes de HTML/PDF.

@@ -1,0 +1,57 @@
+/* Generated from packaged editorial.json. */
+body { font-size: 11pt; line-height: 1.36363636; color: #050505; background: white; }
+body:has(.tvs-autoral) { font-family: 'Michelangelus', Georgia, serif; }
+body:has(.tvs-base) { font-family: 'DejaVu Serif', Georgia, serif; }
+main { min-width: 0; }
+p { margin-block: 0; }
+p + p { text-indent: 0.5cm; }
+h1, h2, h3 { color: #050505; font-family: inherit; break-after: avoid; }
+h1 { font-size: 17pt; margin-block: 24pt 9pt; }
+h2 { font-size: 13pt; margin-block: 18pt 6pt; }
+h3 { font-size: 11pt; font-style: italic; margin-block: 12pt 3pt; }
+a { color: inherit; text-decoration: underline; text-underline-offset: .15em; }
+a:focus-visible, [tabindex]:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.quarto-float { margin-block: 12pt; display: flow-root; }
+.quarto-float figure { margin: 0; }
+.quarto-float figcaption { margin-block: 6pt 0; font-size: 9.5pt; line-height: 1.263157894736842; color: #050505; }
+.quarto-float-tbl figcaption { margin-block: 0 6pt; }
+.quarto-float table { margin-block: 0; }
+.quarto-float-tbl, .cell-output-display { max-width: 100%; overflow-x: auto; }
+table { border-collapse: collapse; border-top: 0.6pt solid; border-bottom: 0.6pt solid; font-size: 10pt; line-height: 1.25; }
+th { border-bottom: 0.4pt solid; }
+td, th { vertical-align: top; padding: 3pt 6pt; background: white; border-inline: none; }
+/* Pandoc alignment classes and explicit numeric alignment take precedence. */
+td:not([style*="text-align"]):not(.text-end):not(.text-center), th:not([style*="text-align"]):not(.text-end):not(.text-center) { text-align: left; }
+.tvs-preliminary { margin-block: 0 12pt; }
+.tvs-preliminary p { text-indent: 0; margin-block: 0 6pt; }
+.tvs-formal { margin-block: 12pt; }
+.tvs-formal > p:first-child { text-indent: 0; }
+.tvs-formal p { margin-block: 0; }
+.tvs-references { font-size: 10.5pt; line-height: 1.2857142857142858; text-align: left; }
+.tvs-references .csl-entry { margin-bottom: 3pt; break-inside: avoid; }
+.tvs-references .csl-entry:has(> .csl-left-margin) { display: grid; grid-template-columns: 0.5cm minmax(0, 1fr); margin-left: 0; text-indent: 0; }
+.tvs-references .csl-left-margin { min-width: 0; float: none; text-indent: 0; }
+.tvs-references .csl-right-inline { margin: 0; padding: 0; float: none; text-indent: 0; overflow-wrap: anywhere; }
+.math.display { display: block; max-width: 100%; overflow-x: auto; margin-block: 9pt; }
+img, svg { max-width: 100%; height: auto; }
+pre { overflow-x: auto; background: white; }
+.cover { margin-bottom: 24pt; }
+.tvs-cover-head { display: grid; grid-template-columns: minmax(0, 1fr) 2.8cm; gap: 12pt; align-items: start; border-bottom: 0.35pt solid; padding-bottom: 4pt; }
+.cover .logo { width: 2.8cm; height: auto; }
+.cover p { text-indent: 0; }
+.cover .classification { font: 9.5pt/12pt 'Courier Prime', monospace; }
+.cover .description, .cover .tvs-details, .cover .tvs-cover-note { font: 9pt/12pt 'Courier Prime', monospace; }
+.cover .tvs-title-group { margin-block: 48pt 30pt; }
+.cover h1 { font-size: 38pt; line-height: 42pt; margin: 0 0 12pt; overflow-wrap: break-word; }
+.cover.tvs-long-title h1 { font-size: 32pt; line-height: 36pt; }
+.cover.tvs-integrated h1 { font-size: 30pt; line-height: 34pt; }
+.cover .subtitle { font-size: 15pt; line-height: 19pt; font-style: italic; margin: 0; }
+.tvs-researchers { margin-block: 0 24pt; font: 11pt/15pt 'Courier Prime', monospace; }
+.tvs-person, .tvs-researchers > p { margin-bottom: 9pt; break-inside: avoid; }
+.tvs-cover-note { margin-top: 18pt; }
+@media (max-width: 600px) {
+  main { padding-inline: 1rem; }
+  .cover h1 { font-size: 30pt; line-height: 34pt; }
+  .tvs-cover-head { gap: 6pt; }
+}
+@media print { nav, #quarto-margin-sidebar, .quarto-anchor { display: none; } }

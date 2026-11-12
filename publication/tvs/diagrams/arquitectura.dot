@@ -1,11 +1,16 @@
 digraph TVS {
- graph [rankdir=TB, bgcolor="white", fontname="DejaVu Serif"];
+ graph [rankdir=TB, bgcolor="white", fontname="DejaVu Serif", nodesep=0.2, ranksep=0.35];
  node [shape=box, color="#111111", fontname="DejaVu Serif", fontsize=11];
  edge [color="#444444"];
- scientific [label="Corrida científica\nreport + manifest"];
- read [label="viz.manifest.read_source\naceptación + hashes"];
- adapters [label="viz.adapters\nseries / esferas"];
- export [label="viz.pipeline.build\nSVG / PNG / tablas"];
- quarto [label="Quarto\nHTML + PDF"];
- scientific -> read -> adapters -> export -> quarto;
+ scientific [group=left, label="Corrida científica\nreport + manifest"];
+ read [label="viz.manifest.\nread_source\naceptación + hashes"];
+ adapters [group=right, label="viz.adapters\nseries / esferas"];
+ export [group=right, label="viz.pipeline.build\nSVG / PNG / tablas"];
+ quarto [group=left, label="Quarto\nHTML + PDF"];
+ {rank=same; scientific; read; adapters;}
+ {rank=same; quarto; export;}
+ scientific -> read -> adapters -> export;
+ export -> quarto [constraint=false];
+ quarto -> export [style=invis,weight=100];
+ scientific -> quarto [style=invis,weight=100];
 }
