@@ -11,6 +11,11 @@ __pycache__/
 .nox/
 .ipynb_checkpoints/
 
+# Artefactos de Quarto
+.quarto/
+_freeze/
+_site/
+
 # Paquetes y cobertura
 build/
 dist/
@@ -18,13 +23,14 @@ htmlcov/
 .coverage
 .coverage.*
 
-# Configuración local y temporales
-.env
-.env.*
+# Configuración local, adjuntos de Codex y temporales
+.env*
 !.env.example
 *.log
 tmp/
 .tgrep/
+.codex-attachments/
+.codex-remote-attachments/
 
 # Resultados generados: conservar solo la guía versionada
 results/*
@@ -35,7 +41,6 @@ output/
 artifacts/
 
 # Secret files (added by Tokalator)
-.env*
 *.pem
 *.key
 id_rsa*
