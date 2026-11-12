@@ -1,0 +1,11 @@
+{
+  "revision": "TVS-1.0-editorial-r3",
+  "body_pt": 11,
+  "baseline_pt": 15,
+  "outer_gap_pt": 12,
+  "caption_gap_pt": 6,
+  "diagram_width_mm": 140,
+  "diagram_height_mm": 70,
+  "simple_diagram_height_mm": 55,
+  "minimum_label_pt": 9
+}

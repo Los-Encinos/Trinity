@@ -1,0 +1,328 @@
+# Interferencia y observables {#sec-interferencia}
+
+## Alternativas indistinguibles
+
+La interferencia requiere amplitudes que contribuyan al mismo resultado y no queden distinguidas por registros no resueltos. Los IDs de las operaciones en el plan no son por sí solos marcas de camino; un entorno que registra qué alternativa ocurrió sí puede serlo. En SELECT, las alternativas permanecen ortogonales en C hasta la recombinación o una interacción posterior apropiada.
+
+## Términos cruzados
+
+Para entrada pura fija, lectura de recompensa $O=O^\dagger$, operaciones y B fijos, sean $\alpha_a=\sqrt{\pi_a}e^{i\varphi_a}$ y $O^B=(B\otimes I)O(B^\dagger\otimes I)$. Se define
+
+$$
+M_{as}=\langle\psi|U_a^\dagger O^B_{as}U_s|\psi\rangle,\qquad
+J_{\mathrm{ejec}}=\alpha^\dagger M\alpha .
+$$ {#eq-credit}
+
+**Proposición INT-01 [M].** M es hermítica y, si $0\le O\le I$, $0\le M\le I$. El mapa $T|a\rangle=|a\rangle U_a|\psi\rangle$ es isométrico, pues conserva productos internos; $M=T^\dagger O^BT$. En consecuencia,
+
+$$
+J_{\mathrm{ejec}}=\sum_a\pi_aM_{aa}
++2\sum_{a<s}\sqrt{\pi_a\pi_s}
+\operatorname{Re}\!\left[e^{i(\varphi_s-\varphi_a)}M_{as}\right].
+$$ {#eq-cross}
+
+Una recompensa aislada de la alternativa a solo estima su término diagonal. No determina sus contribuciones conjuntas. Para datos mixtos se sustituye el producto por la traza con $\sigma_D$.
+
+## Historia, entorno y traza parcial
+
+Sean marcadores normalizados $h_0,h_1$, $\eta=\langle h_0|h_1\rangle$, y entrada $(|0\rangle h_0+e^{i\phi}|1\rangle h_1)/\sqrt2$. Después de Hadamard en el modo, el componente de salida cero es $(h_0+e^{i\phi}h_1)/2$. Su norma da
+
+$$
+P(0)=\frac{1+\operatorname{Re}(e^{i\phi}\eta)}2,\qquad P(1)=1-P(0).
+$$ {#eq-marker}
+
+**Proposición INT-02 [M].** La visibilidad balanceada es $|\eta|$. Para $\eta=0$, la franja desaparece aunque nadie lea el marcador. Para $\eta=i/2,\phi=\pi/2$, $P(0)=1/4$; este caso comprueba la conjugación. La fórmula original de F §5.1 se conserva con esa convención. Una lectura condicionada o un borrado coherente es otro protocolo.
+
+## Observables sensibles a fase
+
+**Proposición INT-03 [M].** En @eq-select, si se descarta C, la salida de D es
+
+$$
+\rho_D'=\sum_a\pi_aU_a\sigma_DU_a^\dagger ,
+$$ {#eq-marginal}
+
+independiente de $\varphi$ y de la unitaria B sobre C. Antes de recombinar, la traza parcial elimina $|a\rangle\langle s|$ para $a\ne s$; una unitaria local en el subsistema trazado no modifica la reducción. Una tarea que solo lee D no puede atribuir un efecto a esas fases en este circuito. Se debe definir una lectura conjunta, condicionamiento contabilizado o interacción adicional.
+
+## Postselección y denominadores
+
+Si $p_{\mathrm{ok}}>0$, el estado condicionado es $K_{\mathrm{ok}}\sigma K_{\mathrm{ok}}^\dagger/p_{\mathrm{ok}}$. La utilidad por intento incluye todas las ramas: $\sum_b p_b r_b$, más costes y fallos. Mejorar calidad condicionada mientras $p_{\mathrm{ok}}\to0$ no garantiza utilidad. Con intentos independientes y preparación repetible, el coste esperado por éxito es $C_{\mathrm{intento}}/p_{\mathrm{ok}}$; con éxito cero no es finito. La amplificación posterior requiere preparación e inversa y predicado coherente de éxito [@brassard2002], no una recompensa futura desconocida.
+
+## Alcance de la esfera de Bloch
+
+Para un cúbit puro, $|\psi\rangle=\cos(\vartheta/2)|0\rangle+e^{i\phi}\sin(\vartheta/2)|1\rangle$. Si 0,33 es $P(1)$, entonces $z=1-2P(1)=0,34$; falta $\phi$ para fijar el estado. Esta latitud no identifica una dirección operacional de Trinity. Los observables del paseo son $P(i,k)$, $P(i)=\sum_kP(i,k)$, y $P(k|i)=P(i,k)/P(i)$ solo para $P(i)>0$. Fuera de ese backend no se presupone que la ocupación sea la vista universal.
+
+# Aprendizaje y memoria regional {#sec-aprendizaje}
+
+## Dos relojes
+
+**P — Ciclo.** En el episodio $\ell$ se valida el snapshot, se calcula la participación, se congela el plan y se prepara $\rho_0^{(\ell)}$. Dentro del circuito, $t$ indexa
+
+$$
+\rho_{t+1}^{(\ell)}=W_t^{(\ell)}\rho_t^{(\ell)}W_t^{(\ell)\dagger}.
+$$ {#eq-two-clocks}
+
+Después de medir se obtiene el lote clásico $o_\ell$, se evalúan intentos y se actualizan $h_{H,\ell+1}=F_H(h_{H,\ell},o_\ell,m_\ell)$ y $\theta_{\ell+1}=\theta_\ell+\eta_{\mathrm{opt}}\widehat{\nabla J}_\ell$. La nueva vista pertenece al episodio siguiente. La @fig-relojes representa esta frontera causal. No se usa multiplicación del estado por una recompensa y renormalización como si fuera una unitaria.
+
+![Dos relojes de ejecución y aprendizaje. La realimentación nace del resultado clásico y solo afecta planes posteriores. Fuente: A1 §2; esquema conceptual.](figures/clocks.svg){#fig-relojes width=94% fig-alt="El episodio contiene preparación, SELECT, recombinación y medida; la memoria y los parámetros se actualizan fuera de su ventana coherente."}
+
+## Entradas y parámetros
+
+La entrada incluye $x$, contexto permitido, máscara, versiones y firmas. Se distinguen $\theta_s,\theta_\varphi$, y opcionalmente $\theta_U,\theta_H$. Inicialmente se fijan operaciones y $F_H$, y se aprenden pesos y fases por separado y conjuntamente. No se entrenan centros, radios ni permisos. Dados entrada y snapshot idénticos, el plan es determinista; aleatoriedad de preparación de datos u optimización se declara con generador y semilla.
+
+## Utilidad y pérdida
+
+Una utilidad propuesta es
+
+$$
+J=\mathbb E[r]-\lambda\mathbb E[C]
+-\beta_{\mathrm{KL}}D_{\mathrm{KL}}(\pi\Vert\bar\mu)
+-\kappa D_{\mathrm{KL}}(\pi_\theta\Vert\pi_{\mathrm{anterior}}).
+$$ {#eq-objective}
+
+Coste y coeficientes tienen unidades declaradas para producir una magnitud comparable. Las dos políticas de la última KL se evalúan sobre el mismo contexto y máscara. El prior tiene soporte donde la política lo necesita. Los términos pueden anularse en ablaciones; una regularización cambia el óptimo analítico del diagnóstico sin penalizaciones. Para clasificación se permite pérdida logarítmica estabilizada o Brier sobre probabilidades finales, con etiquetas de entrenamiento y validación separadas de prueba.
+
+## Crédito conjunto
+
+La @eq-cross asigna crédito mediante el circuito completo. No existe un ID clásico observado de cada alternativa de SELECT; medirlo cambia el ensayo. REINFORCE es apropiado para una acción realmente muestreada [@williams1992], no para una rama no observada. La forma cuadrática representa cooperación por pares en una capa; programas secuenciales necesitan composiciones o capas adicionales. Enumerar todos los programas de longitud L entre M operaciones puede crecer como $M^L$.
+
+## Gradientes
+
+**Proposición APR-01 [M].** Con M fijo, $\pi_a>0$, softmax sin suelo y $z_a=\alpha_a^*(M\alpha)_a$,
+
+$$
+\frac{\partial J_{\mathrm{ejec}}}{\partial\varphi_a}=2\operatorname{Im}z_a,\qquad
+\frac{\partial J_{\mathrm{ejec}}}{\partial s_a}
+=\frac{\operatorname{Re}z_a-\pi_aJ_{\mathrm{ejec}}}{\tau}.
+$$ {#eq-grad}
+
+**Demostración.** $dJ=2\operatorname{Re}\langle d\alpha,M\alpha\rangle$, con producto interno antilineal en el primer argumento. Para fase, $d\alpha_a=i\alpha_a\,d\varphi_a$. Para logits, $\partial\alpha_a/\partial s_l=\alpha_a(\delta_{al}-\pi_l)/(2\tau)$. Sustituir y usar $\sum_a z_a=J\in\mathbb R$ da las fórmulas. Sus sumas son cero: fase común y traslación común de logits no alteran J.
+
+Con suelo se usa $\partial J/\partial\pi_a=\operatorname{Re}z_a/\pi_a$ y
+
+$$
+\frac{\partial\pi_a}{\partial s_l}
+=\frac{1-\varepsilon}{\tau}p_a(\delta_{al}-p_l).
+$$ {#eq-floor}
+
+No se sustituye p por $\pi$. Si B, datos, U o coste dependen de parámetros se añaden sus derivadas. En fronteras no se aplica una fórmula singular. Se fija una fase ancla y se registra cualquier cambio de máscara. Las diferencias centrales verifican varios tamaños de paso. En hardware las reglas de desplazamiento dependen del espectro y de cada aparición compartida [@wierichs2022]; dos evaluaciones no son una regla universal para logits o pérdidas.
+
+## Memoria H y caché
+
+El estado $h_H$ conserva resúmenes acotados de contextos autorizados, intentos, fallos, costes y circuitos completos. Una regla inicial no entrenable puede actualizar medias $b^+=(1-a)b+a\,u(o)$, $0<a\le1$, mientras los conteos se incrementan sin filtrarlos como medias. Cada componente declara unidad, ámbito y retención. Un caché guarda planes y parámetros clásicos compatibles, no copias de estados desconocidos. Memoria por historia bruta y memoria resumida tienen costes diferentes.
+
+## Vigencia, versiones e idempotencia
+
+Una señal expirada no vuelve a ser actual porque un parámetro aprendió de ella. Se distinguen TTL de evidencia, vigencia del plan, revisión del modelo y horizonte de memoria. Cada actualización se identifica por ID de lote y versión base. Un duplicado idéntico es idempotente; una colisión o gradiente referido a otro catálogo se rechaza. El perfil inicial es sincrónico; aceptar gradientes obsoletos necesitaría otra política.
+
+## Evaluación congelada y adaptación online
+
+En prueba congelada se fija $\theta$; h solo consume señales históricas autorizadas por el protocolo. «Sin memoria H» significa retirar o reiniciar h, manteniendo $\theta$ aprendido. En un ensayo online ambos pueden cambiar, con igual presupuesto para todos los controles. Aprender $F_H$ o retorno diferido requiere formalizar crédito temporal, observación parcial y costes; una memoria útil no demuestra por sí sola aprendizaje recurrente ni superioridad regional [@hausknecht2015].
+
+# Composición recursiva y extensiones {#sec-recursion}
+
+## Interfaces entre Tiers
+
+Un anfitrión A expone la función autorizada de su mundo. La interfaz fija entrada, salida, privacidad, versión, coste y manejo de errores. Una petición externa no atraviesa directamente módulos interiores saltándose A. La composición regional H y la responsabilidad entre Tiers son ejes distintos, como muestra la @fig-tiers.
+
+![Contexto de dos Tiers. H coordina A y B; el interior de A se comunica hacia fuera por A. Fuente: B §§4–8 y RF ND-10; esquema conceptual.](figures/tiers.svg){#fig-tiers width=90% fig-alt="A, B y H pertenecen al mundo exterior; a y b pertenecen al mundo interior de A; la frontera autorizada es A."}
+
+## Composición de servicios
+
+**P/M.** Si un mundo ofrece una unitaria conocida V sobre interfaz y trabajo, otra capa puede controlarla solo con esa capacidad declarada. El trabajo debe retornar a un estado independiente de la alternativa o conservarse en el espacio global: basura distinguible puede reducir interferencia. Si el mundo mide y publica un valor, ofrece un instrumento; la composición se calcula por canales/instrumentos, no como si V permaneciera puro. La composición de CPTP sigue siendo CPTP; la composición de unitarias es unitaria, con soportes y orden compatibles.
+
+## Parámetros compartidos
+
+Compartir $\theta$ entre mundos es una restricción clásica de parametrización. No equivale a compartir estados cuánticos. Se declaran autoridad de actualización, agregación de gradientes y versiones. Rasgos geométricos adimensionales pueden informar parámetros; su utilidad requiere comparar contra rasgos permutados y agrupaciones equivalentes. Si el circuito compilado no usa coordenadas, una reubicación que conserve el catálogo produce la misma predicción.
+
+## H cuántica e híbrida
+
+Una extensión concreta calcula $h=a\oplus b$, aplica $\operatorname{diag}(1,e^{i\zeta})$ sobre la ancilla y deshace el XOR. Con ancilla inicial cero induce $\operatorname{diag}(1,e^{i\zeta},e^{i\zeta},1)$ sobre $D_A D_B$, devolviendo h a cero. Debe compararse con la interacción directa equivalente, incluyendo costes y fase. Sin deshacer el XOR, h puede distinguir alternativas. El servicio es una propuesta localizada, no una obligación de cuantizar toda H.
+
+## Crecimiento acotado
+
+Con b módulos por mundo y profundidad L, un despliegue completo puede alcanzar $\sum_{\tau=0}^L b^\tau$, antes de contar hijas. Las parejas candidatas crecen cuadráticamente; grupos arbitrarios pueden ser exponenciales y no todos son geométricamente admisibles. Activar capacidad exige límite de aridad, presupuesto, beneficio esperado contrastable e invalidación/rollback del plan. No se alteran bolas previas para satisfacer una demanda.
+
+## Refinamiento y límite continuo
+
+Sea $J_f:\mathcal H_{\mathrm{coarse}}\to\mathcal H_{\mathrm{fine}}$ una isometría. Una condición suficiente de equivalencia es $J_f^\dagger J_f=I$, $U_fJ_f=J_fU_c$ y $E_y^c=J_f^\dagger E_y^fJ_f$, con preparación fina $J_f\rho J_f^\dagger$. Entonces, por ciclicidad de la traza, ambos modelos dan la misma probabilidad. Esto preserva más que sumar masas.
+
+**Contraejemplo.** Una referencia identidad de peso uno y lectura trivial tiene éxito uno. Duplicarla en dos alias iguales, preparar uniforme y medir cero después de Hadamard da éxito uno si sus fases coinciden y cero si difieren en $\pi$. El agregado clásico de masas es idéntico. Alias no son invariantes si se altera fase o lectura.
+
+La idealización $L^2(\bigsqcup_iS^2)$ de F se conserva como extensión. Incrementar celdas sin familia compatible de operadores no demuestra convergencia. El límite continuo de Trinity-QCD sigue abierto.
+
+# Ejemplos de referencia {#sec-ejemplos}
+
+## Geometría A–B–H
+
+Con unidad L, $c_A=(0,0,0)$, $c_B=(1,0,0)$, $r_A=r_B=1$, $Q_i=I$. R1 con $\eta=1/2$ da $c_H=(1/2,0,0)$, $r_H=1/4$ y márgenes $1/4$. La envolvente contextual tiene centro $(1/2,0,0)$ y radio 2: contiene A/B con margen $1/2$. A/B proceden de base:0:0 y base:1:0; H conserva el ID R1 definido en examples.json. El mundo exterior es w0, Tier 1 para A/B/H y generación 0/0/1. La envolvente es Tier 0. H no se incorpora al mundo interior de A por estar contenida en A.
+
+La @fig-geometria es un esquema generado desde esos datos con PyVista. Las transparencias permiten ver contención; no codifican ocupaciones o confianza.
+
+![Bolas A, B y H, con radio en L. Vista ortográfica de geometría propuesta; no representa hardware ni una corrida cuántica. Fuente: examples.json, GEO-03.](figures/geometry.png){#fig-geometria width=80% fig-alt="Dos bolas de radio uno separadas una unidad y una hija de radio un cuarto en su intersección, con marcos y cámara registrados."}
+
+## Dos alternativas y marcadores
+
+Para los dos modos de F, un Hadamard recompone $(|0\rangle+e^{i\phi}|1\rangle)/\sqrt2$. En $\phi=0,\pi/2,\pi$, las probabilidades de salida cero son $1,1/2,0$. Con marcadores ortogonales valen $1/2$ en todas las fases. La @fig-franjas incluye el marcador complejo de @eq-marker. Los modos no se identifican con progenitoras físicas sin un contrato adicional.
+
+![Interferencia analítica de dos alternativas. La fase del marcador complejo desplaza la franja. Fuente: @eq-marker; curvas calculadas, sin shots ni entrenamiento.](figures/interference.svg){#fig-franjas width=88% fig-alt="Probabilidad de salida cero frente a fase, para solapamientos uno, cero e i medios."}
+
+## Tres referencias de A1
+
+Sean $U_0=I$, $U_1=X$, $U_2=R_y(2\beta)$, $\beta\in[\pi/12,5\pi/12]$, datos $|0\rangle$ y $F_{ja}=e^{2\pi i ja/3}/\sqrt3$. Se prepara $\alpha_a=\sqrt{\pi_a}e^{i\varphi_a}$, se aplica SELECT y $F^\dagger$, y se recompensa C=0 conservando todos los intentos. El backend inicial tiene firma lógica común; asignar servicios a A/B no demuestra transporte físico.
+
+$$
+P(C=0)=\frac13\left\|\alpha_0(1,0)+\alpha_1(0,1)
++\alpha_2(\cos\beta,\sin\beta)\right\|^2
+=\alpha^\dagger\frac{G_\beta}{3}\alpha,
+$$ {#eq-three}
+
+La matriz de Gram es
+
+$$
+G_\beta=\begin{pmatrix}1&0&\cos\beta\\0&1&\sin\beta\\\cos\beta&\sin\beta&1\end{pmatrix}.
+$$
+
+**Proposición EJ-01 [M].** El espectro de $G_\beta$ es $\{2,1,0\}$. Sus vectores propios normalizados pueden elegirse $(c,s,1)/\sqrt2$, $(-s,c,0)$, $(c,s,-1)/\sqrt2$, donde $c=\cos\beta,s=\sin\beta$. Por Rayleigh,
+
+$$
+P_{\max}=2/3,\quad
+\pi^*=(\cos^2\beta/2,\sin^2\beta/2,1/2),\quad
+\varphi^*=(0,0,0)
+$$ {#eq-optimum}
+
+hasta fase común. Una referencia sola alcanza $1/3$; los menores principales de tamaño dos tienen mayor autovalor $1+\max(c,s)$. Por tanto $P_{\le2}=[1+\max(c,s)]/3<2/3$. Para $\beta=\pi/4$, el óptimo es $(1/4,1/4,1/2)$, entropía 1,5 bits, y la cota de dos referencias es 0,56904. Invertir la fase de la tercera alternativa con esos pesos produce éxito cero. Más concentración no significa más utilidad.
+
+Para $\beta$ uniforme en el intervalo, $\mathbb E[c]=\mathbb E[s]=3/(\sqrt2\pi)$. El mayor autovalor de $\mathbb E[G_\beta]$ es $1+3/\pi$; la mejor distribución y fases fijas alcanzan $1/3+1/\pi$, frente a $2/3$ contextual. Fases contextuales con pesos fijos no mejoran esa cota porque $c,s>0$ y todos los términos cruzados se maximizan con fases iguales. Son cotas de representabilidad sin penalización, no aprendizaje observado.
+
+La mezcla desfasada antes de Fourier da $1/3$ para todo peso. Un emulador clásico y un circuito plano reproducen estas fórmulas. La @fig-optimo muestra el óptimo analítico, no un entrenamiento.
+
+![Pesos óptimos contextuales y cotas del diagnóstico. Fuente: @eq-optimum y menores de Gram; cálculo analítico sin evidencia de ventaja Trinity.](figures/optimum.svg){#fig-optimo width=95% fig-alt="Pesos óptimos en función de beta y recompensa de tres, dos o una referencia, con cota fija poblacional."}
+
+## Episodio con memoria autorizada
+
+Un entorno suministra la operación controlada conocida $U_2=R_y(2\beta)(-1)^q$, con q equiprobable por bloque. Antes del bloque, B comunica q a H mediante señal autorizada. Si h conserva q y se elige $\varphi_2=-\pi q$, se recupera $2/3$. Sin información de q y con parámetros congelados, los términos cruzados de la tercera alternativa se cancelan en promedio y la recompensa es $1/3$.
+
+Este resultado supone ausencia de otra información sobre q; no aplica a un modelo online que lo aprende a partir de recompensas dentro del bloque. H y un mediador plano con la misma función e historia producen igual distribución. El ejemplo mide el valor del contexto disponible, no una ventaja exclusiva de H. examples.json incluye un mensaje y dos entregas idénticas: la segunda no actualiza dos veces la memoria.
+
+## Composición mínima de dos Tiers
+
+A del mundo w0, Tier 1, alberga wA con módulos a y b de Tier 2. Se proponen bolas de radio 0,1 en $(-0,2,0,0)$ y $(0,2,0,0)$, contenidas en A con margen 0,7. Sus IDs y pertenencia son explícitos. No forman por sí solas otra hija regional.
+
+El servicio de wA expone por A la composición coherente conocida $V_A=XZ$ sobre un cúbit de interfaz y sin workspace residual. B ofrece $R_y(2\beta)$ en w0; H coordina ambas referencias sobre esa firma común. Para entrada $|0\rangle$, $V_A|0\rangle=|1\rangle$. Si el interior midiera entre Z y X, la interfaz declararía el instrumento correspondiente, no V_A. Se prueban composición, contención y rechazo de una ruta que intente alcanzar b desde B sin pasar por A.
+
+## Ejemplo histórico de paseo
+
+El espacio abstracto de F tiene $N=4,K_i=2,q=2,d_D=1$: 16 amplitudes. Una tabla de puertos biyectiva y monedas Hadamard definen un ejemplo algebraico unitario. El paquete comprueba ese contrato abstracto y deja su certificación geométrica específica PENDIENTE; no declara que cualquier permutación sea una instancia fiel a Trinity. El ejemplo principal regional usa seis amplitudes lógicas y ocho codificadas, sin contradicción con aquel tamaño.
+
+# Contratos para implementación y reproducción {#sec-contratos}
+
+## Interfaces
+
+Los contratos de la @tbl-contratos separan entrada clásica, ejecución y realimentación. GeometrySnapshot y ReferenceCatalog son prerrequisitos versionados de todos ellos.
+
+| Contrato | Entradas y resultados | Invariante principal |
+|---|---|---|
+| CloudState | $\theta,x,h$; produce masas/logits/fases | Finitud, unidad y ausencia de lectura de amplitudes. |
+| EligibilitySnapshot | SID, permisos y rutas; produce E | La recompensa no crea permisos. |
+| ParticipationDistribution | Perfil, E y contexto; produce $\pi$ | Normalización, máscara y respaldo registrado. |
+| EpisodePlan | Snapshot, firma, preparación y lectura; produce plan | Congelación de versiones y capacidades. |
+| EpisodeOutcome | Resultado y costes; produce lote | Procedencia y denominador de todos los intentos. |
+| RewardBatch | Lote y evaluador; produce recompensa | Crédito de episodio completo. |
+| RegionalMemory | Mensajes autorizados; produce nuevo h | Ámbito, retención, límite e idempotencia. |
+| ParameterUpdate | Versión base y gradiente; produce nueva $\theta$ | Cadena correcta y rechazo de obsolescencia. |
+
+: Contratos candidatos de A1 §8 consolidados. El archivo contracts.json detalla campos y fallos; no declara un backend de producción. {#tbl-contratos}
+
+## Serialización y base
+
+Se emplea JSON UTF-8, schema_version y claves de versión explícitas. Complejos se serializan como pares [real, imaginario], matrices por filas, unidades por magnitud y fechas con zona. En el ejemplo A1, $b=2c+d$, $c=0,1,2$, $d=0,1$; los índices 6/7 corresponden al control de relleno 11. La cronología opera de derecha a izquierda sobre vectores columna complex128. El esquema episode.schema.json limita el intercambio del ejemplo; no pretende cubrir todos los futuros mundos.
+
+## Invariantes y errores
+
+Se rechazan masa negativa, score no finito, firma incompatible, testigo ausente, referencia no autorizada, plan obsoleto, permiso expirado, actualización duplicada conflictiva y población del relleno por construcción incorrecta. Con ocupación cero no se fabrica una distribución condicional; $\arg0$ se informa indefinida. Un resultado tardío se conserva con su versión y no se mezcla en otro episodio. No se renormaliza silenciosamente una matriz o estado para ocultar fallos.
+
+## Oráculo independiente
+
+oracle.py compone preparaciones Givens, fases, SELECT y Fourier como matrices codificadas de 8×8. verify.py obtiene referencias escalares desde @eq-three, espectros analíticos y trazas calculadas sin llamar al constructor de matrices para obtener el valor esperado. Ambos consumen el mismo examples.json. Se comparan estados reducidos, probabilidades e invariantes; no se atribuye independencia a dos llamadas a la misma función.
+
+## Manifiestos y procedencia
+
+source_inventory.json congela 27 fuentes y recursos con SHA-256 antes de la redacción. claims.json conserva afirmación, estado, decisión, justificación, destino y prueba; decisions.json conserva los 19 ND. La construcción exige que esos hashes sigan coincidiendo. El paquete de salida incluye fuentes efectivamente consumidas, lock, versiones, informes, tablas y figuras. Un cambio de fuente exige una revisión de edición; no se reemplaza su hash para ocultarlo.
+
+## Observabilidad y publicación TVS
+
+Se muestran por separado geometría, relevancia, política inicial, fase, resultado y recompensa. Las curvas analíticas se identifican como tales; los datos exactos no llevan incertidumbre inventada. Shots e intervalos solo aparecerán tras muestreo real. El pipeline TVS vigente admite 3Q/R1; esta publicación usa su identidad y herramientas con manifiesto propio QCD, sin invocar una aceptación que aquel validador no ofrece [@trinity-tvs; @trinity-ops].
+
+El PDF autoral y el HTML se revisan contra la norma. La comprobación automatizada de archivos y la inspección asistida de páginas no equivalen a una aprobación humana: el acta final mantiene ese estado pendiente hasta que un revisor identificado apruebe hashes concretos.
+
+# Programa de evaluación y falsación {#sec-evaluacion}
+
+## Correspondencia de hipótesis
+
+La @tbl-hipotesis relaciona preguntas originales y reformuladas sin heredar aceptaciones.
+
+::: {.tvs-continued reference="tbl-hipotesis" keep="true"}
+
+| F | RF | Pregunta actual y evidencia necesaria |
+|---|---|---|
+| H1, codificación válida | RF-H1 y RF-H2 | Fidelidad a Trinity y validez del operador se verifican por separado. |
+| H2, fase causal | RF-H2 | Lectura sensible y predicciones de interferencia; no prueba utilidad. |
+| H3, aprendizaje | RF-H3 | Generalización en datos nuevos con presupuesto fijado. |
+| H4, geometría | RF-H4 | Efectos G/R/T frente a controles equivalentes. |
+| H5, valor cuántico | RF-H5 | Calidad/coste completo o capacidad pertinente con acceso comparable. |
+
+: Correspondencia entre F §7 y RF ND-18. G=geometría; R=coordinación regional; T=composición entre Tiers; Q=mecanismo cuántico. {#tbl-hipotesis}
+
+:::
+
+## Relación E0–E6 con E-A–E-D
+
+E0 se conserva como inventario y contrato. E1/E2 se generalizan en E-A para incluir participación coherente además del paseo. E3 se integra en E-A/E-B como dependencia de entrada explícita. E4 corresponde a aprendizaje E-B y a los ensayos de memoria E-C. E5 se amplía en E-D con organización, recursión y costes. E6 sigue siendo decisión de continuar, reformular o conservar otro mecanismo. No existe equivalencia automática entre aprobar un ejemplo algebraico y completar una etapa.
+
+## Conformidad
+
+E-A verifica geometría mínima, base, preparación, unitariedad, instrumento, relleno, probabilidades, marcadores y gradientes. Se proponen $\|U^\dagger U-I\|_2\le10^{-10}$, errores de probabilidad $\le10^{-10}$ y derivadas $\le10^{-6}\max(1,|g|)$. Son umbrales para matrices pequeñas complex128; no tolerancias físicas. Un fallo bloquea el aprendizaje confirmatorio.
+
+## Aprendizaje
+
+E-B compara C0/C1/C2/C3, pesos/fases fijos o aprendidos, selección, mezcla, control coherente, emulador analítico y circuito plano de igual familia. Se comienza con modelos pequeños de rasgos públicos de $\beta$; una incapacidad del ansatz no se atribuye automáticamente al optimizador.
+
+Como configuración P heredada de A1: diez datasets independientes de 32/16/128 contextos de entrenamiento/validación/prueba, cinco inicializaciones y máximo 500 actualizaciones. Se guardan valores y generador, no solo semillas. La métrica primaria del diagnóstico es regret $2/3-P_\theta(C=0)$, con costes y penalizaciones separados. El objetivo candidato regret≤0,005 y mejora contextual≥0,005 frente al mejor peso fijo debe prerregistrarse; superar solo el control 1/3 no demuestra aprendizaje contextual. Ninguna de estas cifras es un resultado de esta edición.
+
+## Memoria
+
+E-C alterna bloques con y sin señal de modo, prueba caducidad y reinicio, congela parámetros y compara H con/sin h y mediador plano con/sin h. El plano recibe la misma señal, memoria y coste. Las trayectorias nuevas constituyen unidades de evaluación; las recompensas de prueba no actualizan $\theta$. Una variante online es otro protocolo y puede invalidar la cota sin información del ejemplo congelado.
+
+## Organización y recursión
+
+E-D requiere T1: bibliotecas pequeñas de operaciones versionadas, dependencias, reuso bajo/alto, retiros e invalidaciones, con evaluador externo independiente. Se conservarán cargas sin estructura regional favorable. Splits por mundo y familias de catálogo evitan fuga por planes repetidos. T1 y su métrica primaria definitiva permanecen abiertos: la edición no inventa una aplicación externa para completar una tabla.
+
+Para G se comparan anclajes permutados y agrupaciones no geométricas de capacidad equivalente; para R, H y plano con igual función/cache/historia; para T, jerarquía y compilación plana de la misma composición; para Q, selección/mezcla y circuito plano de igual familia. Un control que pierde funciones no aísla organización.
+
+## Controles, incertidumbre y coste
+
+La unidad independiente es dataset, mundo o trayectoria según hipótesis. Inicializaciones y repeticiones temporales se anidan dentro de esas unidades. Se estiman IC emparejados, potencia con piloto separado y multiplicidad de contrastes confirmatorios. Se publican no convergencias y negativos.
+
+Con M alternativas, datos d y trabajo w, el vector genérico contiene Mdw amplitudes y ocupa $16Mdw$ bytes por copia complex128; matrices de densidad requieren orden cuadrático en esa dimensión. Memoria de H incluye parámetros, optimizador, resúmenes y caché. La preparación arbitraria y SELECT no cuestan automáticamente $O(\log M)$. Se cuentan síntesis, control, deshacer trabajo, medición, shots, gradientes, búsqueda, comunicaciones, invalidaciones, fallos y validación. Bytes lógicos de un proceso no son tráfico físico medido.
+
+## Decisiones de continuidad
+
+El protocolo debe elegir antes un efecto práctico primario. A1 propone, como candidato, reducción de tiempo total ≥10% a calidad no inferior por más de un punto porcentual, o mejora de calidad a presupuesto fijo. No se escoge después el criterio que gane. Un IC compatible con beneficio y perjuicio práctico es inconcluso; excluir el mínimo útil descarta esa utilidad en esa carga. Hardware, H cuántica y ampliación de escala requieren una pregunta concreta y recursos explícitos, sin asumir ventaja.
+
+# Estado de la propuesta {#sec-estado}
+
+## Resoluciones documentales
+
+Esta edición especifica un núcleo de referencias operacionales, nubes y mediación H, delimita el paseo, fija notación y desarrolla demostraciones finitas. Los ocho conflictos principales se registran en el anexo C y las 28 afirmaciones de consolidación en claims.json. «Especificado para revisión» no significa APROBADA o VALIDADA: los 19 registros siguen como PROPUESTA.
+
+## Cuestiones abiertas
+
+Siguen abiertas la política de reponderación más útil, ansatz, retención y transferencia de memoria, benchmark externo, métrica primaria, control físico de operaciones, beneficio G/R/T/Q, construcciones más generales y límite continuo. Sus condiciones de decisión se documentan en el anexo B. Una elección inicial para conformidad no declara ganador empírico.
+
+## Evidencia disponible y alcance
+
+El registro A1 conserva 116 contrastes puntuales y su procedencia, con hashes congelados. El paquete actual reconstruye independientemente las identidades de sus §§4/6: espectro, cotas, media fija, fases, preparación y derivadas. Las comprobaciones son deterministas y pequeñas. No reproducen todas las futuras interfaces de producción ni validan E-B/E-C/E-D. Los resultados exactos de esta construcción figuran en evidence/math_review.json y en el acta técnica; no se insertan conteos asumidos antes de ejecutar.
+
+## Condiciones para futuras revisiones
+
+Una revisión debe identificar qué fuente, contrato o hipótesis cambia, actualizar ejemplos y pruebas afectados y producir otra corrida sin sobrescribir antecedentes. No se cambia un resultado negativo por una etiqueta favorable. La revisión científica humana y la aprobación editorial permanecen pendientes, con campos separados de la conformidad técnica.

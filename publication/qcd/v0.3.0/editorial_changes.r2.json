@@ -1,0 +1,26 @@
+[
+  {
+    "id": "TVS",
+    "previous": "7876833dc2b3b4f7106673d4e571f03bb619c01b7ee0dca62366f7a9fac00fe8",
+    "current": "fea0042fdc510dd3cb56d04b48ed8f1c63244978ce5c802f7d9c57832379d76f",
+    "reason": "Revisión editorial r2 autorizada"
+  },
+  {
+    "id": "ED",
+    "previous": "85e9e144e9d7e4907bf60fab56d70c09899b12c3f71c1bd8a1b6773064a990e2",
+    "current": "b45b91c17199758d34d13e9aa135208b37bbd7d4c8e3fb314b93f7731f7bdf5d",
+    "reason": "Revisión editorial r2 autorizada"
+  },
+  {
+    "id": "OPS",
+    "previous": "645daa894b1252334e9475dca13f15a499237e78604121d53cfc05bf5e700d2c",
+    "current": "681d3b5b3543bb3179047dded5ab8e829c7ab5121d9a21871abb4423bae18372",
+    "reason": "Revisión editorial r2 autorizada"
+  },
+  {
+    "id": "TVS-TYP",
+    "previous": "607a5cfa9d2f97f00cafdfc7eddd27b8300afc389a9a90dc882588c741ca8a64",
+    "current": "0eeab585943402dae0188ed7facd79898c05a26e14729bf7f5650dab756e62fd",
+    "reason": "Revisión editorial r2 autorizada"
+  }
+]

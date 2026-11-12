@@ -1,0 +1,29 @@
+{
+  "title": "Trinity-QCD",
+  "subtitle": "Referencias operacionales, nubes de relevancia y organización recursiva",
+  "classification": "PROPUESTA FORMAL CONSOLIDADA",
+  "description": "Arquitectura y contratos de investigación",
+  "short_title": "Trinity-QCD · propuesta formal 0.3.0",
+  "entrypoint": "formalizacion.qmd",
+  "toc": true,
+  "number_sections": true,
+  "details": [
+    {
+      "label": "Versión:",
+      "value": "0.3.0 · propuesta para revisión científica"
+    },
+    {
+      "label": "Revisión editorial:",
+      "value": "TVS-1.1-editorial-r4"
+    },
+    {
+      "label": "Fecha de corte:",
+      "value": "10 de noviembre de 2026"
+    },
+    {
+      "label": "Zona:",
+      "value": "America/Mexico_City"
+    }
+  ],
+  "note": "Consolidación documental asistida. La autoría de cada contribución se conserva en sus fuentes. Esta edición no atribuye aprobación a sus autores ni presenta evidencia experimental nueva."
+}

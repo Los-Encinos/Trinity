@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "protocol_version": "0.2.0",
+  "profile": "full",
+  "source_kind": "classical_simulation",
+  "master_seed": 20261110,
+  "budget_s": 86400,
+  "memory_bytes": 17179869184,
+  "phase_budget_s": {
+    "P1": 7200,
+    "P2": 21600,
+    "P3": 7200,
+    "P4": 18000,
+    "P5": 25200
+  },
+  "verification_budget_s": 3600,
+  "audit_budget_s": 3600,
+  "timeout_s": 300,
+  "training_timeout_s": 900,
+  "p1": {
+    "beta_points": 9,
+    "phase_points": 25,
+    "shots": [
+      128,
+      1024,
+      8192
+    ]
+  },
+  "p2": {
+    "datasets": 10,
+    "initializations": 5,
+    "updates": 500
+  },
+  "p3": {
+    "trajectories": 30,
+    "episodes": 256
+  },
+  "p4": {
+    "families": 10,
+    "requests": 20,
+    "max_nodes": 10000
+  },
+  "p5": {
+    "sizes": [
+      7,
+      15,
+      31,
+      63
+    ],
+    "repetitions": 5,
+    "maxiter": 2000
+  }
+}

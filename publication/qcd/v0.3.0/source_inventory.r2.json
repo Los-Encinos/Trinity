@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "edition": "0.3.0-propuesta",
+  "document_date": "2026-11-10",
+  "timezone": "America/Mexico_City",
+  "sources": [
+    {
+      "id": "F",
+      "path": "references/Trinity_QCD_v0.2/Trinity_QCD_Formalizacion_v0.2.md",
+      "sha256": "ecf20385121eaf6612364dd3cca40185446b191bc341eb121a89e7df7cac9c90"
+    },
+    {
+      "id": "N",
+      "path": "references/Trinity_QCD_v0.2/Trinity_QCD_Agenda_Necesidades_Definitorias.md",
+      "sha256": "cfeb2ac791e480d0063a62f765ed2ce58b8e8acaf447d1f2e1c23915af56b26a"
+    },
+    {
+      "id": "A1",
+      "path": "docs/Trinity_QCD_Ampliacion_v0_2_A1_Nubes_Relevancia_Aprendizaje.md",
+      "sha256": "b154f601945dce1158f8992acd88be6c712b076bfd3eb593a1cc7b094710373e"
+    },
+    {
+      "id": "RF",
+      "path": "docs/Trinity_QCD_Reformulacion_Referencias_Relevancia_ND01_ND19_v0_2.md",
+      "sha256": "0103b9ab242377731f878eff293640723b5c36bdcf50f3f0cc7378c24c7a85bf"
+    },
+    {
+      "id": "OLD",
+      "path": "docs/Trinity_QCD_Propuestas_Fundamentadas_ND01_ND19_v0_1.md",
+      "sha256": "e687f6804294362696b58e7d1d86d54573fd4493c87930bafd66048e64da529b"
+    },
+    {
+      "id": "B",
+      "path": "references/Trinity_Comportamiento_v0_1.md",
+      "sha256": "df26faf8041dfb9b33835f34c6432fdd50c9e0ce9b3acf97b5ffd06601529472"
+    },
+    {
+      "id": "ERR",
+      "path": "docs/Trinity_Plan_Resolucion_Discrepancias_v0_1.md",
+      "sha256": "e811effd7cf3757a2d4ce0bed75db5d69c816e57dbb34a891eae70cb50858e3b"
+    },
+    {
+      "id": "R1",
+      "path": "docs/Trinity_Protocolo_Recursividad_R1_v0_1.md",
+      "sha256": "7f02deb02fd8198be1f594b011ea21e9dada1b52a560f7c931d5960b078f0f75"
+    },
+    {
+      "id": "SID",
+      "path": "docs/Trinity_SID_CRC_v0_2.md",
+      "sha256": "67550d8a31f8800348d7feb1e1ac055c11ab9c3994e73942cc025d4b25a85032"
+    },
+    {
+      "id": "CRC",
+      "path": "references/Trinity_Campo_de_Relevancia_Computacional_Propuesta_y_Definiciones_Pendientes_v0.1.md",
+      "sha256": "e6ed9dca464b7f9f42ee17d3c6628762f60f2779fa08fe95bf059763481ce781"
+    },
+    {
+      "id": "TVS",
+      "path": "publication/tvs/IDENTIDAD_EDITORIAL.md",
+      "sha256": "fea0042fdc510dd3cb56d04b48ed8f1c63244978ce5c802f7d9c57832379d76f"
+    },
+    {
+      "id": "ED",
+      "path": "references/SISTEMA_EDITORIAL_OFICIAL.md",
+      "sha256": "b45b91c17199758d34d13e9aa135208b37bbd7d4c8e3fb314b93f7731f7bdf5d"
+    },
+    {
+      "id": "OPS",
+      "path": "docs/Trinity_TVS_Guia_Operacion.md",
+      "sha256": "681d3b5b3543bb3179047dded5ab8e829c7ab5121d9a21871abb4423bae18372"
+    },
+    {
+      "id": "LOGO",
+      "path": "references/Trinity_Negro_sobre_Blanco.png",
+      "sha256": "befff5cd555f90e69b2997c73bbf288e7ee0374bc26118e55faf110163fb1592"
+    },
+    {
+      "id": "TVS-LOGO",
+      "path": "publication/tvs/assets/logo.png",
+      "sha256": "befff5cd555f90e69b2997c73bbf288e7ee0374bc26118e55faf110163fb1592"
+    },
+    {
+      "id": "TVS-THEME",
+      "path": "src/trinity/viz/resources/trinity.mplstyle",
+      "sha256": "98f07acab7310aab2d85c18a3eb537a227d60b9e13222db2280e34e3cfd1f18b"
+    },
+    {
+      "id": "TVS-HTML",
+      "path": "publication/tvs/styles/tvs.scss",
+      "sha256": "a12aa1812a5f452e4e6cbf87f34d9cd579da32290f0752b401d4237ce6153f65"
+    },
+    {
+      "id": "TVS-TYP",
+      "path": "publication/tvs/templates/autoral.typ",
+      "sha256": "0eeab585943402dae0188ed7facd79898c05a26e14729bf7f5650dab756e62fd"
+    },
+    {
+      "id": "LOCK",
+      "path": "uv.lock",
+      "sha256": "8362359094e58bac468248803b4862ecd2ef88a6b16ea823de7055143dbc4fc5"
+    },
+    {
+      "id": "A1-MATH",
+      "path": "artifacts/qcd_clouds_v0_2_a1/math_review.json",
+      "sha256": "8089b9094b24f9d2a91b71a299cf91d7dee4b13a0ba59d425fdab770098fdeb4"
+    },
+    {
+      "id": "A1-PROV",
+      "path": "artifacts/qcd_clouds_v0_2_a1/provenance.json",
+      "sha256": "d923282602e9e368dd2fac9e6f5a71dfe926712844322fc5610aa0a7de9b8c37"
+    },
+    {
+      "id": "TVS-RULES",
+      "path": "publication/tvs/editorial.json",
+      "sha256": "1fdfba528a453da561686f19f72e40bc73ae5a6753e1e8ea8e931f7c762b7b77"
+    },
+    {
+      "id": "TVS-COMPOSITION",
+      "path": "publication/tvs/templates/composition.typ",
+      "sha256": "a3922901162286dadbb79e00cd0a5937bae0cd8add3781bd097d1223ed15d474"
+    },
+    {
+      "id": "TVS-APPLY",
+      "path": "publication/tvs/templates/composition-apply.typ",
+      "sha256": "a85736c2925325bd1cec63b2fff0261c40aa06a961053460181210304c9dc3a8"
+    },
+    {
+      "id": "TVS-EDITORIAL",
+      "path": "src/trinity/viz/editorial.py",
+      "sha256": "d9b13e58554f89f4d3dccb44eb65ccf26cd16fd3e329a19c403182b06ef9ae00"
+    },
+    {
+      "id": "TVS-HEADER",
+      "path": "publication/tvs/templates/composition-header.typ",
+      "sha256": "b8ba7086b6007e9f4c239a3393acc7db41d47e2e788c66ca32a92d4621c31b1e"
+    }
+  ],
+  "editorial_revision": "r2",
+  "previous_inventory_sha256": "a4598a9e273bf37699b32b8daa65eeaf36fa14b916af2e4ad8232be56c35158a"
+}

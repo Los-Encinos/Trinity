@@ -1,0 +1,288 @@
+---
+title: ""
+pagetitle: "Trinity-QCD v0.3.0 | Propuesta formal consolidada"
+bibliography: references.bib
+link-citations: true
+---
+
+```{=typst}
+#cover()
+#show: tvs-compose
+#counter(page).update(1)
+#set page(numbering: "i", footer: context align(right, text(font: "TeX Gyre Heros", size: 8.5pt, counter(page).display("i"))))
+```
+
+```{=html}
+<header class="cover"><img src="assets/logo.png" alt="Trinity" class="logo">
+<p class="classification">PROPUESTA FORMAL CONSOLIDADA</p>
+<div class="tvs-title-group"><h1>Trinity-QCD</h1><p class="subtitle">Referencias operacionales, nubes de relevancia y organización recursiva</p></div>
+<!--TVS-RESEARCHERS-->
+<p><strong>Versión:</strong> 0.3.0 · <strong>Estado:</strong> propuesta para revisión científica</p>
+<p><strong>Revisión editorial:</strong> r3 · cuerpo 11/15 pt</p>
+<p><strong>Fecha de corte:</strong> 10 de noviembre de 2026, America/Mexico_City</p>
+<p>Consolidación documental asistida; la autoría de cada contribución se conserva en sus fuentes. Esta edición no atribuye aprobación a sus autores.</p></header>
+```
+
+# Resumen {.unnumbered}
+
+::: {.tvs-preliminary}
+
+Trinity-QCD propone investigar procesamiento y aprendizaje sobre la organización geométrica recursiva de Trinity. Sus módulos esféricos, mundos interiores e hijas regionales delimitan relaciones admisibles y responsabilidades; las referencias direccionales identifican operaciones registradas y autorizadas. Un campo de relevancia informa la participación de esas operaciones. Una realización cuántica puede preparar alternativas coherentes, aplicar transformaciones controladas y recombinarlas antes de una medición definida. La memoria clásica y el aprendizaje entre episodios modifican parámetros de ejecuciones posteriores.
+
+La presente edición consolida la formalización v0.2.0, la agenda ND-01–ND-19, su reformulación v0.2 y la ampliación A1 [@trinity-f; @trinity-n; @trinity-rf; @trinity-a1]. El paseo cuántico se conserva como realización particular. La coordinación ordinaria por H y las fronteras de los anfitriones siguen siendo restricciones de Trinity, con independencia del backend elegido. Se desarrollan contratos finitos, demostraciones y ejemplos analíticos; se separan sus consecuencias de las hipótesis de aprendizaje, utilidad regional y ventaja cuántica.
+
+:::
+
+## Convenciones y guía de lectura {.unnumbered}
+
+::: {.tvs-preliminary}
+
+**Estado de lectura.** O significa documentado en una fuente Trinity; M, consecuencia matemática bajo supuestos; P, elección propuesta; H, hipótesis empírica. O no implica implementación o validación. Las marcas no reemplazan los estados de la agenda. Todos los ND de esta edición conservan estado PROPUESTA para revisión y validación empírica PENDIENTE. El paquete verifica ejemplos pequeños; no contiene ensayos confirmatorios E-B/E-C/E-D ni mediciones físicas.
+
+**Guía.** Las secciones 2–4 establecen las entidades y sus permisos; 5–8 definen relevancia, ejecución y aprendizaje; 9 delimita recursión y extensiones. Los ejemplos de 10 conectan las capas. Las secciones 11–13 y los anexos permiten reconstruir contratos, decisiones y verificaciones. Las claves F, N, A1, RF, B, ERR, R1, SID y CRC identifican fuentes congeladas en el anexo G.
+
+:::
+
+```{=typst}
+#pagebreak()
+#outline(title: [Índice], depth: 2)
+#pagebreak()
+#outline(target: figure.where(kind: "quarto-float-fig"), title: [Figuras])
+#outline(target: figure.where(kind: "quarto-float-tbl"), title: [Tablas])
+#pagebreak()
+#counter(page).update(1)
+#set page(numbering: "1", footer: context align(right, text(font: "TeX Gyre Heros", size: 8.5pt, counter(page).display("1"))))
+```
+
+# Identidad y alcance de Trinity-QCD {#sec-identidad}
+
+## Problema científico
+
+La pregunta es si una organización geométrica-recursiva de operaciones puede aprender configuraciones de cooperación útiles y verificables, y qué parte de ese comportamiento depende de la geometría, la coordinación, la recursión o la coherencia. El término «neuronal» expresa la hipótesis de módulos acoplados con parámetros aprendibles; no identifica cada esfera con una neurona biológica ni con un cúbit.
+
+## Principios preservados
+
+**O — Identidad arquitectónica.** Las esferas existentes mantienen centros y radios; una hija regional posee identidad y estado propios; genealogía, contención, pertenencia y comunicación son relaciones distintas. La cooperación intramundo se organiza ordinariamente por hijas admisibles y la comunicación entre mundos pasa por sus anfitriones [@trinity-b]. Una ablación plana es un comparador, no una modificación tácita de estas reglas.
+
+## Contribución propuesta y antecedentes
+
+**P — Definición de trabajo.** Trinity-QCD es una arquitectura experimental de referencias operacionales ancladas en una geometría esférica recursiva, con relevancia contextual, cooperación regional y mecanismos de participación sujetos a contratos clásicos o cuánticos explícitos. Su realización inicial usa H clásica, memoria autorizada y ejecuciones cuánticas nuevas por episodio. Los mecanismos de control, interferencia y optimización variacional tienen antecedentes conocidos; la aportación potencial de Trinity reside en reglas concretas de organización y aprendizaje, cuya utilidad debe medirse.
+
+La @fig-arquitectura distingue restricciones estructurales, ventana coherente y realimentación. Los IDs CL-07–CL-09 registran por qué el paseo y su biyección dejan de ser requisitos universales.
+
+![Arquitectura propuesta. Flechas de relación y actualización; ninguna representa una trayectoria cuántica observada. Fuente: contratos de esta edición, F, RF y A1; esquema conceptual.](figures/architecture.svg){#fig-arquitectura width=95% fig-alt="Geometría y H autorizan referencias; relevancia prepara un circuito congelado; medición y evaluación actualizan memoria entre episodios."}
+
+## Límites de interpretación
+
+No se deriva de esta especificación una realización física de las esferas, un mecanismo neurofisiológico o una ventaja computacional. Un estado de simulador no es una lectura gratuita de amplitudes en hardware. La coherencia matemática de un circuito y la resolución analítica de una tarea diseñada no prueban que Trinity sea necesaria para ella. Una ventaja solo podrá atribuirse al componente aislado por controles equivalentes.
+
+# Fundamentos geométricos {#sec-geometria}
+
+## Superficies, bolas y marcos
+
+**Definición GEO-01 [O/P].** Para cada módulo identificado por $i$, sean $c_i\in\mathbb R^3$, $r_i>0$ en una unidad común L y $Q_i\in SO(3)$. Su bola es $B_i=\{z:\|z-c_i\|\le r_i\}$; su superficie es $S_i=\partial B_i$. El dominio direccional local es la esfera unidad $S^2$, con mapa
+
+$$
+\nu_i(u)=c_i+r_iQ_i u,\qquad u\in S^2.
+$$ {#eq-superficie}
+
+La dirección $u$ es adimensional; $\nu_i(u)$ tiene unidades L. Los marcos se transforman mediante $Q_j^TQ_i$ para vectores; las posiciones también requieren traslación. La superficie geométrica no es una esfera de Bloch.
+
+## Semilla e identidades
+
+**O — Errata operativa importada.** La semilla documentada genera 259 instancias y 229 bolas distintas al comparar centro y radio. Se conservan todos los identificadores y linajes, incluso si sus geometrías coinciden. Los centros alcanzan $3r$; la unión de bolas de radio $r$ alcanza $4r$. Una envolvente de $3r$ no contiene la semilla completa [@trinity-err]. El wireframe de este perfil usa $y=c_y+r\cos\vartheta$ y círculos en XZ de radio $r\sin\vartheta$. La intención visual alternativa XY permanece como antecedente sin resolver.
+
+La cota $4r$ pertenece a la semilla completa. Una subinstancia regional puede usar otra envolvente si demuestra su contención. No se trasladan automáticamente al ejemplo A–B–H las cardinalidades de la semilla.
+
+## Intersección y contención
+
+**Proposición GEO-02 [M].** Una bola hija $B_H$ está contenida en todas sus progenitoras (P(H)) si y solo si
+
+$$
+\|c_H-c_i\|+r_H\le r_i\quad (i\in P(H)).
+$$ {#eq-contencion}
+
+**Demostración.** La desigualdad triangular prueba suficiencia. Para necesidad, el punto de la hija más alejado de $c_i$, en la dirección $c_H-c_i$, alcanza distancia $\|c_H-c_i\|+r_H$. Si los centros coinciden, cualquier dirección alcanza $r_H$. La inclusión obliga a la desigualdad. Se trata de contención de bolas completas, no de contacto entre superficies.
+
+Una intersección de progenitoras debe contener una bola de radio positivo para generar H. Las intersecciones por parejas no certifican una región común para tres o más progenitoras.
+
+## Construcción R1
+
+Para dos progenitoras de radio igual $r$, separación $0<d<2r$ y $0<\eta<1$, la construcción importada es
+
+$$
+c_H=(c_A+c_B)/2,\quad \delta=r-d/2,\quad r_H=\eta\delta.
+$$ {#eq-r1}
+
+**Proposición GEO-03 [M].** El margen de la hija en cada progenitora es $(1-\eta)\delta>0$. Por tanto satisface @eq-contencion. La simetría central de la lente coloca su centroide volumétrico en el punto medio. Estas afirmaciones no resuelven el centroide general de radios desiguales ni de grupos mayores [@trinity-r1].
+
+## Degeneraciones y tolerancias
+
+**P — Perfil finito.** Se rechazan coordenadas no finitas, radios no positivos e identificadores duplicados. Tangencias o margen no representable no se reparan aumentando radios. Centros coincidentes conservan identidad; la dirección entre ellos queda indefinida hasta declarar un ancla semántica. Las pruebas geométricas normalizan longitudes por $r$ y heredan la tolerancia $10^{-12}$ del perfil R1. Esa tolerancia no es la de un circuito ni una garantía de hardware.
+
+# Organización recursiva {#sec-organizacion}
+
+## Módulos y mundos
+
+**Definición ORG-01 [O/P].** Un módulo es una identidad computacional vinculada a una bola, con estado, capacidades, mundo de pertenencia y responsable inmediato. Puede participar en un mundo y albergar un mundo interior. Cada mundo registra explícitamente sus miembros y su anfitrión; pertenencia no se deduce de inclusión geométrica. La envolvente suprema constituye la raíz de responsabilidad y presenta la salida consolidada [@trinity-b].
+
+## Tier y generación
+
+El Tier mide profundidad contextual: la raíz tiene Tier 0 y los miembros de su mundo Tier 1. Si un módulo abre un mundo, los miembros de este tienen Tier siguiente. La generación regional puede usar $g(H)=1+\max_{i\in P(H)}g(i)$. Esta convención organiza genealogía y no crea por sí sola otro Tier. Una H de A y B pertenece a su mismo mundo y Tier aunque esté contenida en ambas.
+
+## Genealogía y pertenencia
+
+El registro distingue relaciones tipadas: progenitura, contención certificada, pertenencia a mundo, anfitrión, suscripción activa y referencia operacional. Una suspensión de comunicación no elimina una progenitora histórica. Una coincidencia de coordenadas no fusiona identidades ni transfiere permisos. Los cambios de catálogo y participación se versionan; las relaciones estructurales no se reescriben para acomodar una recompensa.
+
+## Hija regional H
+
+**P — Servicio inicial.** H valida la cooperación autorizada, reúne contexto, acuerda versiones y firmas, conserva memoria acotada y agrega resultados de episodios completos. Recibe solicitudes clásicas antes de la preparación y resultados después de la medición. Su estado no contiene una «rama realizada» de SELECT. Si una operación necesita registros cuánticos propios de H, estos se añaden con firma, entorno y coste explícitos; no se asigna un cúbit a H por su mera existencia.
+
+## Anfitriones, encapsulamiento y responsabilidad
+
+Las peticiones al interior de A atraviesan la interfaz de A. H no recibe acceso automático a esos datos por estar dentro de su bola. Un resultado que cruza un anfitrión es un valor clásico autorizado o una subrutina coherente con contrato; las dos formas tienen distinta semántica. La responsabilidad inmediata permite auditar la ruta sin exigir que la raíz conozca todas las operaciones profundas.
+
+## Activación y retiro
+
+**P.** Activar nuevas hijas o mundos requiere admisibilidad, necesidad y presupuesto. Una relevancia elevada no basta para crear geometría. El retiro de A desactiva sus suscripciones y referencias según ámbito; conserva la genealogía y los datos de B cuya retención siga autorizada. Reinicios y expiraciones generan revisiones nuevas antes del próximo episodio. Una ejecución congelada no se modifica retrospectivamente.
+
+# Referencias operacionales y comunicación {#sec-referencias}
+
+## Dirección, punto y región
+
+Se emplea inicialmente la partición $\Omega_{i,0}=\{u:u_x\ge0\}$, $\Omega_{i,1}=\{u:u_x<0\}$. Cubre $S^2$, sus celdas son disjuntas y la frontera pertenece a la primera; ambas tienen área angular $2\pi$. La dirección hacia H es $Q_A^T(c_H-c_A)/\|c_H-c_A\|$, cuando existe. Es anclaje regional; no afirma que su extremo superficial pertenezca a B ni que un dato recorra ese segmento.
+
+## Referencias tipadas
+
+**Definición REF-01 [P].** Una referencia $a$ identifica una operación registrada, anclada en una región y justificada por una relación admisible. Su contrato contiene ID, módulo/región de origen, propietario, operación/versión, firmas, registros objetivo, testigo geométrico, mediador, ruta entre mundos, predicado de elegibilidad, capacidad de control, convención de fase, workspace, inversa disponible y coste.
+
+El constructor valida primero el snapshot estructural y obtiene las relaciones admisibles. Después resuelve el mediador o los anfitriones, selecciona operaciones compatibles, establece su anclaje y comprueba la elegibilidad. La geometría no elige si la operación es $X$, una suma o una validación. Varias referencias pueden compartir región y distinguirse por ID. El catálogo vacío produce abstención; no se añade una operación para completar una figura.
+
+Una referencia puede declarar un anclaje de llegada en el marco del propietario, con dirección o región y su significado. En el perfil de servicio se admite valor nulo cuando no existe desplazamiento geométrico. El backend de paseo sí debe especificar dirección/celda y puerto de llegada: el destino direccional de F D2 se conserva donde tiene función operacional. Ninguna de estas opciones implica por sí sola transporte físico.
+
+## Propietarios, firmas y versiones
+
+Una operación pertenece a quien ofrece su servicio; H organiza participación sin apropiarse de datos privados. Una firma declara espacio de entrada/salida, registros y efectos. Operaciones de tamaños distintos necesitan adaptaciones isométricas y entorno explícito antes de participar coherentemente. Las fases de implementación se fijan: $U$ y $e^{i\chi}U$ representan el mismo canal aislado, pero distintas alternativas bajo control. El acceso controlado a una caja negra desconocida no se presupone [@araujo2014].
+
+## Mediación intramundo
+
+Para cooperación ordinaria A–B, H valida solicitudes, permisos, versiones y plan. El backend lógico inicial puede ser común a ambos propietarios; esto no demuestra distribución física. La referencia de A a una operación de B y el eventual transporte de un registro son objetos distintos. Los mensajes clásicos de coordinación no anuncian qué alternativa coherente ocurrió.
+
+## Fronteras entre mundos
+
+La ruta de una referencia remota enumera anfitriones inmediatos. La autorización se compone por cada frontera y no se obtiene del mayor valor de relevancia. Un mundo interior solo publica el resultado permitido por su interfaz. Las operaciones abiertas se describen como instrumentos; no se retorna una supuesta subrutina pura después de medir y ocultar su entorno.
+
+## Elegibilidad, revocación y fallos
+
+Sea $e_a\in\{0,1\}$ la máscara derivada de SID, permisos, firmas y ruta válida. Se congela con el episodio. La puntuación o recompensa no convierte $e_a=0$ en 1. Revocación, firma inválida, versión incompatible, falta de control coherente o dato vencido impiden preparar ese plan. Una revocación durante una ejecución se registra como incidencia y se aplica al siguiente plan o invalida el resultado conforme al contrato; no borra amplitudes del estado.
+
+# Nubes de relevancia {#sec-nubes}
+
+## Campo y medida
+
+**Definición REL-01 [P].** Para contexto clásico autorizado $z$, entrada $x$ y parámetros $\theta$, $R_i(u;z,x,\theta)\ge0$ es intensidad de relevancia. No es una amplitud ni satisface por definición una ley de Born. Se adopta medida angular $d\Omega$; si se elige área física, debe incluirse $r_i^2d\Omega$ y declararse el cambio de unidades.
+
+## Masas y agregación
+
+$$
+m_{ik}=\int_{\Omega_{ik}} R_i(u)\,d\Omega,\qquad A_i=\sum_km_{ik}.
+$$ {#eq-masas}
+
+Una masa discretizada se usa directamente. Una densidad media se multiplica por área una sola vez. Normalizar una política pierde escala absoluta: campos proporcionales pueden dar la misma participación y distinta carga. Por ello $A_i$ se conserva como dato separado. El CRC proporciona observaciones clásicas versionadas; su conservación espacial por lote no implica constancia temporal ante tareas nuevas o terminadas [@trinity-crc; @trinity-sid].
+
+**Proposición REL-02 [M].** Si $m=Kq$, $K_{ij}\ge0$, $q_j\ge0$ y $\sum_iK_{ij}=1$, entonces $\sum_im_i=\sum_jq_j$. Basta intercambiar sumas. No se deduce que una softmax conserve esa masa ni que el campo implementado aprenda por recompensa.
+
+## Reparto entre referencias y alias
+
+Si una región ofrece varias referencias, un reparto $b_{a|ik}\ge0$, $\sum_ab_{a|ik}=1$, produce $w_a=m_{ik}b_{a|ik}\$. Se usa $b$ para el reparto y $w$ para la masa de cada referencia; A1 reserva $s$ para logits. Un alias divide la masa original y no la duplica. Esta conservación clásica no basta para conservar un circuito coherente: también deben transportarse fases y lectura (§9.6).
+
+## Políticas C0–C3
+
+Para $E=\{a:e_a=1\}$ no vacío, las políticas candidatas de la @tbl-politicas son alternativas experimentales. No se declara un ganador.
+
+| Perfil | Política base $p_a$, $a\in E$ | Interpretación |
+|---|---|---|
+| C0 | $w_a/\sum_{j\in E}w_j$ | Normalización de masa elegible. |
+| C1 | $\exp(s_a/\tau)/\sum_{j\in E}\exp(s_j/\tau)$ | Preferencia contextual aprendida. |
+| C2 | $\mu_a\exp(s_a/\tau)/\sum_{j\in E}\mu_j\exp(s_j/\tau)$ | Prior con corrección aprendida. |
+| C3 | $1/\lvert E\rvert$, o prior fijo declarado | Control de reponderación. |
+
+: Políticas propuestas; $w,\mu\ge0$, $s\in\mathbb R$, $\tau>0$. Fuente: RF §3 y A1 §3; configuraciones de investigación. {#tbl-politicas}
+
+## Logits, temperatura y soporte
+
+Se evalúa softmax con log-sum-exp después de aplicar la máscara. En C0, masa elegible cero usa uniforme elegible como respaldo explícitamente registrado; en C2, prior total cero usa el mismo respaldo. Es una elección P de este perfil de conformidad, no una resolución empírica. Si $E=\varnothing$, se devuelve abstención sin preparar estado. NaN, Inf y masas negativas son errores, no respaldos.
+
+Se permite $\pi_a=(1-\varepsilon)p_a+\varepsilon\bar\mu_a$, $0\le\varepsilon<1$, con prior elegible normalizado. El suelo uniforme asegura $\pi_a\ge\varepsilon/|E|$, pero no probabilidad positiva de toda respuesta: la interferencia puede anularla. Temperatura no tiene aquí significado termodinámico. La relevancia no se interpreta como probabilidad calibrada de acierto.
+
+## Gradientes espaciales y paramétricos
+
+Para un campo suave, $\nabla_{S^2}R=(I-uu^T)\nabla\widetilde R$, con extensión diferenciable $\widetilde R$. Es tangente y describe variación direccional. Un campo por celdas usa diferencias discretas declaradas. $\nabla_\theta J$ pertenece a otro espacio y modifica un modelo entre episodios; no es una fuerza sobre la esfera. La nube persistente es la función aprendida y su estado, no un vector que deba ser igual en todos los contextos.
+
+# Estados y mecanismos de participación {#sec-estados}
+
+## Estado clásico persistente
+
+**Definición EST-01 [P].** Al inicio del episodio $\ell$, $Z_\ell=(\theta_\ell,h_{H,\ell},\mathcal R_\ell,v_\ell,\mathcal C_\ell)$ reúne parámetros, memoria autorizada, vista de relevancia, versiones y caché de planes clásicos. La geometría y el catálogo tienen hashes propios. No se almacena una copia de un estado cuántico desconocido ni datos privados obtenidos por mera contención.
+
+## Registros cuánticos
+
+Para $M=|E|>0$ alternativas compatibles se define
+
+$$
+\mathcal H=\mathcal H_{C}\otimes\mathcal H_{D}\otimes\mathcal H_{W},
+\quad \dim\mathcal H_C=M,\quad \rho\succeq0,\quad\operatorname{Tr}\rho=1.
+$$ {#eq-hilbert}
+
+C identifica alternativas, D datos y W trabajo/entorno declarado. No hay un cúbit obligatorio por esfera. El control reducido puede estar mixto. La dimensión lógica es $M d_D d_W$; la codificación binaria requiere $\lceil\log_2(M d_D d_W)\rceil$ bits de capacidad, sin incluir el coste de síntesis. El subespacio válido y su relleno se especifican por separado.
+
+Una implementación puede incrustar ese control activo en un catálogo fijo de mayor dimensión. Debe declarar el embedding y el recombinador sobre todo el catálogo. El perfil A1 conserva tres etiquetas de control incluso cuando una máscara asigna peso cero a alguna: mantiene Fourier de orden tres y sus tres puertos de salida. Compactar a dos o una etiqueta define otro circuito y exige recalcular lectura y cotas; no hereda automáticamente la probabilidad 1/3. Una etiqueta de salida no afirma que se ejecutó su referencia.
+
+## Preparación
+
+Con entrada clásica reproducible, o copias nuevas explícitamente disponibles, una preparación candidata es
+
+$$
+P|0\rangle=|a\rangle=\sum_{a\in E}\sqrt{\pi_a}|a\rangle,
+\qquad D_\varphi=\sum_ae^{i\varphi_a}|a\rangle\langle a|.
+$$ {#eq-prepare}
+
+La conversión por raíces es P: garantiza la distribución $\pi$ si se mide C en ese momento. No establece que relevancia y amplitud sean conceptos equivalentes. Los datos se preparan en $\sigma_D(x)$; una entrada desconocida no es repetible gratuitamente. La estrategia de codificación limita la familia expresiva y debe contrastarse [@schuld2021].
+
+## SELECT y recombinación
+
+Sean $U_a$ unitarias conocidas de firma común, con control disponible y fases fijadas. Para recombinador unitario B se propone
+
+$$
+W=(B^\dagger\otimes I)\,\mathrm{SELECT}\,(D_\varphi P\otimes I),
+\qquad\mathrm{SELECT}=\sum_a|a\rangle\langle a|\otimes U_a.
+$$ {#eq-select}
+
+**Proposición DIN-01 [M].** SELECT y W son unitarios. En efecto, la ortogonalidad de proyectores da SELECT$^{\dagger}\$SELECT$=\sum_a|a\rangle\langle a|\otimes U_a^\dagger U_a=I$; W es producto de unitarias. Extender cada factor por identidad al relleno mantiene el subespacio válido. La demostración no exige referencias semánticas inversas.
+
+## Mediciones e instrumentos
+
+Una POVM es una familia $E_y\succeq0$, $\sum_yE_y=I$; $p(y)=\operatorname{Tr}(E_y\rho_{\mathrm{out}})$. Un instrumento $\mathcal I_y$ describe además el estado posterior, con $\sum_y\mathcal I_y$ CPTP. Medir C=b induce
+
+$$
+K_b=\sum_a B_{ab}^*\sqrt{\pi_a}e^{i\varphi_a}U_a,
+\quad p(b)=\operatorname{Tr}(K_b\sigma_DK_b^\dagger).
+$$ {#eq-kraus}
+
+**Proposición DIN-02 [M].** $\sum_bK_b^\dagger K_b=I_D$. Al sumar b, $\sum_bB_{ab}B_{sb}^*=\delta_{as}$; sobreviven $\sum_a\pi_aU_a^\dagger U_a=I$. Cada rama es una operación del instrumento; su normalización condicionada no es una evolución unitaria determinista.
+
+## Selección y mezcla
+
+La selección clásica muestrea una alternativa y observa su ID. La mezcla de canales produce $\mathcal E(\sigma)=\sum_a\pi_aU_a\sigma U_a^\dagger$. Ambas son controles útiles. Una API clásica irreversible pertenece a la coordinación entre ejecuciones o necesita una realización reversible con basura y coste para entrar en SELECT. Para canales abiertos, la descripción CPTP aislada no determina su control coherente: se fija realización y entorno [@abbott2020].
+
+## LCU heraldada y generadores conjuntos
+
+Si B=P, la rama b=0 es $K_0=\sum_a\pi_ae^{i\varphi_a}U_a$, con coeficientes $\pi$, no $\sqrt\pi$. Para una suma deseada $A=\sum_ac_aU_a$, tomar $\pi_a=|c_a|/L$, $L=\sum_a|c_a|$, produce A/L en esa rama y éxito $\|A\psi\|^2/L^2$ [@childs2012]. Se registran éxito y fallos. Otra familia es $\exp[-it\sum_a\lambda_aH_a]$, con generadores hermíticos, unidades compatibles y síntesis declarada. No equivale a una suma de unitarias.
+
+## Paseo como realización particular
+
+El modelo histórico conserva $\mathcal H_R=\operatorname{span}\{|i,k\rangle\}$ y $U_t=S_GC_t$. Si el desplazamiento es una permutación total biyectiva de configuraciones válidas y cada moneda es unitaria, U es unitario. Puertos sin salida necesitan espera, reflexión o ampliación admitida; no enlaces inventados. Su dimensión $q d_D\sum_iK_i$ y sus ocupaciones solo describen este backend. Los paseos tienen antecedentes propios [@portugal2016; @dernbach2019]; no agotan las referencias operacionales de Trinity.
+
+{{< include sections-07-13.qmd >}}
+
+{{< include annexes.qmd >}}

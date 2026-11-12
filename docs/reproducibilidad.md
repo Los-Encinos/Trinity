@@ -12,6 +12,11 @@ corrida; la implementación por sí sola no acredita ventaja ni cierre científi
 
 ## Alcance de la entrega
 
+Nota de actualización: los párrafos iniciales describen la entrega original.
+Las ejecuciones posteriores, incluida [QCD](../experiments/qcd/README.md), mantienen
+sus propios manifiestos, datos y estados. Las afirmaciones históricas de ausencia
+de experimentos no describen globalmente el repositorio actual.
+
 Se dispone de infraestructura y un núcleo de evaluación de dos y tres cúbits.
 Las pruebas deterministas verifican conformidad con fórmulas y convenciones
 declaradas en `diseno_fisico.md`. No constituyen evidencia experimental de los

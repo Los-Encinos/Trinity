@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Trinity QCD finite EpisodePlan v0.3.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "episode_id",
+    "catalog_version",
+    "parameter_version",
+    "geometry_id",
+    "beta",
+    "weights",
+    "phases",
+    "eligible",
+    "data_state",
+    "basis",
+    "measurement",
+    "source_kind",
+    "shots"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "episode_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "catalog_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "parameter_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "geometry_id": {
+      "const": "ABH-R1-eta0.5"
+    },
+    "beta": {
+      "type": "number",
+      "minimum": 0.2617993877991494,
+      "maximum": 1.3089969389957472
+    },
+    "weights": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      }
+    },
+    "phases": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number"
+      }
+    },
+    "eligible": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "boolean"
+      }
+    },
+    "data_state": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 2,
+        "items": {
+          "type": "number"
+        }
+      }
+    },
+    "basis": {
+      "const": "b=2*c+d; c=0,1,2; padding c=3"
+    },
+    "measurement": {
+      "const": "C=0; all outcomes retained"
+    },
+    "source_kind": {
+      "const": "exact_simulation"
+    },
+    "shots": {
+      "type": "null"
+    }
+  }
+}

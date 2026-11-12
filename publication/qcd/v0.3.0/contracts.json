@@ -1,0 +1,201 @@
+[
+  {
+    "name": "CloudState",
+    "inputs": [
+      "theta",
+      "context",
+      "h",
+      "versions"
+    ],
+    "outputs": [
+      "masses_or_logits",
+      "phases"
+    ],
+    "invariants": [
+      "finite values",
+      "units declared",
+      "no amplitude inspection"
+    ],
+    "errors": [
+      "NONFINITE",
+      "PRIVATE_CONTEXT"
+    ],
+    "status": "PROPUESTA",
+    "implementation_scope": "specification; only finite contract cases exercised by verify.py"
+  },
+  {
+    "name": "EligibilitySnapshot",
+    "inputs": [
+      "sid",
+      "permissions",
+      "catalog",
+      "world_route"
+    ],
+    "outputs": [
+      "eligible_reference_ids",
+      "version"
+    ],
+    "invariants": [
+      "not changed by reward",
+      "frozen per episode"
+    ],
+    "errors": [
+      "UNAUTHORIZED",
+      "EXPIRED",
+      "EMPTY_SUPPORT"
+    ],
+    "status": "PROPUESTA",
+    "implementation_scope": "specification; only finite contract cases exercised by verify.py"
+  },
+  {
+    "name": "ParticipationDistribution",
+    "inputs": [
+      "profile",
+      "eligible",
+      "tau",
+      "epsilon",
+      "prior"
+    ],
+    "outputs": [
+      "weights",
+      "fallback"
+    ],
+    "invariants": [
+      "nonnegative",
+      "normalized",
+      "zero outside support"
+    ],
+    "errors": [
+      "NEGATIVE_MASS",
+      "NONFINITE",
+      "INVALID_PRIOR"
+    ],
+    "status": "PROPUESTA",
+    "implementation_scope": "specification; only finite contract cases exercised by verify.py"
+  },
+  {
+    "name": "EpisodePlan",
+    "inputs": [
+      "geometry_hash",
+      "catalog_version",
+      "parameter_version",
+      "operations",
+      "weights",
+      "phases",
+      "preparation",
+      "POVM"
+    ],
+    "outputs": [
+      "frozen_plan"
+    ],
+    "invariants": [
+      "compatible signatures",
+      "known control",
+      "phase fixed",
+      "valid workspace"
+    ],
+    "errors": [
+      "STALE_VERSION",
+      "SIGNATURE",
+      "UNKNOWN_CONTROL"
+    ],
+    "status": "PROPUESTA",
+    "implementation_scope": "specification; only finite contract cases exercised by verify.py"
+  },
+  {
+    "name": "EpisodeOutcome",
+    "inputs": [
+      "episode_id",
+      "plan_hash",
+      "source_kind",
+      "probabilities_or_counts",
+      "costs"
+    ],
+    "outputs": [
+      "result_batch"
+    ],
+    "invariants": [
+      "all attempts",
+      "shots null for exact evaluation",
+      "no fabricated times"
+    ],
+    "errors": [
+      "MISSING_DENOMINATOR",
+      "NONNORMALIZED"
+    ],
+    "status": "PROPUESTA",
+    "implementation_scope": "specification; only finite contract cases exercised by verify.py"
+  },
+  {
+    "name": "RewardBatch",
+    "inputs": [
+      "outcomes",
+      "evaluator_version",
+      "allowed_context"
+    ],
+    "outputs": [
+      "episode_rewards"
+    ],
+    "invariants": [
+      "credit to whole circuit",
+      "evaluator independent"
+    ],
+    "errors": [
+      "BRANCH_CREDIT",
+      "TEST_LEAK"
+    ],
+    "status": "PROPUESTA",
+    "implementation_scope": "specification; only finite contract cases exercised by verify.py"
+  },
+  {
+    "name": "RegionalMemory",
+    "inputs": [
+      "messages",
+      "outcomes",
+      "scope",
+      "ttl",
+      "maximum_size"
+    ],
+    "outputs": [
+      "new_h",
+      "new_revision"
+    ],
+    "invariants": [
+      "bounded",
+      "idempotent",
+      "authorized",
+      "selective withdrawal"
+    ],
+    "errors": [
+      "EVENT_COLLISION",
+      "EXPIRED",
+      "UNAUTHORIZED"
+    ],
+    "status": "PROPUESTA",
+    "implementation_scope": "specification; only finite contract cases exercised by verify.py"
+  },
+  {
+    "name": "ParameterUpdate",
+    "inputs": [
+      "base_version",
+      "gradient",
+      "optimizer",
+      "batch_id"
+    ],
+    "outputs": [
+      "new_theta",
+      "new_version"
+    ],
+    "invariants": [
+      "correct chain",
+      "synchronous",
+      "idempotent"
+    ],
+    "errors": [
+      "STALE_GRADIENT",
+      "DUPLICATE_CONFLICT"
+    ],
+    "status": "PROPUESTA",
+    "implementation_scope": "specification; only finite contract cases exercised by verify.py"
+  }
+]

@@ -1,0 +1,137 @@
+[
+  {
+    "id": "GEO-01",
+    "type": "Definición",
+    "sources": "F:D1; B:§2",
+    "decision": "ND-01",
+    "claim": "CL-01",
+    "epistemic": "O/P",
+    "approval": "PENDIENTE"
+  },
+  {
+    "id": "GEO-02",
+    "type": "Proposición",
+    "sources": "B:§2.3; R1:§1",
+    "decision": "ND-01",
+    "claim": "CL-01",
+    "epistemic": "M",
+    "approval": "PENDIENTE"
+  },
+  {
+    "id": "GEO-03",
+    "type": "Proposición",
+    "sources": "R1:§1; RF:ND-01",
+    "decision": "ND-01",
+    "claim": "CL-05",
+    "epistemic": "M",
+    "approval": "PENDIENTE"
+  },
+  {
+    "id": "ORG-01",
+    "type": "Definición",
+    "sources": "B:§§3–4; RF:ND-04",
+    "decision": "ND-04",
+    "claim": "CL-06",
+    "epistemic": "O/P",
+    "approval": "PENDIENTE"
+  },
+  {
+    "id": "REF-01",
+    "type": "Definición",
+    "sources": "RF:§3.2; A1:§8",
+    "decision": "ND-03",
+    "claim": "CL-08",
+    "epistemic": "O/P",
+    "approval": "PENDIENTE"
+  },
+  {
+    "id": "REL-01",
+    "type": "Definición",
+    "sources": "RF:§3.1; A1:§3.1",
+    "decision": "ND-02",
+    "claim": "CL-10",
+    "epistemic": "O/P",
+    "approval": "PENDIENTE"
+  },
+  {
+    "id": "REL-02",
+    "type": "Proposición",
+    "sources": "SID:CRC; A1:§3.4",
+    "decision": "ND-02",
+    "claim": "CL-11",
+    "epistemic": "M",
+    "approval": "PENDIENTE"
+  },
+  {
+    "id": "EST-01",
+    "type": "Definición",
+    "sources": "A1:§2.1",
+    "decision": "ND-08",
+    "claim": "CL-12",
+    "epistemic": "O/P",
+    "approval": "PENDIENTE"
+  },
+  {
+    "id": "DIN-01",
+    "type": "Proposición",
+    "sources": "RF:§3.4; A1:§4.1",
+    "decision": "ND-06",
+    "claim": "CL-13",
+    "epistemic": "M",
+    "approval": "PENDIENTE"
+  },
+  {
+    "id": "DIN-02",
+    "type": "Proposición",
+    "sources": "RF:§3.4; F:§3.3",
+    "decision": "ND-07",
+    "claim": "CL-13",
+    "epistemic": "M",
+    "approval": "PENDIENTE"
+  },
+  {
+    "id": "INT-01",
+    "type": "Proposición",
+    "sources": "A1:§4.2",
+    "decision": "ND-09",
+    "claim": "CL-16",
+    "epistemic": "M",
+    "approval": "PENDIENTE"
+  },
+  {
+    "id": "INT-02",
+    "type": "Proposición",
+    "sources": "F:§5.1; RF:ND-09",
+    "decision": "ND-09",
+    "claim": "CL-15",
+    "epistemic": "M",
+    "approval": "PENDIENTE"
+  },
+  {
+    "id": "INT-03",
+    "type": "Proposición",
+    "sources": "RF:§3.4; A1:§4.1",
+    "decision": "ND-09",
+    "claim": "CL-14",
+    "epistemic": "M",
+    "approval": "PENDIENTE"
+  },
+  {
+    "id": "APR-01",
+    "type": "Proposición",
+    "sources": "A1:§4.3",
+    "decision": "ND-14",
+    "claim": "CL-17",
+    "epistemic": "M",
+    "approval": "PENDIENTE"
+  },
+  {
+    "id": "EJ-01",
+    "type": "Proposición",
+    "sources": "A1:§6.2",
+    "decision": "ND-09",
+    "claim": "CL-18",
+    "epistemic": "M",
+    "approval": "PENDIENTE"
+  }
+]

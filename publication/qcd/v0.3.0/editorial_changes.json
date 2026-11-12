@@ -1,0 +1,56 @@
+[
+  {
+    "id": "TVS",
+    "previous": "fea0042fdc510dd3cb56d04b48ed8f1c63244978ce5c802f7d9c57832379d76f",
+    "current": "5a7ec5a18f92ebb3eab1c4c5d2c4581838d9246e97747ca54167affddddd309c",
+    "reason": "Revisión editorial r3 autorizada; composición y atribuciones"
+  },
+  {
+    "id": "ED",
+    "previous": "b45b91c17199758d34d13e9aa135208b37bbd7d4c8e3fb314b93f7731f7bdf5d",
+    "current": "c92fdc185ca7fc14c78debdf8ff02b6fd8f0bc1784dad7e15b19ca1cf2e97ae6",
+    "reason": "Revisión editorial r3 autorizada; composición y atribuciones"
+  },
+  {
+    "id": "OPS",
+    "previous": "681d3b5b3543bb3179047dded5ab8e829c7ab5121d9a21871abb4423bae18372",
+    "current": "436e0131f1c36b1a4ad6472a41a7b428837514166344e929d8a5bd9fb23a996a",
+    "reason": "Revisión editorial r3 autorizada; composición y atribuciones"
+  },
+  {
+    "id": "TVS-TYP",
+    "previous": "0eeab585943402dae0188ed7facd79898c05a26e14729bf7f5650dab756e62fd",
+    "current": "3e26b9f418083ea9f740ba2c99b4f9e71f16c8320b7b4366120e517b1c2ddd48",
+    "reason": "Revisión editorial r3 autorizada; composición y atribuciones"
+  },
+  {
+    "id": "TVS-RULES",
+    "previous": "1fdfba528a453da561686f19f72e40bc73ae5a6753e1e8ea8e931f7c762b7b77",
+    "current": "11bb29389704f6765ec36e3f927abd4a8b21fc73fa366ce41eaf46b80dd2dfea",
+    "reason": "Revisión editorial r3 autorizada; composición y atribuciones"
+  },
+  {
+    "id": "TVS-COMPOSITION",
+    "previous": "a3922901162286dadbb79e00cd0a5937bae0cd8add3781bd097d1223ed15d474",
+    "current": "0f0ffdab2c8ab2523cb0126bdb557f52f5f43de5f9be3a60fa340d5cdcee2d55",
+    "reason": "Revisión editorial r3 autorizada; composición y atribuciones"
+  },
+  {
+    "id": "TVS-EDITORIAL",
+    "previous": "d9b13e58554f89f4d3dccb44eb65ccf26cd16fd3e329a19c403182b06ef9ae00",
+    "current": "5e09d182ce8263b45028059ea7f08c2da7d29b8111195ead3078f8ccd2492543",
+    "reason": "Revisión editorial r3 autorizada; composición y atribuciones"
+  },
+  {
+    "id": "TVS-HEADER",
+    "previous": "b8ba7086b6007e9f4c239a3393acc7db41d47e2e788c66ca32a92d4621c31b1e",
+    "current": "2a16d18ff64af0fd66268cd47d675e3e189ed9b793d8686b8076e09ad407f224",
+    "reason": "Revisión editorial r3 autorizada; composición y atribuciones"
+  },
+  {
+    "id": "TVS-FILTER",
+    "previous": null,
+    "current": "a3ab3abd78b73dc90e66255d8637f0df860e80ea64eceb574522b25b56e8bd23",
+    "reason": "Revisión editorial r3 autorizada; composición y atribuciones"
+  }
+]

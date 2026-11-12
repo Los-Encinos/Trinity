@@ -1,0 +1,282 @@
+[
+  {
+    "id": "CL-01",
+    "sources": "F:D1;B:§2;ERR:Resoluciones",
+    "claim": "Bola, superficie y marco son objetos distintos.",
+    "epistemic": "O",
+    "decision": "preservar",
+    "reason": "Geometría no es estado cuántico.",
+    "destination": "sec-geometria",
+    "test": "Contención y rotación"
+  },
+  {
+    "id": "CL-02",
+    "sources": "ERR:DOC-SEED-COUNT",
+    "claim": "259 instancias, 229 bolas distintas; no fusionar identidades.",
+    "epistemic": "O",
+    "decision": "precisar",
+    "reason": "Errata operativa versionada.",
+    "destination": "sec-geometria",
+    "test": "Auditoría independiente de semilla"
+  },
+  {
+    "id": "CL-03",
+    "sources": "ERR:DOC-ENVELOPE",
+    "claim": "La semilla completa requiere cota 4r.",
+    "epistemic": "M",
+    "decision": "precisar",
+    "reason": "Máximo centro más radio.",
+    "destination": "sec-geometria",
+    "test": "Desigualdad triangular"
+  },
+  {
+    "id": "CL-04",
+    "sources": "ERR:DOC-PARALLELS",
+    "claim": "Paralelos de y constante en XZ para este perfil.",
+    "epistemic": "O",
+    "decision": "preservar",
+    "reason": "Intención visual original queda abierta.",
+    "destination": "sec-geometria",
+    "test": "Ecuación paramétrica"
+  },
+  {
+    "id": "CL-05",
+    "sources": "B:§4;R1:§1",
+    "claim": "H regional comparte mundo y Tier, no generación.",
+    "epistemic": "O",
+    "decision": "preservar",
+    "reason": "Contención no es pertenencia.",
+    "destination": "sec-organizacion",
+    "test": "Ejemplo A/B/H"
+  },
+  {
+    "id": "CL-06",
+    "sources": "B:§§6–8;RF:ND-04",
+    "claim": "H tiene identidad, estado y servicio de coordinación.",
+    "epistemic": "O",
+    "decision": "restaurar",
+    "reason": "Evitar hija decorativa.",
+    "destination": "sec-organizacion",
+    "test": "Retiro y permiso"
+  },
+  {
+    "id": "CL-07",
+    "sources": "F:§§3,6;RF:§1",
+    "claim": "El paseo no es núcleo universal.",
+    "epistemic": "P",
+    "decision": "reformular",
+    "reason": "Decisión del plan aceptado y RF.",
+    "destination": "sec-estados",
+    "test": "Caso particular unitario"
+  },
+  {
+    "id": "CL-08",
+    "sources": "N:ND-03;RF:§3.2",
+    "claim": "La referencia usa geometría y catálogo, no geometría sola.",
+    "epistemic": "P",
+    "decision": "reformular",
+    "reason": "La relación no determina una puerta.",
+    "destination": "sec-referencias",
+    "test": "Firma y testigo"
+  },
+  {
+    "id": "CL-09",
+    "sources": "F:§3.5;RF:ND-06",
+    "claim": "No exigir biyección de referencias semánticas.",
+    "epistemic": "M",
+    "decision": "delimitar",
+    "reason": "La unitariedad corresponde al operador.",
+    "destination": "sec-estados",
+    "test": "SELECT por bloques"
+  },
+  {
+    "id": "CL-10",
+    "sources": "RF:§3.1;A1:§3",
+    "claim": "R,m,w,s,π,α y p(y) tienen tipos diferentes.",
+    "epistemic": "P",
+    "decision": "unificar",
+    "reason": "A1 reserva s a logits.",
+    "destination": "sec-nubes",
+    "test": "Dominios y normalización"
+  },
+  {
+    "id": "CL-11",
+    "sources": "SID:CRC;A1:§3.4",
+    "claim": "CRC conserva masa por lote, no inmutabilidad temporal.",
+    "epistemic": "M",
+    "decision": "precisar",
+    "reason": "Softmax no conserva escala absoluta.",
+    "destination": "sec-nubes",
+    "test": "Columnas de responsabilidades"
+  },
+  {
+    "id": "CL-12",
+    "sources": "F:D3;A1:§2",
+    "claim": "Recompensa posterior actualiza otro episodio.",
+    "epistemic": "O",
+    "decision": "preservar",
+    "reason": "Linealidad y dos relojes.",
+    "destination": "sec-aprendizaje",
+    "test": "Congelación del plan"
+  },
+  {
+    "id": "CL-13",
+    "sources": "RF:§3.4;A1:§4.1",
+    "claim": "SELECT y circuito completo son unitarios con firmas compatibles.",
+    "epistemic": "M",
+    "decision": "demostrar",
+    "reason": "Bloques unitarios conocidos.",
+    "destination": "sec-estados",
+    "test": "W†W=I"
+  },
+  {
+    "id": "CL-14",
+    "sources": "RF:§3.4;A1:§4.1",
+    "claim": "Descartar C elimina dependencia de fases de control en D.",
+    "epistemic": "M",
+    "decision": "demostrar",
+    "reason": "Traza parcial e invariancia local.",
+    "destination": "sec-interferencia",
+    "test": "Densidad mixta vs mezcla"
+  },
+  {
+    "id": "CL-15",
+    "sources": "F:§5.1;RF:ND-09",
+    "claim": "P(D)=[1+Re(e^{iφ}η)]/2 con η=<hB|hC>.",
+    "epistemic": "M",
+    "decision": "demostrar",
+    "reason": "Conservar convención compleja correcta.",
+    "destination": "sec-interferencia",
+    "test": "η=i/2 y φ=π/2"
+  },
+  {
+    "id": "CL-16",
+    "sources": "A1:§4.2",
+    "claim": "El crédito de cooperación contiene términos cruzados.",
+    "epistemic": "M",
+    "decision": "demostrar",
+    "reason": "J=α†Mα.",
+    "destination": "sec-aprendizaje",
+    "test": "Gradientes y observable"
+  },
+  {
+    "id": "CL-17",
+    "sources": "A1:§4.3",
+    "claim": "Derivadas con suelo necesitan regla de cadena completa.",
+    "epistemic": "M",
+    "decision": "demostrar",
+    "reason": "p y π son diferentes.",
+    "destination": "sec-aprendizaje",
+    "test": "Diferencias finitas"
+  },
+  {
+    "id": "CL-18",
+    "sources": "A1:§6",
+    "claim": "Tres referencias: óptimo 2/3, pesos no delta.",
+    "epistemic": "M",
+    "decision": "demostrar",
+    "reason": "Gram tiene espectro 2,1,0.",
+    "destination": "sec-ejemplos",
+    "test": "Oráculo matricial y fórmula escalar"
+  },
+  {
+    "id": "CL-19",
+    "sources": "A1:§7",
+    "claim": "Aprendizaje de pesos contextuales frente a pesos fijos.",
+    "epistemic": "H",
+    "decision": "mantener abierta",
+    "reason": "Óptimo matemático no es entrenamiento observado.",
+    "destination": "sec-evaluacion",
+    "test": "E-B confirmatorio"
+  },
+  {
+    "id": "CL-20",
+    "sources": "A1:§5;A1:§7 E-C",
+    "claim": "Memoria regional frente a memoria plana equivalente.",
+    "epistemic": "H",
+    "decision": "mantener abierta",
+    "reason": "Igual función e historia implican igual distribución.",
+    "destination": "sec-evaluacion",
+    "test": "Control emparejado"
+  },
+  {
+    "id": "CL-21",
+    "sources": "RF:ND-11;A1:§7 E-D",
+    "claim": "Aportes G/R/T/Q deben separarse.",
+    "epistemic": "H",
+    "decision": "mantener abierta",
+    "reason": "Beneficio Q no prueba geometría.",
+    "destination": "sec-evaluacion",
+    "test": "Ablaciones causales"
+  },
+  {
+    "id": "CL-22",
+    "sources": "A1:§12;A1-MATH:checks",
+    "claim": "116 contrastes históricos no validan E-B/C/D.",
+    "epistemic": "O",
+    "decision": "delimitar",
+    "reason": "Registro puntual archivado.",
+    "destination": "sec-estado",
+    "test": "Verificar hash y recomputar identidades"
+  },
+  {
+    "id": "CL-23",
+    "sources": "RF:ND-19;A1:§3.3",
+    "claim": "Refinamiento exige transportar lectura y fases.",
+    "epistemic": "M",
+    "decision": "precisar",
+    "reason": "Alias pueden modificar interferencia.",
+    "destination": "sec-recursion",
+    "test": "Isometría y contraejemplo"
+  },
+  {
+    "id": "CL-24",
+    "sources": "F:§4",
+    "claim": "0.33 es probabilidad solo bajo una medida explícita.",
+    "epistemic": "M",
+    "decision": "preservar",
+    "reason": "Latitud de Bloch no fija fase.",
+    "destination": "sec-interferencia",
+    "test": "z=0.34"
+  },
+  {
+    "id": "CL-25",
+    "sources": "F:H1–H5;RF:ND-18",
+    "claim": "Hipótesis heredadas se relacionan, no se validan por renombrarlas.",
+    "epistemic": "P",
+    "decision": "trazar",
+    "reason": "Fidelidad, álgebra y mérito empírico distintos.",
+    "destination": "sec-evaluacion",
+    "test": "Tabla de correspondencia"
+  },
+  {
+    "id": "CL-26",
+    "sources": "TVS:Estado de plantilla;OPS:Perfiles",
+    "claim": "La plantilla autoral no basta para acreditar conformidad.",
+    "epistemic": "O",
+    "decision": "aplicar",
+    "reason": "Portada Courier Prime y revisión visual.",
+    "destination": "sec-contratos",
+    "test": "PDF/HTML al tamaño final"
+  },
+  {
+    "id": "CL-27",
+    "sources": "OPS:Construcción",
+    "claim": "Validador TVS actual admite 3Q/R1, no QCD completo.",
+    "epistemic": "O",
+    "decision": "delimitar",
+    "reason": "Publicación separada, sin falsa aceptación.",
+    "destination": "sec-contratos",
+    "test": "Manifiesto propio"
+  },
+  {
+    "id": "CL-28",
+    "sources": "N:§0",
+    "claim": "Estado epistemológico y estado de necesidad son independientes.",
+    "epistemic": "P",
+    "decision": "unificar",
+    "reason": "No marcar VALIDADA por edición.",
+    "destination": "sec-estado",
+    "test": "19 registros conservados"
+  }
+]

@@ -1,0 +1,82 @@
+[
+  {
+    "id": "TVS",
+    "path": "publication/tvs/IDENTIDAD_EDITORIAL.md",
+    "previous": "5a7ec5a18f92ebb3eab1c4c5d2c4581838d9246e97747ca54167affddddd309c",
+    "current": "f17a3be8671ef59ea80166ee41330bdf20d69e29f646b0ccce9478d7bd8bcd64",
+    "snapshot": "editorial-history/r3/publication/tvs/IDENTIDAD_EDITORIAL.md",
+    "reason": "Consolidación editorial r4 autorizada: recursos empaquetados, composición compartida y controles; sin cambios científicos."
+  },
+  {
+    "id": "OPS",
+    "path": "docs/Trinity_TVS_Guia_Operacion.md",
+    "previous": "436e0131f1c36b1a4ad6472a41a7b428837514166344e929d8a5bd9fb23a996a",
+    "current": "805fe426e60e7967f9513e88ccf0aad351d996e827e6dde4e0e53aa6fafdfea2",
+    "snapshot": "editorial-history/r3/docs/Trinity_TVS_Guia_Operacion.md",
+    "reason": "Consolidación editorial r4 autorizada: recursos empaquetados, composición compartida y controles; sin cambios científicos."
+  },
+  {
+    "id": "TVS-HTML",
+    "path": "publication/tvs/styles/tvs.scss",
+    "previous": "a12aa1812a5f452e4e6cbf87f34d9cd579da32290f0752b401d4237ce6153f65",
+    "current": "562b4adc45c669731a744f5415a44f35501bfcfec8d4a6e9bdb98417f56ebcc7",
+    "snapshot": "editorial-history/r3/publication/tvs/styles/tvs.scss",
+    "reason": "Consolidación editorial r4 autorizada: recursos empaquetados, composición compartida y controles; sin cambios científicos."
+  },
+  {
+    "id": "TVS-TYP",
+    "path": "publication/tvs/templates/autoral.typ",
+    "previous": "3e26b9f418083ea9f740ba2c99b4f9e71f16c8320b7b4366120e517b1c2ddd48",
+    "current": "c15f977e461749459e4480c2e0b9771beaf41cf11ce8f8c927d15810316840fd",
+    "snapshot": "editorial-history/r3/publication/tvs/templates/autoral.typ",
+    "reason": "Consolidación editorial r4 autorizada: recursos empaquetados, composición compartida y controles; sin cambios científicos."
+  },
+  {
+    "id": "TVS-RULES",
+    "path": "publication/tvs/editorial.json",
+    "previous": "11bb29389704f6765ec36e3f927abd4a8b21fc73fa366ce41eaf46b80dd2dfea",
+    "current": "fe8bf938fd1fc81a21dda9f387c13d4659e50cc4535e870ec46a877deb61cedc",
+    "snapshot": "editorial-history/r3/publication/tvs/editorial.json",
+    "reason": "Consolidación editorial r4 autorizada: recursos empaquetados, composición compartida y controles; sin cambios científicos."
+  },
+  {
+    "id": "TVS-COMPOSITION",
+    "path": "publication/tvs/templates/composition.typ",
+    "previous": "0f0ffdab2c8ab2523cb0126bdb557f52f5f43de5f9be3a60fa340d5cdcee2d55",
+    "current": "665b34534f0760e2172a787dedb046aa273018219fc6c4401edb6e72f9c88d54",
+    "snapshot": "editorial-history/r3/publication/tvs/templates/composition.typ",
+    "reason": "Consolidación editorial r4 autorizada: recursos empaquetados, composición compartida y controles; sin cambios científicos."
+  },
+  {
+    "id": "TVS-APPLY",
+    "path": "publication/tvs/templates/composition-apply.typ",
+    "previous": "a85736c2925325bd1cec63b2fff0261c40aa06a961053460181210304c9dc3a8",
+    "current": "dc90e1b9d44c5608db4de74425d79e9e861d90f748cf9f11d17afb7caee02438",
+    "snapshot": "editorial-history/r3/publication/tvs/templates/composition-apply.typ",
+    "reason": "Consolidación editorial r4 autorizada: recursos empaquetados, composición compartida y controles; sin cambios científicos."
+  },
+  {
+    "id": "TVS-EDITORIAL",
+    "path": "src/trinity/viz/editorial.py",
+    "previous": "5e09d182ce8263b45028059ea7f08c2da7d29b8111195ead3078f8ccd2492543",
+    "current": "6ccc5e2282af407219216fae9b84e2a72e0fd07bc1c5f1c6359dd975c7f7ac83",
+    "snapshot": "editorial-history/r3/src/trinity/viz/editorial.py",
+    "reason": "Consolidación editorial r4 autorizada: recursos empaquetados, composición compartida y controles; sin cambios científicos."
+  },
+  {
+    "id": "TVS-HEADER",
+    "path": "publication/tvs/templates/composition-header.typ",
+    "previous": "2a16d18ff64af0fd66268cd47d675e3e189ed9b793d8686b8076e09ad407f224",
+    "current": "2f5f66a99dd84708916693a159dd91604846097d60ac4ac656588bad64e84711",
+    "snapshot": "editorial-history/r3/publication/tvs/templates/composition-header.typ",
+    "reason": "Consolidación editorial r4 autorizada: recursos empaquetados, composición compartida y controles; sin cambios científicos."
+  },
+  {
+    "id": "TVS-FILTER",
+    "path": "publication/tvs/filters/composition.lua",
+    "previous": "a3ab3abd78b73dc90e66255d8637f0df860e80ea64eceb574522b25b56e8bd23",
+    "current": "2d02f4225aa90ca8b94ab0cbe445f3b158399657348ff1727f9457847abc52b7",
+    "snapshot": "editorial-history/r3/publication/tvs/filters/composition.lua",
+    "reason": "Consolidación editorial r4 autorizada: recursos empaquetados, composición compartida y controles; sin cambios científicos."
+  }
+]

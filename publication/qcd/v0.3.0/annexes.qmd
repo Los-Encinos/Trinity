@@ -1,0 +1,177 @@
+{{< pagebreak >}}
+
+# Bibliografía {.unnumbered}
+
+Las entradas Trinity identifican fuentes internas congeladas; las científicas fundamentan mecanismos conocidos. Ninguna constituye evidencia transferida de utilidad QCD.
+
+:::: {.tvs-references}
+::: {#refs}
+:::
+::::
+
+{{< pagebreak >}}
+
+# Anexo A. Glosario y notación {.unnumbered #sec-anexo-a}
+
+| Símbolo | Dominio / unidad | Significado |
+|---|---|---|
+| $i,c_i,r_i,Q_i$ | ID; L; L; $SO(3)$ | Identidad y geometría del módulo. |
+| $u,\nu_i(u),\Omega_{ik}$ | $S^2$; L; subconjunto de $S^2$ | Dirección, punto y celda. |
+| $w_i,\tau_i,g_i$ | IDs / enteros | Mundo, Tier y generación; $w_i$ aquí solo con subíndice de módulo. |
+| $a$ | ID de catálogo | Referencia operacional; se distingue del radio $r_i$. |
+| $R_i,m_{ik},A_i$ | Relevancia por sr; relevancia; relevancia | Intensidad, masa y escala absoluta. |
+| $b_{a|ik},w_a$ | Fracción; relevancia | Reparto y masa de una referencia. |
+| $s_a,\tau,\varepsilon$ | Reales adimensionales | Logit, temperatura y suelo; $\tau_i$ es Tier. |
+| $e_a,E,p_a,\pi_a$ | Máscara, conjunto, probabilidades | Elegibilidad y políticas antes/después del suelo. |
+| $\alpha_a,\varphi_a$ | Complejo; radianes | Amplitud preparada y fase relativa. |
+| $\rho,\sigma_D$ | Matrices positivas de traza uno | Estado global y entrada de datos. |
+| $P,D_\varphi,B,U_a,W$ | Operadores | Preparación, fase, recombinador, operación y circuito. |
+| $E_y,K_b,\mathcal I_y$ | Efecto, Kraus, instrumento | Lectura y estado posterior. |
+| $Z_\ell,h_H,\mathcal C$ | Estado clásico | Persistencia, memoria regional y caché. |
+| $\ell,t,\theta,J,C$ | Índices, parámetros, utilidad, coste | Dos relojes y evaluación; C en $\mathcal H_C$ es control. |
+
+: Diccionario de tipos. Se evita reutilizar $\rho$ para densidad clásica de relevancia. Las unidades de recompensa/coste y su conversión se fijan por tarea. {#tbl-simbolos}
+
+{{< pagebreak >}}
+
+# Anexo B. Agenda y correspondencia histórica {.unnumbered #sec-anexo-b}
+
+Los registros completos están en decisions.json: pregunta, fuentes, prioridad, decisión, justificación, dependencias, ejemplo/prueba, cuestiones abiertas y estado. El estado científico no se deduce del número de capítulo. La matriz siguiente se genera desde esos registros para evitar dos versiones divergentes.
+
+{{< include generated/nd-table.qmd >}}
+
+| Decisión F | Necesidades actuales |
+|---|---|
+| DD-01, destino de referencia | ND-02, ND-03 |
+| DD-02, región o punto | ND-02, ND-19 |
+| DD-03, interpretación de 0,33 | ND-05, ND-08, ND-16 |
+| DD-04, operaciones admitidas | ND-04, ND-06, ND-07 |
+| DD-05, codificación | ND-08, ND-12 |
+| DD-06, coherencia | ND-05, ND-08, ND-09 |
+| DD-07, lectura | ND-08, ND-13, ND-16 |
+| DD-08, aprendizaje | ND-12, ND-13, ND-14 |
+| DD-09, módulo neuronal | ND-04, ND-10, ND-11 |
+| DD-10, ventaja real | ND-11, ND-17, ND-18 |
+
+: Correspondencia preservada de N §10. RF amplía el significado de referencia y participación; no borra la pregunta histórica. {#tbl-dd}
+
+Las dependencias ND-11/ND-18 distinguen diseño y contraste: ND-11 formula la hipótesis antes de elegir el ensayo; ND-18 aporta evidencia después. ND-10 permite coordinar intramundo desde el inicio y deja composición coherente general entre Tiers como extensión.
+
+{{< pagebreak >}}
+
+# Anexo C. Registro de decisiones y cambios {.unnumbered #sec-anexo-c}
+
+| ID | Cambio y razón | Antecedente preservado |
+|---|---|---|
+| DC-01 | Núcleo operacional y regional, por RF y el plan aceptado. | Paseo F §3 como realización. |
+| DC-02 | Biyección solo cuando existe desplazamiento. | Prueba de unitariedad de puertos F §3.5. |
+| DC-03 | Referencia = testigo más catálogo semántico. | ND-03 conserva exigencia de trazabilidad. |
+| DC-04 | Separar $R,m,w,s,\pi,\alpha,p(y)$. | A1 reserva s para logits; RF usaba s como masa. |
+| DC-05 | H tiene estado y función; Tier distinto de generación. | Comportamiento B y R1. |
+| DC-06 | Actualización clásica entre episodios y ventanas congeladas. | F D3 y A1 §2. |
+| DC-07 | Seis amplitudes lógicas para A1; 16 para paseo. | Ambos ejemplos sin cardinalidad universal. |
+| DC-08 | Cierre documental, conformidad y validación separados. | Cuatro evidencias exigidas por N. |
+| DC-09 | Respaldo uniforme elegible ante masa/prior total cero. | Alternativa abierta A1; elección P para conformidad. |
+| DC-10 | Alias solo equivalentes bajo transporte de fase/lectura. | Conservación de masa de RF/A1. |
+
+: Decisiones de consolidación propuestas, fecha 10-11-2026. La autorización para redactar no sustituye revisión científica de estas decisiones. {#tbl-decisiones}
+
+claims.json contiene la matriz de afirmaciones antes de redactar capítulos. Su versión tabular completa acompaña la salida como claims.csv; las claves de fuente y sección permiten volver al pasaje original. Se mantienen como antecedentes indirectos las aclaraciones históricas que RF atribuye a una solicitud anterior cuyo archivo no integra este corpus de 27 recursos. No se reconstruye ese texto desde citas parciales.
+
+{{< include generated/formal-table.qmd >}}
+
+{{< pagebreak >}}
+
+# Anexo D. Matrices y cálculos completos {.unnumbered #sec-anexo-d}
+
+## Preparación finita {.unnumbered}
+
+Para $c=0,1,2$, se define $R_{ab}(\gamma)$ como identidad salvo el bloque de dos niveles $\left(\begin{smallmatrix}\cos(\gamma/2)&-\sin(\gamma/2)\\\sin(\gamma/2)&\cos(\gamma/2)\end{smallmatrix}\right)$ en índices a,b. Con
+
+$$
+\gamma_1=2\arcsin\sqrt{\pi_1},\quad
+\gamma_2=2\operatorname{atan2}(\sqrt{\pi_2},\sqrt{\pi_0}),\quad
+P=R_{02}(\gamma_2)R_{01}(\gamma_1),
+$$ {#eq-givens}
+
+se obtiene $P|0\rangle=(\sqrt{\pi_0},\sqrt{\pi_1},\sqrt{\pi_2})^T$. Si $\pi_0+\pi_2=0$, se fija $\gamma_2=0$. La codificación a cuatro estados de C es $P\oplus1$, $D_\varphi\oplus1$, $F\oplus1$. SELECT contiene bloques $I,X,R_y(2\beta),I$. Tensorizar D produce matrices de 8×8. Cada factor es unitario y deja invariante el subespacio de seis estados.
+
+## Matrices de datos y lectura {.unnumbered}
+
+$$
+I=\begin{pmatrix}1&0\\0&1\end{pmatrix},\qquad
+X=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad
+R_y(2\beta)=\begin{pmatrix}\cos\beta&-\sin\beta\\
+\sin\beta&\cos\beta\end{pmatrix}.
+$$ {#eq-data-matrices}
+
+En la base codificada de ocho estados, la lectura de control cero es
+
+$$
+E_0=\operatorname{diag}(1,1,0,0,0,0,0,0).
+$$ {#eq-reader}
+
+Se mantienen las mismas convenciones en las seis amplitudes lógicas y ocho codificadas. El archivo generated/reference_vectors.json registra matrices y salidas como pares real/imaginario, incluyendo el punto inicial $\beta=\pi/4$, $\pi=(1/3,1/3,1/3)$, fases $(0,0.6,-0.8)$ rad y el óptimo. No es necesario imprimir 64 pares por matriz para reconstruirlas: las ecuaciones, la base y el archivo cubren todos sus elementos.
+
+## Cotas y derivadas independientes {.unnumbered}
+
+El determinante característico de Gram es $(1-\lambda)[(1-\lambda)^2-(c^2+s^2)]$; usando $c^2+s^2=1$ se obtienen 0,1,2. La media de c sobre $[\pi/12,5\pi/12]$ es $(\sin(5\pi/12)-\sin(\pi/12))/(\pi/3)=3/(\sqrt2\pi)$; la de s coincide. El valor fijo poblacional es $1/3+1/\pi$. La cuadratura independiente de esa media y las diferencias centrales de gradiente se conservan en evidence/math_review.json.
+
+El control de fase común verifica que $J(e^{i\chi}\alpha)=J(\alpha)$. El desplazamiento de logits verifica $p(s+\lambda\mathbf1)=p(s)$. Estas simetrías explican derivadas nulas globales sin atribuirlas a mesetas de entrenamiento.
+
+## Conservación bajo isometría {.unnumbered}
+
+Si $U_fJ_f=J_fU_c$, entonces $U_fJ_f\rho J_f^\dagger U_f^\dagger=J_fU_c\rho U_c^\dagger J_f^\dagger$. Multiplicar por $E_y^f$, tomar traza y usar $J_f^\dagger E_y^fJ_f=E_y^c$ prueba igualdad de probabilidades. No se deduce la existencia de tal familia para cualquier refinamiento Trinity.
+
+{{< pagebreak >}}
+
+# Anexo E. Intercambio y ejemplos serializados {.unnumbered #sec-anexo-e}
+
+examples.json declara geometría, mundo, Tier, generación, pertenencia, anfitrión y progenitoras; catálogo de tres referencias, preparación, medición y eventos de memoria. episode.schema.json especifica el formato de EpisodePlan de esta instancia. contracts.json describe los ocho contratos con entradas, salidas, invariantes y errores; constituye una especificación de intercambio, no un motor.
+
+La publicación conserva un EpisodePlan válido y variantes negativas generadas en las pruebas: máscara con dimensiones incompatibles, masa negativa, ID vacío, versión obsoleta, ruta no autorizada y repetición conflictiva de evento. Una firma cuántica incluye dimensión, orden de registros, capacidad de control y fase; declarar solo el nombre de una API no satisface esa firma.
+
+**Ejemplo de salida.** EpisodeOutcome contiene episode_id, plan_hash, source_kind=exact_simulation, probabilities, attempts, failures y cost_fields. En simulación exacta una distribución completa puede corresponder a un cálculo sin shots: attempts no se presenta como conteo físico. Se registra evaluation_count y se deja shots=null. Los costes de pared solo se publican si se han medido explícitamente; el diagnóstico no los inventa.
+
+{{< pagebreak >}}
+
+# Anexo F. Protocolos y pruebas {.unnumbered #sec-anexo-f}
+
+| Familia | Casos positivos y negativos | Límite de interpretación |
+|---|---|---|
+| Geometría | Marcos, contención, dos Tiers y frontera; degeneraciones. | No certifica todas las futuras geometrías. |
+| Política | C0–C3, máscara previa, nulos, NaN, escala y alias. | No determina política más útil. |
+| Circuito | Preparación, todos los factores, inversa, relleno e instrumento. | No demuestra realización física. |
+| Interferencia | Marcadores 1/0/i/2, fases genéricas y traza parcial. | No prueba ventaja computacional. |
+| A1 | Espectro, cotas, media fija, pesos y fases destructivas. | No es entrenamiento. |
+| Gradientes | Logits/fases con y sin suelo, varios pasos e invariancias. | No garantiza convergencia. |
+| Memoria | Señal autorizada, expiración, reinicio y duplicados. | Es una referencia de contrato, no un servicio regional desplegado. |
+| Refinamiento | Isometría válida y alias con fase opuesta. | No establece límite continuo. |
+| Documentación | 19 ND, 28 afirmaciones, fuentes, citas y destinos. | No sustituye revisión humana. |
+
+: Catálogo de pruebas del paquete finito. Los resultados efectivos y tolerancias se escriben al ejecutar, sin conteos prefijados. {#tbl-pruebas}
+
+La reconstrucción se ejecuta desde la raíz con Python 3.12 y el entorno bloqueado, usando build.py con un destino nuevo. README.md documenta los comandos exactos, las fuentes y Graphviz. El generador se niega a sobrescribir una corrida. Una aceptación técnica exige código cero, fuentes intactas, informe matemático sin fallos, citas resueltas y archivos finales íntegros. La revisión visual y la aprobación humana ocupan campos diferentes.
+
+{{< pagebreak >}}
+
+# Anexo G. Fuentes, procedencia y catálogo editorial {.unnumbered #sec-anexo-g}
+
+Las fichas primarias de Childs–Wiebe, Wierichs et al., Araújo et al., Schuld et al. y Abbott et al. se consultaron el 10 de noviembre de 2026. Las demás entradas se conservan como antecedentes pertinentes identificados por DOI o archivo; la revisión es dirigida, no sistemática.
+
+{{< include generated/source-table.qmd >}}
+
+Los hashes completos se conservan en source_inventory.json y se verifican antes y después de construir. Las fuentes científicas se identifican por DOI/URL en references.bib. Las originales internas se archivan en sources.zip con sus rutas; los textos de solicitudes históricas no disponibles no se inventan. Las fuentes propietarias Michelangelus se identifican por nombre y hash local, sin redistribuir archivos tipográficos.
+
+| Figura | Herramienta | Datos y naturaleza |
+|---|---|---|
+| Arquitectura | Graphviz | Contratos de esta edición; conceptual. |
+| Dos relojes | Graphviz | A1 §2; conceptual. |
+| Dos Tiers | Graphviz | B/RF; conceptual. |
+| Geometría A–B–H | PyVista | examples.json; propuesta geométrica analítica. |
+| Franjas | Matplotlib con estilo TVS | interference.csv; cálculo analítico. |
+| Pesos y cotas | Matplotlib con estilo TVS | optimum.csv; cálculo analítico. |
+
+: Catálogo editorial. Se conservan fuentes DOT, CSV, cámara, parámetros y formatos vectoriales/raster pertinentes. {#tbl-catalogo}
+
+La identidad TVS usa fuentes originales y logo de 2,8 cm. El manifiesto asocia hashes y revisión de PDF/HTML; la aceptación técnica no equivale a aprobación humana ni validación experimental.

@@ -1,0 +1,36 @@
+project:
+  type: default
+lang: es
+execute:
+  enabled: false
+filters:
+  - filters/composition.lua
+csl: numeric.csl
+number-sections: true
+crossref:
+  fig-title: Figura
+  tbl-title: Tabla
+  eq-prefix: ec.
+format:
+  html:
+    embed-resources: true
+    toc: true
+    toc-depth: 2
+    theme: [default, tvs-base.scss, styles.scss]
+    html-math-method: mathjax
+    code-copy: false
+    css: composition.css
+  typst:
+    citeproc: true
+    papersize: us-letter
+    mainfont: Michelangelus
+    fontsize: 11pt
+    margin:
+      top: 3.1cm
+      bottom: 2.4cm
+      left: 2.6cm
+      right: 2.6cm
+    toc: false
+    keep-typ: true
+    include-in-header: tvs-qcd.typ
+    include-before-body: templates/composition-apply.typ

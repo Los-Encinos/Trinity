@@ -1,0 +1,332 @@
+{
+  "schema_version": 1,
+  "edition": "0.3.0-propuesta",
+  "unit": "L",
+  "geometry": [
+    {
+      "id": "root",
+      "center": [
+        0.5,
+        0,
+        0
+      ],
+      "radius": 2,
+      "world": null,
+      "tier": 0,
+      "generation": 0,
+      "host": null,
+      "parents": [],
+      "frame": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "base:0:0",
+      "center": [
+        0,
+        0,
+        0
+      ],
+      "radius": 1,
+      "world": "w0",
+      "tier": 1,
+      "generation": 0,
+      "host": "root",
+      "parents": [],
+      "frame": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "base:1:0",
+      "center": [
+        1,
+        0,
+        0
+      ],
+      "radius": 1,
+      "world": "w0",
+      "tier": 1,
+      "generation": 0,
+      "host": "root",
+      "parents": [],
+      "frame": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "g1:[\"base:0:0\",\"base:1:0\"]",
+      "center": [
+        0.5,
+        0,
+        0
+      ],
+      "radius": 0.25,
+      "world": "w0",
+      "tier": 1,
+      "generation": 1,
+      "host": "root",
+      "parents": [
+        "base:0:0",
+        "base:1:0"
+      ],
+      "frame": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wA:a",
+      "center": [
+        -0.2,
+        0,
+        0
+      ],
+      "radius": 0.1,
+      "world": "wA",
+      "tier": 2,
+      "generation": 0,
+      "host": "base:0:0",
+      "parents": [],
+      "frame": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wA:b",
+      "center": [
+        0.2,
+        0,
+        0
+      ],
+      "radius": 0.1,
+      "world": "wA",
+      "tier": 2,
+      "generation": 0,
+      "host": "base:0:0",
+      "parents": [],
+      "frame": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    }
+  ],
+  "episode": {
+    "schema_version": 1,
+    "episode_id": "diagnostic-0001",
+    "catalog_version": 1,
+    "parameter_version": 1,
+    "geometry_id": "ABH-R1-eta0.5",
+    "beta": 0.7853981633974483,
+    "weights": [
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333
+    ],
+    "phases": [
+      0,
+      0.6,
+      -0.8
+    ],
+    "eligible": [
+      true,
+      true,
+      true
+    ],
+    "data_state": [
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "basis": "b=2*c+d; c=0,1,2; padding c=3",
+    "measurement": "C=0; all outcomes retained",
+    "source_kind": "exact_simulation",
+    "shots": null
+  },
+  "references": [
+    {
+      "reference_id": "ref-0",
+      "target_anchor": null,
+      "transport_mode": "common_logical_backend",
+      "source_module": "base:0:0",
+      "source_region": 0,
+      "owner_module": "base:0:0",
+      "operation_id": "I",
+      "operation_version": 1,
+      "input_signature": "C2",
+      "output_signature": "C2",
+      "target_registers": [
+        "D"
+      ],
+      "geometry_witness": "R1-ABH-margin0.25",
+      "mediator_id": null,
+      "world_route": [
+        "w0"
+      ],
+      "eligible": true,
+      "coherent_control_capability": true,
+      "inverse_capability": true,
+      "phase_convention": "matrices displayed in annex D, no arbitrary global phase",
+      "workspace_contract": "none",
+      "cost_contract": "symbolic; no hardware/time claim"
+    },
+    {
+      "reference_id": "ref-1",
+      "target_anchor": null,
+      "transport_mode": "common_logical_backend",
+      "source_module": "base:0:0",
+      "source_region": 0,
+      "owner_module": "base:1:0",
+      "operation_id": "X",
+      "operation_version": 1,
+      "input_signature": "C2",
+      "output_signature": "C2",
+      "target_registers": [
+        "D"
+      ],
+      "geometry_witness": "R1-ABH-margin0.25",
+      "mediator_id": "g1:[\"base:0:0\",\"base:1:0\"]",
+      "world_route": [
+        "w0"
+      ],
+      "eligible": true,
+      "coherent_control_capability": true,
+      "inverse_capability": true,
+      "phase_convention": "matrices displayed in annex D, no arbitrary global phase",
+      "workspace_contract": "none",
+      "cost_contract": "symbolic; no hardware/time claim"
+    },
+    {
+      "reference_id": "ref-2",
+      "target_anchor": null,
+      "transport_mode": "common_logical_backend",
+      "source_module": "base:0:0",
+      "source_region": 0,
+      "owner_module": "base:1:0",
+      "operation_id": "Ry(2beta)",
+      "operation_version": 1,
+      "input_signature": "C2",
+      "output_signature": "C2",
+      "target_registers": [
+        "D"
+      ],
+      "geometry_witness": "R1-ABH-margin0.25",
+      "mediator_id": "g1:[\"base:0:0\",\"base:1:0\"]",
+      "world_route": [
+        "w0"
+      ],
+      "eligible": true,
+      "coherent_control_capability": true,
+      "inverse_capability": true,
+      "phase_convention": "matrices displayed in annex D, no arbitrary global phase",
+      "workspace_contract": "none",
+      "cost_contract": "symbolic; no hardware/time claim"
+    }
+  ],
+  "memory_events": [
+    {
+      "event_id": "signal-001",
+      "catalog_version": 1,
+      "context_id": "opaque-block-001",
+      "sender": "base:1:0",
+      "authorized": true,
+      "mode": 1,
+      "expires_episode": 3
+    }
+  ],
+  "evaluation_defaults": {
+    "tau": 0.8,
+    "epsilon": 0.02,
+    "numerical_tolerance": 1e-10,
+    "gradient_tolerance": 0.000001,
+    "seed": 20261110,
+    "empirical_training": false
+  }
+}
