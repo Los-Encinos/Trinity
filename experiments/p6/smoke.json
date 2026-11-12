@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "protocol_version": "0.2.1",
+  "profile": "smoke",
+  "master_seed": 20261111,
+  "budget_s": 86400,
+  "memory_bytes": 17179869184,
+  "phase_budget_s": {
+    "conformity": 3600,
+    "training": 7200,
+    "pilot": 14400,
+    "confirmatory": 50400,
+    "stress": 3600,
+    "audit": 7200
+  },
+  "episode_timeout_s": 300,
+  "node_budget": 10000,
+  "ttl": 2,
+  "time_repeats": 1,
+  "warmups": 1,
+  "train_seeds": 1,
+  "validation_seeds": 1,
+  "initializations": 1,
+  "training_updates": 10,
+  "pilot_seeds": 1,
+  "stress_seeds": 1,
+  "max_confirmatory_seeds": 600,
+  "bootstrap_resamples": 200,
+  "power_simulations": 200,
+  "arms": [
+    "T-FULL",
+    "C-MOD",
+    "T-noQ",
+    "T-noG",
+    "T-noH"
+  ],
+  "modes": [
+    "equal",
+    "observed"
+  ],
+  "run_stress": false,
+  "replay_before_close": true
+}

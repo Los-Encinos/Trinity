@@ -1,5 +1,16 @@
 # Trinity: núcleo verificable
 
+La implementación [Trinity QCD 0.3.0](experiments/qcd/README.md) añade un núcleo
+modular de referencias, relevancia, SELECT, aprendizaje, memoria y composición,
+con una campaña exploratoria P1–P5 y evidencia separada de los protocolos históricos.
+La [matriz de trazabilidad](experiments/qcd/traceability.md) vincula sus definiciones,
+pruebas y artefactos. El estado efectivo de cada campaña lo determina su manifiesto.
+
+El [banco integrado P6](experiments/p6/README.md) incorpora simulador simbólico,
+oráculo independiente, cinco brazos emparejados y puertas separadas de piloto y
+confirmación. Su [protocolo ejecutable](experiments/p6/protocol.md) conserva
+límites de 24 horas/16 GiB y exige evidencia antes de declarar una ventaja.
+
 Biblioteca Python para verificar la correspondencia propuesta entre intersecciones
 esféricas y operaciones cuánticas de Trinity v0.1. Implementa el caso analítico de
 dos cúbits (ecuaciones 5-11) y el caso de tres cúbits con XX12 y ZZ23 en orden
