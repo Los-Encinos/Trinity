@@ -20,3 +20,5 @@ Descargar los dos ZIP de la [Release de evidencias](https://github.com/germann-u
 | trinity_optimization_run01_evidence.zip | artifacts/trinity_optimization_run01_evidence.zip |
 | poisson_v0_4_regional_validation_evidence.zip | artifacts/poisson_v0_4_regional_validation/evidence.zip |
 
+
+El informe summary.md de la línea base arquitectónica conserva los finales de línea registrados en su manifiesto. La regla específica de Git protege el SHA-256 de referencia en nuevos clones.

@@ -6,3 +6,6 @@
 *.lock text eol=lf
 .python-version text eol=lf
 *.pdf binary
+
+# El informe de referencia se verifica byte a byte mediante el manifiesto.
+artifacts/baselines/architecture_v0_2_20261018_run01/summary.md -text !eol
