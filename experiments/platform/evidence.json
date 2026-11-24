@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-12T20:23:02.286606+00:00",
+  "historical": [
+    {
+      "id": "architecture-v0.2",
+      "manifest": "artifacts/baselines/architecture_v0_2_20261018_run01/audit.json",
+      "sha256": "7841c859864c634198fe12a3f9fc3c4b307b48530254b1ff790179b52121e41b",
+      "available_locally": true,
+      "interpretation": "integrity audited; no general advantage"
+    },
+    {
+      "id": "sid-crc-v0.2",
+      "manifest": "results/sid_crc_v0_2_program_run01/program.json",
+      "sha256": "b0b4c537e9fbfab296d89a59739f5db69155dba5d5713d26e5df648ef4db6471",
+      "available_locally": true,
+      "interpretation": "canonical completion; advantage not established"
+    },
+    {
+      "id": "qcd-P1-P5",
+      "manifest": "results/qcd_full_20261111/manifest.json",
+      "sha256": "16d1740c3435deaaeefcd6433f31c742f775543d50a00d04f00b11fa50185a4c",
+      "available_locally": true,
+      "interpretation": "exploratory complete; snapshot-specific"
+    },
+    {
+      "id": "p6",
+      "manifest": "results/p6_full_20261111_run05/manifest.json",
+      "sha256": "04dcc7e206c27a7c934ff138b0c6a62958d2d3abb663f38649634f5f9833519e",
+      "available_locally": true,
+      "interpretation": "exploratory ceiling; no confirmation"
+    },
+    {
+      "id": "poisson-localized",
+      "manifest": "experiments/evidence/poisson_localized_v1/manifest.json",
+      "sha256": "36b0650acf0e11c90d495ba4100fca58b9843428464127ace2781779e05ad0b1",
+      "available_locally": true,
+      "interpretation": "native growth; unfavorable selective result"
+    }
+  ],
+  "unification": {
+    "run": "results/platform_factorial_v0_1_run01",
+    "source_hash": "b91786d90a297d4931b9d16ddb7b5901586cb4d8ee5ba018cd97b09beb4fdaca",
+    "manifest_sha256": "681b2125c2e02f40c33a0959ab5715e430f5291049882049322d735af648f09e",
+    "status": "exploratory_complete",
+    "bundle": {
+      "path": "artifacts/platform-v0.1/43045bc783eb6aa783186f196f9bb84658f47cad3ed135e16961ec50ba6a76d7.zip",
+      "sha256": "43045bc783eb6aa783186f196f9bb84658f47cad3ed135e16961ec50ba6a76d7",
+      "bytes": 22535717,
+      "external_backup_verified": false
+    }
+  },
+  "claims": {
+    "implementation": "functional integration",
+    "evidence": "exploratory",
+    "authoral_acceptance_inferred": false,
+    "advantage": null
+  }
+}

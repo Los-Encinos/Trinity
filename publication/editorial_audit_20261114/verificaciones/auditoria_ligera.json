@@ -1,0 +1,1569 @@
+{
+  "method": "Existing CSV aggregation, native manifests and deterministic raw spot-checks; no campaign or replay executed.",
+  "campaigns": [
+    {
+      "condition": "TU-P03-4-additive-f853b8c7bb",
+      "status": "COMPLETED",
+      "instances": 30,
+      "repetitions": 3,
+      "controls": [
+        "qcd",
+        "scalar",
+        "linear",
+        "heuristic",
+        "softmax"
+      ],
+      "attempts": 600,
+      "measured": 450,
+      "statuses": {
+        "COMPLETED_VALID": 600
+      },
+      "confirmation": false,
+      "audit_pass": true,
+      "replay_pass": true,
+      "replay_n": 5,
+      "replay_scope": "one_per_condition; first measured repetition; independent of UUID/wall time",
+      "elapsed_s": 2229.0410539999993,
+      "runner_s": 2236.0337818999988,
+      "source_hash": "2b495292755047dde0a701116e2e34e45568f33e9ef837f317997adef847b5b7"
+    },
+    {
+      "condition": "TU-P03-B-4-additive-70b91e9eea",
+      "status": "COMPLETED",
+      "instances": 30,
+      "repetitions": 3,
+      "controls": [
+        "qcd",
+        "scalar",
+        "linear",
+        "heuristic",
+        "softmax"
+      ],
+      "attempts": 600,
+      "measured": 450,
+      "statuses": {
+        "COMPLETED_VALID": 600
+      },
+      "confirmation": false,
+      "audit_pass": true,
+      "replay_pass": true,
+      "replay_n": 5,
+      "replay_scope": "one_per_condition; first measured repetition; independent of UUID/wall time",
+      "elapsed_s": 2070.4374384000002,
+      "runner_s": 2077.2274132000002,
+      "source_hash": "2b495292755047dde0a701116e2e34e45568f33e9ef837f317997adef847b5b7"
+    },
+    {
+      "condition": "TU-P04-A-64-uniform-6314f09492",
+      "status": "COMPLETED",
+      "instances": 30,
+      "repetitions": 3,
+      "controls": [
+        "scan",
+        "bvh",
+        "compiled",
+        "region_map"
+      ],
+      "attempts": 480,
+      "measured": 360,
+      "statuses": {
+        "COMPLETED_VALID": 480
+      },
+      "confirmation": false,
+      "audit_pass": true,
+      "replay_pass": true,
+      "replay_n": 4,
+      "replay_scope": "one_per_condition; first measured repetition; independent of UUID/wall time",
+      "elapsed_s": 1449.8704516999987,
+      "runner_s": 1456.7971247999994,
+      "source_hash": "2b495292755047dde0a701116e2e34e45568f33e9ef837f317997adef847b5b7"
+    },
+    {
+      "condition": "TU-P04-B-64-sparse-f7cd7bb50e",
+      "status": "COMPLETED",
+      "instances": 30,
+      "repetitions": 3,
+      "controls": [
+        "dijkstra",
+        "hierarchical"
+      ],
+      "attempts": 240,
+      "measured": 180,
+      "statuses": {
+        "COMPLETED_VALID": 240
+      },
+      "confirmation": false,
+      "audit_pass": true,
+      "replay_pass": true,
+      "replay_n": 2,
+      "replay_scope": "one_per_condition; first measured repetition; independent of UUID/wall time",
+      "elapsed_s": 578.1535039000009,
+      "runner_s": 582.8066029000001,
+      "source_hash": "2b495292755047dde0a701116e2e34e45568f33e9ef837f317997adef847b5b7"
+    },
+    {
+      "condition": "TU-P05-8-low-3fa45e8b80",
+      "status": "COMPLETED",
+      "instances": 30,
+      "repetitions": 3,
+      "controls": [
+        "fifo",
+        "edf",
+        "weighted",
+        "sid_crc",
+        "milp"
+      ],
+      "attempts": 600,
+      "measured": 450,
+      "statuses": {
+        "COMPLETED_VALID": 600
+      },
+      "confirmation": false,
+      "audit_pass": true,
+      "replay_pass": true,
+      "replay_n": 5,
+      "replay_scope": "one_per_condition; first measured repetition; independent of UUID/wall time",
+      "elapsed_s": 2441.9288478,
+      "runner_s": 2449.9444802,
+      "source_hash": "2b495292755047dde0a701116e2e34e45568f33e9ef837f317997adef847b5b7"
+    },
+    {
+      "condition": "TU-P02-1000-layered-7592de4856",
+      "status": "COMPLETED",
+      "instances": 30,
+      "repetitions": 3,
+      "controls": [
+        "full",
+        "dirty",
+        "memo",
+        "sid",
+        "sid_crc",
+        "sid_no_reuse"
+      ],
+      "attempts": 720,
+      "measured": 540,
+      "statuses": {
+        "COMPLETED_VALID": 720
+      },
+      "confirmation": false,
+      "audit_pass": true,
+      "replay_pass": true,
+      "replay_n": 6,
+      "replay_scope": "one_per_condition; first measured repetition; independent of UUID/wall time",
+      "elapsed_s": 10185.200392900002,
+      "runner_s": 10236.043602700001,
+      "source_hash": "d13693a337cab79c376408a9070c191f66bd032d7d035c66012624eb80131588"
+    },
+    {
+      "condition": "TU-P06-100-mild-fe25ca0335",
+      "status": "COMPLETED",
+      "instances": 30,
+      "repetitions": 3,
+      "controls": [
+        "restart",
+        "checkpoint",
+        "incremental",
+        "sid",
+        "sid_crc",
+        "sid_no_reuse"
+      ],
+      "attempts": 720,
+      "measured": 540,
+      "statuses": {
+        "COMPLETED_VALID": 720
+      },
+      "confirmation": false,
+      "audit_pass": true,
+      "replay_pass": true,
+      "replay_n": 6,
+      "replay_scope": "one_per_condition; first measured repetition; independent of UUID/wall time",
+      "elapsed_s": 4522.329891500001,
+      "runner_s": 4542.7208661,
+      "source_hash": "2b495292755047dde0a701116e2e34e45568f33e9ef837f317997adef847b5b7"
+    },
+    {
+      "condition": "TU-T07-50-low-6459ffb6ec",
+      "status": "COMPLETED",
+      "instances": 30,
+      "repetitions": 3,
+      "controls": [
+        "B0",
+        "B1",
+        "B2",
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6"
+      ],
+      "attempts": 960,
+      "measured": 720,
+      "statuses": {
+        "COMPLETED_VALID": 960
+      },
+      "confirmation": false,
+      "audit_pass": true,
+      "replay_pass": true,
+      "replay_n": 8,
+      "replay_scope": "one_per_condition; first measured repetition; independent of UUID/wall time",
+      "elapsed_s": 4847.909232099995,
+      "runner_s": 4858.515825400002,
+      "source_hash": "2b495292755047dde0a701116e2e34e45568f33e9ef837f317997adef847b5b7"
+    },
+    {
+      "condition": "TU-P01-32-layered-e45fe2b9c7",
+      "status": "COMPLETED",
+      "instances": 30,
+      "repetitions": 3,
+      "controls": [
+        "fifo",
+        "critical",
+        "successors",
+        "sid",
+        "sid_crc",
+        "milp"
+      ],
+      "attempts": 720,
+      "measured": 540,
+      "statuses": {
+        "COMPLETED_VALID": 720
+      },
+      "confirmation": false,
+      "audit_pass": true,
+      "replay_pass": true,
+      "replay_n": 6,
+      "replay_scope": "one_per_condition; first measured repetition; independent of UUID/wall time",
+      "elapsed_s": 3137.5989173999988,
+      "runner_s": 3145.6561554,
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207"
+    },
+    {
+      "condition": "TU-P01-32-fork-9cbd86928b",
+      "status": "COMPLETED",
+      "instances": 30,
+      "repetitions": 3,
+      "controls": [
+        "fifo",
+        "critical",
+        "successors",
+        "sid",
+        "sid_crc",
+        "milp"
+      ],
+      "attempts": 720,
+      "measured": 540,
+      "statuses": {
+        "COMPLETED_VALID": 720
+      },
+      "confirmation": false,
+      "audit_pass": true,
+      "replay_pass": true,
+      "replay_n": 6,
+      "replay_scope": "one_per_condition; first measured repetition; independent of UUID/wall time",
+      "elapsed_s": 3484.2314979000002,
+      "runner_s": 3492.0068127999984,
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207"
+    },
+    {
+      "condition": "TU-P01-32-reconvergent-0e592b5e85",
+      "status": "COMPLETED",
+      "instances": 30,
+      "repetitions": 3,
+      "controls": [
+        "fifo",
+        "critical",
+        "successors",
+        "sid",
+        "sid_crc",
+        "milp"
+      ],
+      "attempts": 720,
+      "measured": 540,
+      "statuses": {
+        "COMPLETED_VALID": 720
+      },
+      "confirmation": false,
+      "audit_pass": true,
+      "replay_pass": true,
+      "replay_n": 6,
+      "replay_scope": "one_per_condition; first measured repetition; independent of UUID/wall time",
+      "elapsed_s": 3114.9111150000026,
+      "runner_s": 3122.901575200005,
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207"
+    }
+  ],
+  "total_attempts": 7080,
+  "measured_attempts": 5310,
+  "manifest_hours": 10.572670095166666,
+  "runner_hours": 10.611292844611114,
+  "summary_means_checked": 617,
+  "raw_samples": [
+    {
+      "condition": "TU-P03-4-additive-f853b8c7bb",
+      "control": "qcd",
+      "job": "24d073095d4ac8c78d17eb4a",
+      "checks": {
+        "functional_equivalence_error": true,
+        "success": true,
+        "correct": true,
+        "logical_hash": true,
+        "wall_s": true,
+        "source_unit": true
+      }
+    },
+    {
+      "condition": "TU-P03-4-additive-f853b8c7bb",
+      "control": "scalar",
+      "job": "bf2e59afdd92476dc436b141",
+      "checks": {
+        "functional_equivalence_error": true,
+        "success": true,
+        "correct": true,
+        "logical_hash": true,
+        "wall_s": true,
+        "source_unit": true
+      }
+    },
+    {
+      "condition": "TU-P03-4-additive-f853b8c7bb",
+      "control": "linear",
+      "job": "a660e8c5fe21be3ea73f1736",
+      "checks": {
+        "functional_equivalence_error": true,
+        "success": true,
+        "correct": true,
+        "logical_hash": true,
+        "wall_s": true,
+        "source_unit": true
+      }
+    },
+    {
+      "condition": "TU-P03-4-additive-f853b8c7bb",
+      "control": "heuristic",
+      "job": "d8a261d0bd9fc72b801fed32",
+      "checks": {
+        "functional_equivalence_error": true,
+        "success": true,
+        "correct": true,
+        "logical_hash": true,
+        "wall_s": true,
+        "source_unit": true
+      }
+    },
+    {
+      "condition": "TU-P03-4-additive-f853b8c7bb",
+      "control": "softmax",
+      "job": "206fde450d37f64c1dd044e7",
+      "checks": {
+        "functional_equivalence_error": true,
+        "success": true,
+        "correct": true,
+        "logical_hash": true,
+        "wall_s": true,
+        "source_unit": true
+      }
+    },
+    {
+      "condition": "TU-P03-B-4-additive-70b91e9eea",
+      "control": "qcd",
+      "job": "24d073095d4ac8c78d17eb4a",
+      "checks": {
+        "regret": true,
+        "functional_equivalence_error": true,
+        "success": true,
+        "correct": true,
+        "logical_hash": true,
+        "wall_s": true,
+        "source_unit": true
+      }
+    },
+    {
+      "condition": "TU-P03-B-4-additive-70b91e9eea",
+      "control": "scalar",
+      "job": "bf2e59afdd92476dc436b141",
+      "checks": {
+        "regret": true,
+        "functional_equivalence_error": true,
+        "success": true,
+        "correct": true,
+        "logical_hash": true,
+        "wall_s": true,
+        "source_unit": true
+      }
+    },
+    {
+      "condition": "TU-P03-B-4-additive-70b91e9eea",
+      "control": "linear",
+      "job": "a660e8c5fe21be3ea73f1736",
+      "checks": {
+        "regret": true,
+        "functional_equivalence_error": true,
+        "success": true,
+        "correct": true,
+        "logical_hash": true,
+        "wall_s": true,
+        "source_unit": true
+      }
+    },
+    {
+      "condition": "TU-P03-B-4-additive-70b91e9eea",
+      "control": "heuristic",
+      "job": "d8a261d0bd9fc72b801fed32",
+      "checks": {
+        "regret": true,
+        "functional_equivalence_error": true,
+        "success": true,
+        "correct": true,
+        "logical_hash": true,
+        "wall_s": true,
+        "source_unit": true
+      }
+    },
+    {
+      "condition": "TU-P03-B-4-additive-70b91e9eea",
+      "control": "softmax",
+      "job": "206fde450d37f64c1dd044e7",
+      "checks": {
+        "regret": true,
+        "functional_equivalence_error": true,
+        "success": true,
+        "correct": true,
+        "logical_hash": true,
+        "wall_s": true,
+        "source_unit": true
+      }
+    },
+    {
+      "condition": "TU-P04-A-64-uniform-6314f09492",
+      "control": "scan",
+      "job": "b99658345f7ff12c72e98249",
+      "checks": {
+        "amortized_query_s": true,
+        "success": true,
+        "correct": true,
+        "logical_hash": true,
+        "wall_s": true,
+        "source_unit": true
+      }
+    },
+    {
+      "condition": "TU-P04-A-64-uniform-6314f09492",
+      "control": "bvh",
+      "job": "778b11dd8aeed653197987a7",
+      "checks": {
+        "amortized_query_s": true,
+        "success": true,
+        "correct": true,
+        "logical_hash": true,
+        "wall_s": true,
+        "source_unit": true
+      }
+    },
+    {
+      "condition": "TU-P04-A-64-uniform-6314f09492",
+      "control": "compiled",
+      "job": "2d96065e13a140afd141f28a",
+      "checks": {
+        "amortized_query_s": true,
+        "success": true,
+        "correct": true,
+        "logical_hash": true,
+        "wall_s": true,
+        "source_unit": true
+      }
+    },
+    {
+      "condition": "TU-P04-A-64-uniform-6314f09492",
+      "control": "region_map",
+      "job": "47bd97cd023b6b6c222b1ead",
+      "checks": {
+        "amortized_query_s": true,
+        "success": true,
+        "correct": true,
+        "logical_hash": true,
+        "wall_s": true,
+        "source_unit": true
+      }
+    },
+    {
+      "condition": "TU-P04-B-64-sparse-f7cd7bb50e",
+      "control": "dijkstra",
+      "job": "940f964093b52948cfd4bdcb",
+      "checks": {
+        "route_cost": true,
+        "query_s": true,
+        "success": true,
+        "correct": true,
+        "logical_hash": true,
+        "wall_s": true,
+        "source_unit": true
+      }
+    },
+    {
+      "condition": "TU-P04-B-64-sparse-f7cd7bb50e",
+      "control": "hierarchical",
+      "job": "e722611cbbb6f65e840b32f0",
+      "checks": {
+        "route_cost": true,
+        "query_s": true,
+        "success": true,
+        "correct": true,
+        "logical_hash": true,
+        "wall_s": true,
+        "source_unit": true
+      }
+    },
+    {
+      "condition": "TU-P05-8-low-3fa45e8b80",
+      "control": "fifo",
+      "job": "68404f6d4082ec28d030f0ce",
+      "checks": {
+        "makespan": true,
+        "utility": true,
+        "wasted_work": true,
+        "policy_s": true,
+        "recovery_censored": true,
+        "last_completion_tick": true,
+        "success": true,
+        "correct": true,
+        "logical_hash": true,
+        "wall_s": true,
+        "source_unit": true
+      }
+    },
+    {
+      "condition": "TU-P05-8-low-3fa45e8b80",
+      "control": "edf",
+      "job": "a67e11b5ae62d71ad317a763",
+      "checks": {
+        "makespan": true,
+        "utility": true,
+        "wasted_work": true,
+        "policy_s": true,
+        "recovery_censored": true,
+        "last_completion_tick": true,
+        "success": true,
+        "correct": true,
+        "logical_hash": true,
+        "wall_s": true,
+        "source_unit": true
+      }
+    },
+    {
+      "condition": "TU-P05-8-low-3fa45e8b80",
+      "control": "weighted",
+      "job": "fdf9a8a927393108c920d398",
+      "checks": {
+        "makespan": true,
+        "utility": true,
+        "wasted_work": true,
+        "policy_s": true,
+        "recovery_censored": true,
+        "last_completion_tick": true,
+        "success": true,
+        "correct": true,
+        "logical_hash": true,
+        "wall_s": true,
+        "source_unit": true
+      }
+    },
+    {
+      "condition": "TU-P05-8-low-3fa45e8b80",
+      "control": "sid_crc",
+      "job": "574a1362b7cae33b85a02ca4",
+      "checks": {
+        "makespan": true,
+        "utility": true,
+        "wasted_work": true,
+        "policy_s": true,
+        "recovery_censored": true,
+        "last_completion_tick": true,
+        "success": true,
+        "correct": true,
+        "logical_hash": true,
+        "wall_s": true,
+        "source_unit": true
+      }
+    },
+    {
+      "condition": "TU-P05-8-low-3fa45e8b80",
+      "control": "milp",
+      "job": "f44a1a6509c68f4e6a822f77",
+      "checks": {
+        "makespan": true,
+        "utility": true,
+        "wasted_work": true,
+        "policy_s": true,
+        "recovery_censored": true,
+        "last_completion_tick": true,
+        "success": true,
+        "correct": true,
+        "logical_hash": true,
+        "wall_s": true,
+        "source_unit": true
+      }
+    },
+    {
+      "condition": "TU-P02-1000-layered-7592de4856",
+      "control": "full",
+      "job": "89fe20b3481b10f3f808616b",
+      "checks": {
+        "update_s": true,
+        "evaluations": true,
+        "success": true,
+        "correct": true,
+        "logical_hash": true,
+        "wall_s": true,
+        "source_unit": true
+      }
+    },
+    {
+      "condition": "TU-P02-1000-layered-7592de4856",
+      "control": "dirty",
+      "job": "d2fa03f3732ecd113da3e7b4",
+      "checks": {
+        "update_s": true,
+        "evaluations": true,
+        "success": true,
+        "correct": true,
+        "logical_hash": true,
+        "wall_s": true,
+        "source_unit": true
+      }
+    },
+    {
+      "condition": "TU-P02-1000-layered-7592de4856",
+      "control": "memo",
+      "job": "cdaf76ec014924844bbf8c70",
+      "checks": {
+        "update_s": true,
+        "evaluations": true,
+        "success": true,
+        "correct": true,
+        "logical_hash": true,
+        "wall_s": true,
+        "source_unit": true
+      }
+    },
+    {
+      "condition": "TU-P02-1000-layered-7592de4856",
+      "control": "sid",
+      "job": "5af7eb406934d64353efac29",
+      "checks": {
+        "update_s": true,
+        "evaluations": true,
+        "success": true,
+        "correct": true,
+        "logical_hash": true,
+        "wall_s": true,
+        "source_unit": true
+      }
+    },
+    {
+      "condition": "TU-P02-1000-layered-7592de4856",
+      "control": "sid_crc",
+      "job": "902cb6b16cb6fd5b0714f505",
+      "checks": {
+        "update_s": true,
+        "evaluations": true,
+        "success": true,
+        "correct": true,
+        "logical_hash": true,
+        "wall_s": true,
+        "source_unit": true
+      }
+    },
+    {
+      "condition": "TU-P02-1000-layered-7592de4856",
+      "control": "sid_no_reuse",
+      "job": "06f1fd231b87874d2425b721",
+      "checks": {
+        "update_s": true,
+        "evaluations": true,
+        "success": true,
+        "correct": true,
+        "logical_hash": true,
+        "wall_s": true,
+        "source_unit": true
+      }
+    },
+    {
+      "condition": "TU-P06-100-mild-fe25ca0335",
+      "control": "restart",
+      "job": "73cd5f24e196e36056681191",
+      "checks": {
+        "makespan": true,
+        "utility": true,
+        "wasted_work": true,
+        "recovery_ticks": true,
+        "policy_s": true,
+        "recovery_censored": true,
+        "last_completion_tick": true,
+        "success": true,
+        "correct": true,
+        "logical_hash": true,
+        "wall_s": true,
+        "source_unit": true
+      }
+    },
+    {
+      "condition": "TU-P06-100-mild-fe25ca0335",
+      "control": "checkpoint",
+      "job": "0d0afa7374d85f0997efa6b7",
+      "checks": {
+        "makespan": true,
+        "utility": true,
+        "wasted_work": true,
+        "recovery_ticks": true,
+        "policy_s": true,
+        "recovery_censored": true,
+        "last_completion_tick": true,
+        "success": true,
+        "correct": true,
+        "logical_hash": true,
+        "wall_s": true,
+        "source_unit": true
+      }
+    },
+    {
+      "condition": "TU-P06-100-mild-fe25ca0335",
+      "control": "incremental",
+      "job": "4ff2a3b4a2c5a780a041bacc",
+      "checks": {
+        "makespan": true,
+        "utility": true,
+        "wasted_work": true,
+        "recovery_ticks": true,
+        "policy_s": true,
+        "recovery_censored": true,
+        "last_completion_tick": true,
+        "success": true,
+        "correct": true,
+        "logical_hash": true,
+        "wall_s": true,
+        "source_unit": true
+      }
+    },
+    {
+      "condition": "TU-P06-100-mild-fe25ca0335",
+      "control": "sid",
+      "job": "649dfbec5724ad331bc85b86",
+      "checks": {
+        "makespan": true,
+        "utility": true,
+        "wasted_work": true,
+        "recovery_ticks": true,
+        "policy_s": true,
+        "recovery_censored": true,
+        "last_completion_tick": true,
+        "success": true,
+        "correct": true,
+        "logical_hash": true,
+        "wall_s": true,
+        "source_unit": true
+      }
+    },
+    {
+      "condition": "TU-P06-100-mild-fe25ca0335",
+      "control": "sid_crc",
+      "job": "119574685e9fbced49cc248b",
+      "checks": {
+        "makespan": true,
+        "utility": true,
+        "wasted_work": true,
+        "recovery_ticks": true,
+        "policy_s": true,
+        "recovery_censored": true,
+        "last_completion_tick": true,
+        "success": true,
+        "correct": true,
+        "logical_hash": true,
+        "wall_s": true,
+        "source_unit": true
+      }
+    },
+    {
+      "condition": "TU-P06-100-mild-fe25ca0335",
+      "control": "sid_no_reuse",
+      "job": "54eb72fc6d80b99793fee6d6",
+      "checks": {
+        "makespan": true,
+        "utility": true,
+        "wasted_work": true,
+        "recovery_ticks": true,
+        "policy_s": true,
+        "recovery_censored": true,
+        "last_completion_tick": true,
+        "success": true,
+        "correct": true,
+        "logical_hash": true,
+        "wall_s": true,
+        "source_unit": true
+      }
+    },
+    {
+      "condition": "TU-T07-50-low-6459ffb6ec",
+      "control": "B0",
+      "job": "b1ecd74d0205953c1579a862",
+      "checks": {
+        "utility": true,
+        "wasted_work": true,
+        "recovery_ticks": true,
+        "policy_s": true,
+        "recovery_censored": true,
+        "last_completion_tick": true,
+        "success": true,
+        "correct": true,
+        "logical_hash": true,
+        "wall_s": true,
+        "source_unit": true
+      }
+    },
+    {
+      "condition": "TU-T07-50-low-6459ffb6ec",
+      "control": "B1",
+      "job": "1166b51b0fa50ece5782ce9b",
+      "checks": {
+        "utility": true,
+        "wasted_work": true,
+        "recovery_ticks": true,
+        "policy_s": true,
+        "recovery_censored": true,
+        "last_completion_tick": true,
+        "success": true,
+        "correct": true,
+        "logical_hash": true,
+        "wall_s": true,
+        "source_unit": true
+      }
+    },
+    {
+      "condition": "TU-T07-50-low-6459ffb6ec",
+      "control": "C1",
+      "job": "cdfcf00be17906e829d9012b",
+      "checks": {
+        "utility": true,
+        "wasted_work": true,
+        "recovery_ticks": true,
+        "policy_s": true,
+        "recovery_censored": true,
+        "last_completion_tick": true,
+        "success": true,
+        "correct": true,
+        "logical_hash": true,
+        "wall_s": true,
+        "source_unit": true
+      }
+    },
+    {
+      "condition": "TU-T07-50-low-6459ffb6ec",
+      "control": "C2",
+      "job": "a76935cae5b70aff2100e751",
+      "checks": {
+        "utility": true,
+        "wasted_work": true,
+        "recovery_ticks": true,
+        "policy_s": true,
+        "recovery_censored": true,
+        "last_completion_tick": true,
+        "success": true,
+        "correct": true,
+        "logical_hash": true,
+        "wall_s": true,
+        "source_unit": true
+      }
+    },
+    {
+      "condition": "TU-T07-50-low-6459ffb6ec",
+      "control": "C3",
+      "job": "35b2e948fbffc12cb75c786f",
+      "checks": {
+        "utility": true,
+        "wasted_work": true,
+        "recovery_ticks": true,
+        "policy_s": true,
+        "recovery_censored": true,
+        "last_completion_tick": true,
+        "success": true,
+        "correct": true,
+        "logical_hash": true,
+        "wall_s": true,
+        "source_unit": true
+      }
+    },
+    {
+      "condition": "TU-T07-50-low-6459ffb6ec",
+      "control": "C4",
+      "job": "0ff14ffa0b0ae76baba35fa3",
+      "checks": {
+        "utility": true,
+        "wasted_work": true,
+        "recovery_ticks": true,
+        "policy_s": true,
+        "recovery_censored": true,
+        "last_completion_tick": true,
+        "success": true,
+        "correct": true,
+        "logical_hash": true,
+        "wall_s": true,
+        "source_unit": true
+      }
+    },
+    {
+      "condition": "TU-T07-50-low-6459ffb6ec",
+      "control": "C5",
+      "job": "71cc18937bccbf2a668e7238",
+      "checks": {
+        "utility": true,
+        "wasted_work": true,
+        "recovery_ticks": true,
+        "policy_s": true,
+        "recovery_censored": true,
+        "last_completion_tick": true,
+        "success": true,
+        "correct": true,
+        "logical_hash": true,
+        "wall_s": true,
+        "source_unit": true
+      }
+    },
+    {
+      "condition": "TU-T07-50-low-6459ffb6ec",
+      "control": "C6",
+      "job": "b63273a01a3d042577cf60fb",
+      "checks": {
+        "utility": true,
+        "wasted_work": true,
+        "recovery_ticks": true,
+        "policy_s": true,
+        "recovery_censored": true,
+        "last_completion_tick": true,
+        "success": true,
+        "correct": true,
+        "logical_hash": true,
+        "wall_s": true,
+        "source_unit": true
+      }
+    },
+    {
+      "condition": "TU-P01-32-layered-e45fe2b9c7",
+      "control": "fifo",
+      "job": "d3e705da7994e41b77de0bfc",
+      "checks": {
+        "makespan": true,
+        "utility": true,
+        "wasted_work": true,
+        "policy_s": true,
+        "recovery_censored": true,
+        "last_completion_tick": true,
+        "success": true,
+        "correct": true,
+        "logical_hash": true,
+        "wall_s": true,
+        "source_unit": true
+      }
+    },
+    {
+      "condition": "TU-P01-32-layered-e45fe2b9c7",
+      "control": "critical",
+      "job": "1aae815a24adac253359d051",
+      "checks": {
+        "makespan": true,
+        "utility": true,
+        "wasted_work": true,
+        "policy_s": true,
+        "recovery_censored": true,
+        "last_completion_tick": true,
+        "success": true,
+        "correct": true,
+        "logical_hash": true,
+        "wall_s": true,
+        "source_unit": true
+      }
+    },
+    {
+      "condition": "TU-P01-32-layered-e45fe2b9c7",
+      "control": "successors",
+      "job": "820df3834029a5f0705f0da1",
+      "checks": {
+        "makespan": true,
+        "utility": true,
+        "wasted_work": true,
+        "policy_s": true,
+        "recovery_censored": true,
+        "last_completion_tick": true,
+        "success": true,
+        "correct": true,
+        "logical_hash": true,
+        "wall_s": true,
+        "source_unit": true
+      }
+    },
+    {
+      "condition": "TU-P01-32-layered-e45fe2b9c7",
+      "control": "sid",
+      "job": "80278afaeb18ab0cd0c67494",
+      "checks": {
+        "makespan": true,
+        "utility": true,
+        "wasted_work": true,
+        "policy_s": true,
+        "recovery_censored": true,
+        "last_completion_tick": true,
+        "success": true,
+        "correct": true,
+        "logical_hash": true,
+        "wall_s": true,
+        "source_unit": true
+      }
+    },
+    {
+      "condition": "TU-P01-32-layered-e45fe2b9c7",
+      "control": "sid_crc",
+      "job": "0e03869145f67d88c260ce90",
+      "checks": {
+        "makespan": true,
+        "utility": true,
+        "wasted_work": true,
+        "policy_s": true,
+        "recovery_censored": true,
+        "last_completion_tick": true,
+        "success": true,
+        "correct": true,
+        "logical_hash": true,
+        "wall_s": true,
+        "source_unit": true
+      }
+    },
+    {
+      "condition": "TU-P01-32-layered-e45fe2b9c7",
+      "control": "milp",
+      "job": "7b6c38d8fff0481dc9b19974",
+      "checks": {
+        "makespan": true,
+        "utility": true,
+        "wasted_work": true,
+        "policy_s": true,
+        "recovery_censored": true,
+        "last_completion_tick": true,
+        "success": true,
+        "correct": true,
+        "logical_hash": true,
+        "wall_s": true,
+        "source_unit": true
+      }
+    },
+    {
+      "condition": "TU-P01-32-fork-9cbd86928b",
+      "control": "fifo",
+      "job": "c98265548fea24587192dbe3",
+      "checks": {
+        "makespan": true,
+        "utility": true,
+        "wasted_work": true,
+        "policy_s": true,
+        "recovery_censored": true,
+        "last_completion_tick": true,
+        "success": true,
+        "correct": true,
+        "logical_hash": true,
+        "wall_s": true,
+        "source_unit": true
+      }
+    },
+    {
+      "condition": "TU-P01-32-fork-9cbd86928b",
+      "control": "critical",
+      "job": "72e76ee6d21d6679487f96fb",
+      "checks": {
+        "makespan": true,
+        "utility": true,
+        "wasted_work": true,
+        "policy_s": true,
+        "recovery_censored": true,
+        "last_completion_tick": true,
+        "success": true,
+        "correct": true,
+        "logical_hash": true,
+        "wall_s": true,
+        "source_unit": true
+      }
+    },
+    {
+      "condition": "TU-P01-32-fork-9cbd86928b",
+      "control": "successors",
+      "job": "ae28f317ab30fc3529b09de1",
+      "checks": {
+        "makespan": true,
+        "utility": true,
+        "wasted_work": true,
+        "policy_s": true,
+        "recovery_censored": true,
+        "last_completion_tick": true,
+        "success": true,
+        "correct": true,
+        "logical_hash": true,
+        "wall_s": true,
+        "source_unit": true
+      }
+    },
+    {
+      "condition": "TU-P01-32-fork-9cbd86928b",
+      "control": "sid",
+      "job": "b1e0cf42a0d451b4d2dc8e66",
+      "checks": {
+        "makespan": true,
+        "utility": true,
+        "wasted_work": true,
+        "policy_s": true,
+        "recovery_censored": true,
+        "last_completion_tick": true,
+        "success": true,
+        "correct": true,
+        "logical_hash": true,
+        "wall_s": true,
+        "source_unit": true
+      }
+    },
+    {
+      "condition": "TU-P01-32-fork-9cbd86928b",
+      "control": "sid_crc",
+      "job": "461393343e2d3d250cf2f5ec",
+      "checks": {
+        "makespan": true,
+        "utility": true,
+        "wasted_work": true,
+        "policy_s": true,
+        "recovery_censored": true,
+        "last_completion_tick": true,
+        "success": true,
+        "correct": true,
+        "logical_hash": true,
+        "wall_s": true,
+        "source_unit": true
+      }
+    },
+    {
+      "condition": "TU-P01-32-fork-9cbd86928b",
+      "control": "milp",
+      "job": "4e3415741b025733d1bbe052",
+      "checks": {
+        "makespan": true,
+        "utility": true,
+        "wasted_work": true,
+        "policy_s": true,
+        "recovery_censored": true,
+        "last_completion_tick": true,
+        "success": true,
+        "correct": true,
+        "logical_hash": true,
+        "wall_s": true,
+        "source_unit": true
+      }
+    },
+    {
+      "condition": "TU-P01-32-reconvergent-0e592b5e85",
+      "control": "fifo",
+      "job": "0fb364156207e7118d9fde33",
+      "checks": {
+        "makespan": true,
+        "utility": true,
+        "wasted_work": true,
+        "policy_s": true,
+        "recovery_censored": true,
+        "last_completion_tick": true,
+        "success": true,
+        "correct": true,
+        "logical_hash": true,
+        "wall_s": true,
+        "source_unit": true
+      }
+    },
+    {
+      "condition": "TU-P01-32-reconvergent-0e592b5e85",
+      "control": "critical",
+      "job": "3bd9cba4566ee1b330ec2612",
+      "checks": {
+        "makespan": true,
+        "utility": true,
+        "wasted_work": true,
+        "policy_s": true,
+        "recovery_censored": true,
+        "last_completion_tick": true,
+        "success": true,
+        "correct": true,
+        "logical_hash": true,
+        "wall_s": true,
+        "source_unit": true
+      }
+    },
+    {
+      "condition": "TU-P01-32-reconvergent-0e592b5e85",
+      "control": "successors",
+      "job": "560c1bb152db8b4eb2bf88fc",
+      "checks": {
+        "makespan": true,
+        "utility": true,
+        "wasted_work": true,
+        "policy_s": true,
+        "recovery_censored": true,
+        "last_completion_tick": true,
+        "success": true,
+        "correct": true,
+        "logical_hash": true,
+        "wall_s": true,
+        "source_unit": true
+      }
+    },
+    {
+      "condition": "TU-P01-32-reconvergent-0e592b5e85",
+      "control": "sid",
+      "job": "4c0cc2917d9f88c0a3c93541",
+      "checks": {
+        "makespan": true,
+        "utility": true,
+        "wasted_work": true,
+        "policy_s": true,
+        "recovery_censored": true,
+        "last_completion_tick": true,
+        "success": true,
+        "correct": true,
+        "logical_hash": true,
+        "wall_s": true,
+        "source_unit": true
+      }
+    },
+    {
+      "condition": "TU-P01-32-reconvergent-0e592b5e85",
+      "control": "sid_crc",
+      "job": "290fcad1d2a21fef9656b235",
+      "checks": {
+        "makespan": true,
+        "utility": true,
+        "wasted_work": true,
+        "policy_s": true,
+        "recovery_censored": true,
+        "last_completion_tick": true,
+        "success": true,
+        "correct": true,
+        "logical_hash": true,
+        "wall_s": true,
+        "source_unit": true
+      }
+    },
+    {
+      "condition": "TU-P01-32-reconvergent-0e592b5e85",
+      "control": "milp",
+      "job": "f7311c90719daa2b9fca13f2",
+      "checks": {
+        "makespan": true,
+        "utility": true,
+        "wasted_work": true,
+        "policy_s": true,
+        "recovery_censored": true,
+        "last_completion_tick": true,
+        "success": true,
+        "correct": true,
+        "logical_hash": true,
+        "wall_s": true,
+        "source_unit": true
+      }
+    }
+  ],
+  "pdf_sha256": "6ddcc55ebbd97b020ff4593415e9258dcba5e485c708fb9b87f0dfa89eca0575",
+  "pdf_catalog_hash_match": true,
+  "historical": {
+    "poisson_v03": {
+      "accepted": true
+    },
+    "poisson_v04": {
+      "accepted": true,
+      "attempts": 1344,
+      "measured": 1260,
+      "failures": 0
+    },
+    "poisson_v056": {
+      "accepted": true,
+      "attempts": 3264,
+      "failures": 0
+    },
+    "localized": {
+      "verification": {
+        "attempts_verified": 30,
+        "flat_equivalence": true,
+        "native_subset_growth": true,
+        "deterministic_replays": true
+      }
+    },
+    "sid_crc": {
+      "accepted": true,
+      "status": "complete",
+      "advantage_observed": null
+    },
+    "qcd": {
+      "failures": "Invalid scientific outputs excluded from effect estimation and listed; timeouts/missing jobs retained in coverage, never imputed as successes.",
+      "raw_rows": 5975,
+      "invalid_rows": 0,
+      "campaign_status": "complete"
+    },
+    "p6": {
+      "invalid_rows": 0,
+      "campaign_status": "exploratory_complete",
+      "confirmatory": false,
+      "gate": {
+        "pass": false,
+        "reason": "pilot_ceiling_or_floor",
+        "success_rate": 1.0,
+        "confirmatory_seeds": null
+      },
+      "classification": "exploratory_only"
+    }
+  },
+  "qcd_reaggregated": [
+    {
+      "problem": "P1",
+      "family": "beta",
+      "variant": "best-fixed",
+      "metric": "regret",
+      "n": 10,
+      "mean": 0.014999538276451476
+    },
+    {
+      "problem": "P1",
+      "family": "beta",
+      "variant": "executor-scalar",
+      "metric": "regret",
+      "n": 10,
+      "mean": 5.766118953445254e-05
+    },
+    {
+      "problem": "P1",
+      "family": "beta",
+      "variant": "joint-C2",
+      "metric": "regret",
+      "n": 10,
+      "mean": 5.766118953445254e-05
+    },
+    {
+      "problem": "P2",
+      "family": "beta",
+      "variant": "best-fixed",
+      "metric": "brier",
+      "n": 10,
+      "mean": 0.2436951751576825
+    },
+    {
+      "problem": "P2",
+      "family": "beta",
+      "variant": "classical-mlp",
+      "metric": "brier",
+      "n": 10,
+      "mean": 0.2525677590788741
+    },
+    {
+      "problem": "P2",
+      "family": "beta",
+      "variant": "executor-scalar",
+      "metric": "brier",
+      "n": 10,
+      "mean": 0.24843430558732477
+    },
+    {
+      "problem": "P2",
+      "family": "beta",
+      "variant": "joint-C2",
+      "metric": "brier",
+      "n": 10,
+      "mean": 0.24843430558732477
+    },
+    {
+      "problem": "P2",
+      "family": "xor",
+      "variant": "best-fixed",
+      "metric": "brier",
+      "n": 10,
+      "mean": 0.25339532899666284
+    },
+    {
+      "problem": "P2",
+      "family": "xor",
+      "variant": "classical-mlp",
+      "metric": "brier",
+      "n": 10,
+      "mean": 0.26203876935343334
+    },
+    {
+      "problem": "P2",
+      "family": "xor",
+      "variant": "executor-scalar",
+      "metric": "brier",
+      "n": 10,
+      "mean": 0.23629789926516254
+    },
+    {
+      "problem": "P2",
+      "family": "xor",
+      "variant": "joint-C2",
+      "metric": "brier",
+      "n": 10,
+      "mean": 0.23629789926516254
+    }
+  ],
+  "canonical_benchmarks": {
+    "sid": {
+      "rows": 10800,
+      "measured": 10800,
+      "failed": 0,
+      "models": [
+        "full",
+        "incremental",
+        "sid"
+      ],
+      "sizes": [
+        16,
+        64,
+        256
+      ],
+      "seeds": 360,
+      "repetitions": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22",
+        "23",
+        "24",
+        "25",
+        "26",
+        "27",
+        "28",
+        "29"
+      ]
+    },
+    "crc": {
+      "rows": 2700,
+      "measured": 2700,
+      "failed": 0,
+      "models": [
+        "adaptive",
+        "crc",
+        "fifo",
+        "full",
+        "graph",
+        "sid"
+      ],
+      "sizes": [
+        3,
+        5,
+        7,
+        16,
+        64,
+        256
+      ],
+      "seeds": 180,
+      "repetitions": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22",
+        "23",
+        "24",
+        "25",
+        "26",
+        "27",
+        "28",
+        "29"
+      ]
+    }
+  },
+  "t07_interaction": {
+    "estimate": -20.87507016538468,
+    "n": 30,
+    "negative": 22,
+    "positive": 8,
+    "native": {
+      "size": 50,
+      "family": "low",
+      "metric": "utility",
+      "interaction": "CRC × QCD, SID fixed",
+      "n": 30,
+      "estimate": -20.875070165384678,
+      "ci95": [
+        -31.117268103305644,
+        -11.254904294638736
+      ],
+      "bootstrap_resamples": 10000,
+      "p_sign_flip": 0.00029997000299970003,
+      "assumption": "paired exchangeability/symmetry for sign-flip p; percentile instance bootstrap for CI",
+      "scale": "mean paired differences",
+      "reason": "",
+      "primary": false
+    }
+  },
+  "snapshot_comparisons": [
+    {
+      "path": "src/trinity/platform/tu/policies.py",
+      "live_sha256": "68d33031975163445fee00857e8fd6e4e0c7981013063f2a70e93eac3dd4d830",
+      "frozen_sha256": "68d33031975163445fee00857e8fd6e4e0c7981013063f2a70e93eac3dd4d830",
+      "same": true
+    },
+    {
+      "path": "src/trinity/platform/tu/selection.py",
+      "live_sha256": "383913441c8212d42adad620ca47904ca82cf011269cf206495e45b7ed1a6694",
+      "frozen_sha256": "383913441c8212d42adad620ca47904ca82cf011269cf206495e45b7ed1a6694",
+      "same": true
+    },
+    {
+      "path": "src/trinity/platform/tu/analysis.py",
+      "live_sha256": "943794c673af63457314c3604ac57aa25fd876c394422198e49f7db7822b402b",
+      "frozen_sha256": "943794c673af63457314c3604ac57aa25fd876c394422198e49f7db7822b402b",
+      "same": true
+    },
+    {
+      "path": "src/trinity/sid/store.py",
+      "live_sha256": "bdf65b7c2ca4597f6841c4de320e771803ebba727527cfff239f898c8d65c7bb",
+      "frozen_sha256": "bdf65b7c2ca4597f6841c4de320e771803ebba727527cfff239f898c8d65c7bb",
+      "same": true
+    }
+  ],
+  "failures": [],
+  "inputs_changed_during_check": []
+}

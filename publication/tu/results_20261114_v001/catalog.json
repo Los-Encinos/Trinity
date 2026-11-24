@@ -1,0 +1,134 @@
+{
+  "edition_id": "TU-results-cut-20261114-v001",
+  "editorial_build": 7,
+  "recorded_utc": "2026-11-14T20:03:29.882587+00:00",
+  "editorial_system": "Trinity TVS, autoral, r4",
+  "program": "results/tu_main_program_20261113_v001",
+  "program_status": "CLOSED_BY_SCOPE",
+  "cutoff_utc": "2026-11-14T17:29:47.947030+00:00",
+  "closure_utc": "2026-11-14T19:34:02.184073+00:00",
+  "primary_conditions": 11,
+  "primary_attempts": 7080,
+  "warmups": 1770,
+  "measured_repetitions": 5310,
+  "primary_runner_hours": 10.611292844611114,
+  "independent_means_verified": 617,
+  "scope_counts": {
+    "PRINCIPAL_COMPLETA": 11,
+    "PILOTO_COMPLEMENTARIO": 1,
+    "SIN_EJECUCION_EN_ESTE_PROGRAMA": 131
+  },
+  "supplementary": {
+    "id": "TU-P01-1000-layered-62d9205c13",
+    "phase": "pilot",
+    "size": 1000,
+    "status": "COMPLETED",
+    "elapsed_s": 9262.955089900002,
+    "planned": 100,
+    "statuses": {
+      "COMPLETED_VALID": 100
+    }
+  },
+  "new_campaigns_admitted_after_scope_decision": 0,
+  "active_scientific_workers": [],
+  "pdf_pages": 25,
+  "figures": 15,
+  "tables": 10,
+  "human_scientific_approval": "PENDIENTE",
+  "human_editorial_approval": "PENDIENTE",
+  "accepted": false,
+  "html_review": "Static verification passed; browser preview blocked by local URL policy",
+  "preservation": {
+    "local": "Verified content-addressed files and source archive",
+    "external_backup": "NOT_VERIFIED"
+  },
+  "artifacts": {
+    "Trinity_TU_Resultados_Al_Corte_v1.pdf": {
+      "path": "output/pdf/Trinity_TU_Resultados_20261114_v007/Trinity_TU_Resultados_Al_Corte_v1.pdf",
+      "sha256": "6ddcc55ebbd97b020ff4593415e9258dcba5e485c708fb9b87f0dfa89eca0575",
+      "bytes": 2752917
+    },
+    "Trinity_TU_Resultados_Al_Corte_v1.html": {
+      "path": "output/pdf/Trinity_TU_Resultados_20261114_v007/Trinity_TU_Resultados_Al_Corte_v1.html",
+      "sha256": "9e6c0708505983fa4373fae44d9ea4404323e54ddd677b702e892c71bcea827b",
+      "bytes": 4464085
+    },
+    "sources.zip": {
+      "path": "output/pdf/Trinity_TU_Resultados_20261114_v007/sources.zip",
+      "sha256": "ef2beb30b2ecdc1ae85bd7adcb45a90b00203fb8560de99d798f3d07c49bbe1a",
+      "bytes": 193878080
+    },
+    "build_manifest.json": {
+      "path": "output/pdf/Trinity_TU_Resultados_20261114_v007/build_manifest.json",
+      "sha256": "e354343962ddabdeaa09da182101d8389d814932dd170a019ef2bdf67d45fc9f",
+      "bytes": 3711
+    },
+    "verification-final.json": {
+      "path": "output/pdf/Trinity_TU_Resultados_20261114_v007/verification-final.json",
+      "sha256": "efd7a6e8fb08463e64d0cf6ebca91d5d47c97ed7c0f7649303c0f775d152ad33",
+      "bytes": 1578
+    },
+    "visual-review.json": {
+      "path": "output/pdf/Trinity_TU_Resultados_20261114_v007/visual-review.json",
+      "sha256": "95a67a6787419dec81b3ff1b6cee6a0ff8b3ae4907f26b0302e881163d43f874",
+      "bytes": 1989
+    }
+  },
+  "primary_bundles": [
+    {
+      "condition": "TU-P03-4-additive-f853b8c7bb",
+      "source_hash": "2b495292755047dde0a701116e2e34e45568f33e9ef837f317997adef847b5b7",
+      "original_bundle": "C:\\Users\\unesp\\OneDrive\\Desktop\\Proyectos\\Proyectos_Source\\Trinity\\results\\tu_main_program_20261113_v001\\campaigns\\TU-P03-4-additive-f853b8c7bb\\main"
+    },
+    {
+      "condition": "TU-P03-B-4-additive-70b91e9eea",
+      "source_hash": "2b495292755047dde0a701116e2e34e45568f33e9ef837f317997adef847b5b7",
+      "original_bundle": "C:\\Users\\unesp\\OneDrive\\Desktop\\Proyectos\\Proyectos_Source\\Trinity\\results\\tu_main_program_20261113_v001\\campaigns\\TU-P03-B-4-additive-70b91e9eea\\main"
+    },
+    {
+      "condition": "TU-P04-A-64-uniform-6314f09492",
+      "source_hash": "2b495292755047dde0a701116e2e34e45568f33e9ef837f317997adef847b5b7",
+      "original_bundle": "C:\\Users\\unesp\\OneDrive\\Desktop\\Proyectos\\Proyectos_Source\\Trinity\\results\\tu_main_program_20261113_v001\\campaigns\\TU-P04-A-64-uniform-6314f09492\\main"
+    },
+    {
+      "condition": "TU-P04-B-64-sparse-f7cd7bb50e",
+      "source_hash": "2b495292755047dde0a701116e2e34e45568f33e9ef837f317997adef847b5b7",
+      "original_bundle": "C:\\Users\\unesp\\OneDrive\\Desktop\\Proyectos\\Proyectos_Source\\Trinity\\results\\tu_main_program_20261113_v001\\campaigns\\TU-P04-B-64-sparse-f7cd7bb50e\\main"
+    },
+    {
+      "condition": "TU-P05-8-low-3fa45e8b80",
+      "source_hash": "2b495292755047dde0a701116e2e34e45568f33e9ef837f317997adef847b5b7",
+      "original_bundle": "C:\\Users\\unesp\\OneDrive\\Desktop\\Proyectos\\Proyectos_Source\\Trinity\\results\\tu_main_program_20261113_v001\\campaigns\\TU-P05-8-low-3fa45e8b80\\main"
+    },
+    {
+      "condition": "TU-P02-1000-layered-7592de4856",
+      "source_hash": "d13693a337cab79c376408a9070c191f66bd032d7d035c66012624eb80131588",
+      "original_bundle": "C:\\Users\\unesp\\OneDrive\\Desktop\\Proyectos\\Proyectos_Source\\Trinity\\results\\tu_main_program_20261113_v001\\campaigns\\TU-P02-1000-layered-7592de4856\\main"
+    },
+    {
+      "condition": "TU-P06-100-mild-fe25ca0335",
+      "source_hash": "2b495292755047dde0a701116e2e34e45568f33e9ef837f317997adef847b5b7",
+      "original_bundle": "C:\\Users\\unesp\\OneDrive\\Desktop\\Proyectos\\Proyectos_Source\\Trinity\\results\\tu_main_program_20261113_v001\\campaigns\\TU-P06-100-mild-fe25ca0335\\main"
+    },
+    {
+      "condition": "TU-T07-50-low-6459ffb6ec",
+      "source_hash": "2b495292755047dde0a701116e2e34e45568f33e9ef837f317997adef847b5b7",
+      "original_bundle": "C:\\Users\\unesp\\OneDrive\\Desktop\\Proyectos\\Proyectos_Source\\Trinity\\results\\tu_main_program_20261113_v001\\campaigns\\TU-T07-50-low-6459ffb6ec\\main"
+    },
+    {
+      "condition": "TU-P01-32-layered-e45fe2b9c7",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "original_bundle": "C:\\Users\\unesp\\OneDrive\\Desktop\\Proyectos\\Proyectos_Source\\Trinity\\results\\tu_main_program_20261113_v001\\campaigns\\TU-P01-32-layered-e45fe2b9c7\\main"
+    },
+    {
+      "condition": "TU-P01-32-fork-9cbd86928b",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "original_bundle": "C:\\Users\\unesp\\OneDrive\\Desktop\\Proyectos\\Proyectos_Source\\Trinity\\results\\tu_main_program_20261113_v001\\campaigns\\TU-P01-32-fork-9cbd86928b\\main"
+    },
+    {
+      "condition": "TU-P01-32-reconvergent-0e592b5e85",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "original_bundle": "C:\\Users\\unesp\\OneDrive\\Desktop\\Proyectos\\Proyectos_Source\\Trinity\\results\\tu_main_program_20261113_v001\\campaigns\\TU-P01-32-reconvergent-0e592b5e85\\main"
+    }
+  ]
+}

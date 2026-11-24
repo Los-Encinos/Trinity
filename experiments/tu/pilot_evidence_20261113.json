@@ -1,0 +1,177 @@
+{
+  "schema_version": 1,
+  "protocol": "TU-0.1",
+  "state": "initial_pilots_complete_legacy_regression_pending",
+  "scope": "Initial existing pilot templates; first size/family plus P03-B; other scales/families pending",
+  "protocol_sha256": "2e5d5a2b0a9a031fea126a9cd71de98277943da40cee8ec262dd6df89363f4b3",
+  "report": {
+    "path": "C:\\Users\\unesp\\OneDrive\\Desktop\\Proyectos\\Proyectos_Source\\Trinity\\docs\\Trinity_TU_Pilotos_20261113.md",
+    "sha256": "128c980c3ae5a695de6bf9b0083c091b410b64e5ba3c0cf61a36761e27441e1e"
+  },
+  "pilots": [
+    {
+      "pilot": "TU-P03",
+      "source_hash": "2b495292755047dde0a701116e2e34e45568f33e9ef837f317997adef847b5b7",
+      "manifest_sha256": "bb2b5265f9c94bca891520385f811d164b6388a4e353479e23330b060a7c8955",
+      "audit_sha256": "9f9da4b8db24b8b057f4836e801ef8c3674e64dd0587f3736d32bf121bf0abd8",
+      "audit_pass": true,
+      "technical_complete": true,
+      "statuses": {
+        "COMPLETED_VALID": 100
+      }
+    },
+    {
+      "pilot": "TU-P03-B",
+      "source_hash": "2b495292755047dde0a701116e2e34e45568f33e9ef837f317997adef847b5b7",
+      "manifest_sha256": "eff31b64e5eec51567d9cee14a25c930896f5f1ca5677680adf1d34fe2561e04",
+      "audit_sha256": "9f9da4b8db24b8b057f4836e801ef8c3674e64dd0587f3736d32bf121bf0abd8",
+      "audit_pass": true,
+      "technical_complete": true,
+      "statuses": {
+        "COMPLETED_VALID": 100
+      }
+    },
+    {
+      "pilot": "TU-P04-A",
+      "source_hash": "2b495292755047dde0a701116e2e34e45568f33e9ef837f317997adef847b5b7",
+      "manifest_sha256": "831dedda3d33a2e37eebffb795b952df00251cd58f886aac31660cb436498976",
+      "audit_sha256": "c5a8bf22c5083f4e66b5c878f6cec0345d0eb1d0c252282352e3f294cc3f9e15",
+      "audit_pass": true,
+      "technical_complete": true,
+      "statuses": {
+        "COMPLETED_VALID": 80
+      }
+    },
+    {
+      "pilot": "TU-P04-B",
+      "source_hash": "2b495292755047dde0a701116e2e34e45568f33e9ef837f317997adef847b5b7",
+      "manifest_sha256": "e8221d7ecc31522742f63627dc36e6815d3680cd952345b57999ecf523bdacef",
+      "audit_sha256": "acf80c1fdefdbc3b8d9e431e8d0bda8df0929ebbe43857a6370e25abd634e719",
+      "audit_pass": true,
+      "technical_complete": true,
+      "statuses": {
+        "COMPLETED_VALID": 40
+      }
+    },
+    {
+      "pilot": "TU-P05",
+      "source_hash": "2b495292755047dde0a701116e2e34e45568f33e9ef837f317997adef847b5b7",
+      "manifest_sha256": "0cab21ab0e99652851436b3d8d9e1e9824b106bedd8c30e9fa4288ecad0dd753",
+      "audit_sha256": "092b31a9aa816e5247dcffcf009c8438477b90adf59d359718ebbf50ab50bf27",
+      "audit_pass": true,
+      "technical_complete": true,
+      "statuses": {
+        "COMPLETED_VALID": 100
+      }
+    },
+    {
+      "pilot": "TU-P06",
+      "source_hash": "2b495292755047dde0a701116e2e34e45568f33e9ef837f317997adef847b5b7",
+      "manifest_sha256": "b7d3fdd4fce261eac6e6cc480f92725c9609ee802c458dc4895977e992df7125",
+      "audit_sha256": "23e2de29af1971f3846d89558227a51d8fffc81372dedee3a9ad5a1e5ffc77f8",
+      "audit_pass": true,
+      "technical_complete": true,
+      "statuses": {
+        "COMPLETED_VALID": 120
+      }
+    },
+    {
+      "pilot": "TU-T07",
+      "source_hash": "2b495292755047dde0a701116e2e34e45568f33e9ef837f317997adef847b5b7",
+      "manifest_sha256": "e0b42933fc92b9eb127c4ce633cc078309c1598fb79bf00724d3998ae725e9f9",
+      "audit_sha256": "6161d5372534df90493c530bdabad68ddf2db5cbc4ae2fdacbccc80a8e7eba4c",
+      "audit_pass": true,
+      "technical_complete": true,
+      "statuses": {
+        "COMPLETED_VALID": 160
+      }
+    },
+    {
+      "pilot": "TU-P01",
+      "source_hash": "2b495292755047dde0a701116e2e34e45568f33e9ef837f317997adef847b5b7",
+      "manifest_sha256": "00091ddddb11aa036cd776ef0b4290c0f79d7dec062bbed48802937d3cc81039",
+      "audit_sha256": "184d11dfa0e7174a7bf30e4e0554cbb38671eab4e74a29b7529cb29e3474ce0c",
+      "audit_pass": true,
+      "technical_complete": false,
+      "statuses": {
+        "COMPLETED_VALID": 113,
+        "TIMEOUT": 7
+      }
+    },
+    {
+      "pilot": "TU-P02",
+      "source_hash": "d13693a337cab79c376408a9070c191f66bd032d7d035c66012624eb80131588",
+      "manifest_sha256": "3c582e2dd5a4627a612caddb55a636521b5b67416bb4b00656fdf9cb51cbc1e7",
+      "audit_sha256": "8534e840ab99cf9775e4f90b35d1efa1afb8541ae769c97a9b8481416867a2d7",
+      "audit_pass": true,
+      "technical_complete": true,
+      "statuses": {
+        "COMPLETED_VALID": 120
+      }
+    }
+  ],
+  "main_launches": {
+    "path": "C:\\Users\\unesp\\OneDrive\\Desktop\\Proyectos\\Proyectos_Source\\Trinity\\results\\tu_pilots_20261113_run03\\main_launches.json",
+    "sha256": "ebf15481347f133f8ffb264aeed1fd391458057dcda92df62b342284bdd98f29"
+  },
+  "main_prepared": 8,
+  "main_executed": 0,
+  "global_compatibility_closure": false,
+  "prior_design_matches_preregistrations": true,
+  "preservation": {
+    "path": "C:\\Users\\unesp\\OneDrive\\Desktop\\Proyectos\\Proyectos_Source\\Trinity\\results\\tu_pilots_20261113_run03\\preservation.json",
+    "sha256": "429390e05943e248cb05023711da2acb2a17fe7e0cf8df2794a93064bdb2d935"
+  },
+  "diagnostic_cache_incident": {
+    "path": "C:\\Users\\unesp\\OneDrive\\Desktop\\Proyectos\\Proyectos_Source\\Trinity\\results\\tu_pilots_20261113_run03\\cache_restoration.json",
+    "sha256": "9c191095b395501aa248e8e1824da5017e77018bfffa798810aabea4eeb3cb00"
+  },
+  "regression": {
+    "path": "C:\\Users\\unesp\\OneDrive\\Desktop\\Proyectos\\Proyectos_Source\\Trinity\\results\\tu_pilots_regression_20261113_run02\\regression.json",
+    "sha256": "bf043c0477b60fe86171f7b2e2e670b3cd7398b3ca819be34ab2167ee26b48e0",
+    "source_hash": "d13693a337cab79c376408a9070c191f66bd032d7d035c66012624eb80131588",
+    "passed_tests": 719,
+    "failed_tests": 1,
+    "clean_full_regression": false,
+    "isolated_diagnostic": {
+      "pass": true,
+      "scope": "Isolated diagnostic; does not overwrite or convert the failed full regression",
+      "source_hash": "d13693a337cab79c376408a9070c191f66bd032d7d035c66012624eb80131588",
+      "original": "C:\\Users\\unesp\\OneDrive\\Desktop\\Proyectos\\Proyectos_Source\\Trinity\\results\\tu_pilots_regression_20261113_run02\\regression.json",
+      "supervisor": {
+        "wall_time_s": 37.634741800000484,
+        "peak_rss_bytes": 268759040,
+        "rss_sampling_period_s": 0.025,
+        "rss_samples": 498,
+        "unavailable_samples": 2,
+        "exit_code": 0,
+        "termination_reason": null,
+        "command": [
+          "C:\\Users\\unesp\\OneDrive\\Desktop\\Proyectos\\Proyectos_Source\\Trinity\\.venv\\Scripts\\python.exe",
+          "-m",
+          "pytest",
+          "-q",
+          "tests/test_integrated_protocol.py::test_exclusive_record_archives_sources_traces_certificates_and_regression"
+        ],
+        "measurement_scope": "fresh_process_and_descendants_including_startup",
+        "observed_cpu_s": 11.015625,
+        "cpu_method": "sum of last observed cumulative user+system CPU per PID/create_time; lower bound for exited unsampled intervals",
+        "cpu_processes_observed": 8,
+        "first_sample_s": 0.031212900001264643,
+        "last_sample_s": 37.609199600003194,
+        "max_sampling_gap_s": 0.35957889999554027,
+        "effective_limits": {
+          "timeout_s": 300,
+          "memory_bytes": 17179869184,
+          "numerical_threads": 1
+        }
+      }
+    }
+  },
+  "storage": {
+    "local_bundles_verified": true,
+    "external_backup_verified": false
+  },
+  "prior_implementation_catalog": "experiments/tu/implementation_evidence.json",
+  "interpretation": "exploratory; no quantum or general performance advantage established"
+}

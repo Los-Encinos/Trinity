@@ -7,6 +7,8 @@ from .model import SidPlan
 from .operators import OperatorRegistry
 from .types import CODEC, digest
 
+COMPILE_ALGORITHM = "sid-kahn-layers-v2"
+
 
 @dataclass(frozen=True, slots=True)
 class CompiledPlan:
@@ -92,16 +94,26 @@ def compile_plan(
     pending = {
         d.operation_id: {producers[k] for k in d.inputs if k in producers} for d in plan.derivations
     }
+    # Preserve the historical lexicographic order *within topological layers*.
+    # Adjacencies replace repeated full scans, including on long chains.
+    children = {key: [] for key in pending}
+    indegrees = {key: len(deps) for key, deps in pending.items()}
+    for child, parents in pending.items():
+        for parent in parents:
+            children[parent].append(child)
+    ready = sorted(key for key, degree in indegrees.items() if not degree)
     order = []
-    while pending:
-        ready = sorted(key for key, deps in pending.items() if not deps)
-        if not ready:
-            raise ValueError("instantaneous dependency cycle")
+    while ready:
+        following = []
         order.extend(ready)
-        for key in ready:
-            del pending[key]
-        for deps in pending.values():
-            deps.difference_update(ready)
+        for parent in ready:
+            for child in children[parent]:
+                indegrees[child] -= 1
+                if indegrees[child] == 0:
+                    following.append(child)
+        ready = sorted(following)
+    if len(order) != len(operations):
+        raise ValueError("instantaneous dependency cycle")
     if port_catalog is not None:
         port_catalog.validate(plan)
     elif any(v.role == "imported" for v in plan.variables):

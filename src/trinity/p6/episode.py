@@ -20,11 +20,20 @@ class ConformanceIncident(RuntimeError):
     """An experiment-invalidating discrepancy, never an ordinary failed task."""
 
 
-def execute_episode(scenario: Scenario, arm: str, models: dict, config: dict, mode: str):
+def execute_episode(
+    scenario: Scenario,
+    arm: str,
+    models: dict,
+    config: dict,
+    mode: str,
+    *,
+    runtime=None,
+    planner=None,
+):
     started = time.perf_counter()
     deadline = started + config["episode_timeout_s"]
-    runtime = Runtime(scenario)
-    planner = Planner(arm, models, ttl=config["ttl"])
+    runtime = Runtime(scenario) if runtime is None else runtime
+    planner = Planner(arm, models, ttl=config["ttl"]) if planner is None else planner
     setup_s = time.perf_counter() - started
     latencies = []
     illegal_proposals = 0

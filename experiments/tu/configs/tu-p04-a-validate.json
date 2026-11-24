@@ -1,0 +1,20 @@
+{
+  "schema_version": 2,
+  "protocol_version": "TU-0.1",
+  "experiment_id": "TU-P04-A",
+  "phase": "validate",
+  "sizes": [
+    64
+  ],
+  "families": [
+    "uniform"
+  ],
+  "controls": [
+    "scan",
+    "bvh",
+    "compiled",
+    "region_map"
+  ],
+  "repetitions": 3,
+  "instances": 1
+}

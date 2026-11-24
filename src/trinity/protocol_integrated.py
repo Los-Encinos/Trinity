@@ -256,8 +256,9 @@ async def _cancellation():
         before = registry.state
         async with TrinityEngine(registry, delivery_hook=transport) as engine:
             engine.submit(cooperative_problem("waiting", timeout=0.04 if label == "absent" else 5))
-            await blocked.wait()
             if label == "absent":
+                # Expiry can precede delivery. No client wait may drive this deadline,
+                # and a delivery handshake is unreachable once the runner has expired.
                 await engine.runs["waiting"].runner  # no result-wait client drives expiry
                 result = await engine.wait("waiting")
                 checks.equal(label + "/status", result.status, "failed")
@@ -266,6 +267,7 @@ async def _cancellation():
                 checks.equal(label + "/retry", (await engine.wait("retry")).value, True)
                 checks.equal(label + "/history", engine.progress("waiting")["status"], "failed")
             else:
+                await blocked.wait()
                 if label == "concurrent":
                     engine.submit(cooperative_problem("continues"))
                     checks.equal(

@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "protocol": "TU-0.1",
+  "state": "implemented_with_explicit_capability_limits",
+  "scientific_protocol_sha256": "2e5d5a2b0a9a031fea126a9cd71de98277943da40cee8ec262dd6df89363f4b3",
+  "verification": [
+    {
+      "kind": "full_regression",
+      "passed_tests": 716,
+      "bundle": "C:\\Users\\unesp\\OneDrive\\Desktop\\Proyectos\\Proyectos_Source\\Trinity\\results\\tu_final_regression_v0_1_20261112_run03",
+      "report_sha256": "5fd8742f983ed089e664945103c4c4c6a013d4299f171d92bb26b891323ce7a2",
+      "archive_sha256": "accd25e9cced9891da8143cd02d12cf7078d4f42225465507e1f89d7cb50d29b",
+      "source_hash": "dc9653db0d926985223777769aae55f8448418fd92464832a86826fd601ce1b8",
+      "scope": "full regression from immutable implementation, including missing-pair analysis; no pilot/main campaigns",
+      "integrity_pass": true
+    },
+    {
+      "kind": "final_TU_review",
+      "passed_tests": 39,
+      "bundle": "C:\\Users\\unesp\\OneDrive\\Desktop\\Proyectos\\Proyectos_Source\\Trinity\\results\\tu_final_review_v0_1_20261112_run04",
+      "report_sha256": "902386cf9765ffc09161eb2be6a63019b6da1923c910ce6a199907a0735688f8",
+      "archive_sha256": "7390559e03e3f0a5ae384db1e9e33a2eb754855c270647e02015ba536129082a",
+      "source_hash": "dc08f60e3f78fe6db872fd45446617dca1b1bb21258e42b6d186f3b06a6ca792",
+      "scope": "final TU regression after conservative Holm handling of missing primary contrasts",
+      "integrity_pass": true
+    }
+  ],
+  "current_executable_sources_match_final_snapshot": true,
+  "executable_source_count": 207,
+  "experiments": {
+    "TU-P01": {
+      "implementation": "available",
+      "software_conformance": "verified",
+      "pilot": "not_executed",
+      "main": "not_executed"
+    },
+    "TU-P02": {
+      "implementation": "available",
+      "software_conformance": "verified",
+      "pilot": "not_executed",
+      "main": "not_executed"
+    },
+    "TU-P03": {
+      "implementation": "available",
+      "software_conformance": "verified",
+      "pilot": "not_executed",
+      "main": "not_executed"
+    },
+    "TU-P04-A": {
+      "implementation": "available",
+      "software_conformance": "verified",
+      "pilot": "not_executed",
+      "main": "not_executed"
+    },
+    "TU-P04-B": {
+      "implementation": "available",
+      "software_conformance": "verified",
+      "pilot": "not_executed",
+      "main": "not_executed"
+    },
+    "TU-P05": {
+      "implementation": "available",
+      "software_conformance": "verified",
+      "pilot": "not_executed",
+      "main": "not_executed"
+    },
+    "TU-P06": {
+      "implementation": "available",
+      "software_conformance": "verified",
+      "pilot": "not_executed",
+      "main": "not_executed"
+    },
+    "TU-T07": {
+      "implementation": "available",
+      "software_conformance": "verified",
+      "pilot": "not_executed",
+      "main": "not_executed"
+    }
+  },
+  "capability_limits": {
+    "TU-T07.B2": "exact instantaneous admission enumeration up to 12 tasks; global dynamic-horizon optimizer not implemented",
+    "scales": "pilot viability and preregistration gates required before main",
+    "evidence": "software verification does not establish performance or quantum advantage"
+  },
+  "qcd_kernel_modified": false,
+  "qcd_training_source_sha256": "99d1beaeaba25fbdb702f6336dd8816b529c8ee89a545c98fe875286c30a5a21",
+  "preservation": {
+    "local": true,
+    "external_backup_verified": false
+  },
+  "documents": [
+    "docs/Trinity_TU_Implementacion_v0_1.md",
+    "docs/Trinity_TU_Verificacion_v0_1.md"
+  ]
+}

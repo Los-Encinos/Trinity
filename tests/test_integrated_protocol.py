@@ -118,6 +118,23 @@ def test_exclusive_record_archives_sources_traces_certificates_and_regression(
         record.execute_integrated_protocol(output, ["again"])
 
 
+def test_cancellation_scenario_accepts_expiry_before_delivery(monkeypatch):
+    original = protocol.cooperative_problem
+    injected = []
+
+    def expire_before_delivery(*args, **kwargs):
+        if kwargs.get("timeout") == 0.04:
+            kwargs["timeout"] = 1e-12
+            injected.append(True)
+        return original(*args, **kwargs)
+
+    monkeypatch.setattr(protocol, "cooperative_problem", expire_before_delivery)
+    checks, records = asyncio.run(asyncio.wait_for(protocol._cancellation(), 5))
+    assert injected
+    assert all(check["passed"] for check in checks.items)
+    assert records["absent"]
+
+
 def test_skipped_regression_and_custom_grid_cannot_close_full_protocol(tmp_path, monkeypatch):
     skipped = record.execute_integrated_protocol(tmp_path / "skip", ["test"], regression=False)
     assert not skipped["passed"] and skipped["milestones"]["A2-primary"] == "not_closed"
@@ -193,7 +210,8 @@ def test_cli_records_development_run_refuses_existing_output_and_invalid_grid(tm
         "--output",
         str(tmp_path / "run"),
     ]
-    result = subprocess.run(command, cwd=ROOT, capture_output=True, text=True, timeout=30)
+    # Source/evidence archiving is I/O-bound and lies outside scenario deadlines.
+    result = subprocess.run(command, cwd=ROOT, capture_output=True, text=True, timeout=120)
     assert result.returncode == 1, result.stderr
     assert not json.loads(result.stdout)["passed"]
     again = subprocess.run(command, cwd=ROOT, capture_output=True, text=True, timeout=30)

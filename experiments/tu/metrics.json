@@ -1,0 +1,248 @@
+{
+  "COR-01": {
+    "category": "Correctitud",
+    "name": "Tasa de éxito",
+    "unit": "%",
+    "definition": "Instancias que alcanzan la condición de éxito predefinida / instancias intentadas. No confundir con % de tareas completadas."
+  },
+  "COR-02": {
+    "category": "Correctitud",
+    "name": "Tasa de resultados válidos",
+    "unit": "%",
+    "definition": "Resultados publicados que pasan el validador / resultados publicados; anotar denominador."
+  },
+  "COR-03": {
+    "category": "Correctitud",
+    "name": "Violaciones de restricciones",
+    "unit": "cantidad",
+    "definition": "Violaciones **efectivamente cometidas** por clase: precedencia, capacidad, autorización, consistencia, ruta. Rechazos preventivos se registran aparte."
+  },
+  "COR-04": {
+    "category": "Correctitud",
+    "name": "Errores y fallos de ejecución",
+    "unit": "cantidad",
+    "definition": "Excepciones no previstas, timeout, OOM, abortos y estado de cada fallo. Separar perturbaciones **inyectadas** de fallos del software."
+  },
+  "REN-01": {
+    "category": "Rendimiento",
+    "name": "Tiempo total de ejecución",
+    "unit": "ms / s",
+    "definition": "Tiempo de pared para resolver la unidad; separar `setup`, `planificación`, `actualización`, `ejecución simulada` y `validación`."
+  },
+  "REN-02": {
+    "category": "Rendimiento",
+    "name": "Latencia mediana, p95, p99",
+    "unit": "ms",
+    "definition": "Distribución por **operación comparable** (decisión, consulta, actualización, etc.); usar percentiles de observaciones, no de promedios de run."
+  },
+  "REN-03": {
+    "category": "Rendimiento",
+    "name": "Speedup frente al control",
+    "unit": "×",
+    "definition": "`T_control / T_variante` con mismo trabajo y misma validez. Mayor que 1 favorece variante; reportar IC."
+  },
+  "REN-04": {
+    "category": "Rendimiento",
+    "name": "Throughput",
+    "unit": "tareas/s",
+    "definition": "Unidades **útiles y válidas** por segundo real; anotar si tareas, decisiones o consultas."
+  },
+  "REN-05": {
+    "category": "Rendimiento",
+    "name": "Tiempo de inicialización",
+    "unit": "ms",
+    "definition": "Construcción de estructuras, carga de configuraciones, compilación/precálculo de topología y preparación del modelo."
+  },
+  "REC-01": {
+    "category": "Recursos",
+    "name": "Tiempo de CPU",
+    "unit": "ms / s",
+    "definition": "Tiempo CPU de proceso y descendientes atribuibles al trabajo."
+  },
+  "REC-02": {
+    "category": "Recursos",
+    "name": "Memoria máxima utilizada",
+    "unit": "MiB",
+    "definition": "Pico de RSS (o métrica equivalente documentada) de proceso y descendientes; evitar doble conteo."
+  },
+  "REC-03": {
+    "category": "Recursos",
+    "name": "Operaciones computacionales",
+    "unit": "cantidad por tipo",
+    "definition": "Evaluaciones, recomputaciones, lecturas, SELECT, propuestas CRC, validaciones, búsquedas, consultas de geometría y demás tipos instrumentados."
+  },
+  "REC-04": {
+    "category": "Recursos",
+    "name": "Utilización de CPU",
+    "unit": "%",
+    "definition": "Uso medio y, si útil, pico; indicar normalización por núcleos lógicos."
+  },
+  "ESC-01": {
+    "category": "Complejidad",
+    "name": "Tamaño del problema",
+    "unit": "entidades/tareas",
+    "definition": "Vector de dimensiones relevante: nodos, aristas, densidad, recursos, regiones, eventos, candidatos, profundidad."
+  },
+  "ESC-02": {
+    "category": "Complejidad",
+    "name": "Complejidad teórica",
+    "unit": "Big O",
+    "definition": "Cota derivada **del algoritmo concreto instrumentado**, no de Trinity como marca ni de un ajuste estadístico."
+  },
+  "ESC-03": {
+    "category": "Complejidad",
+    "name": "Exponente empírico de crecimiento",
+    "unit": "b",
+    "definition": "Ajustar `T(n) ≈ a·n^b` solo en familia de escalado controlada; reportar rango, ajuste y sensibilidad; no identificarlo con Big O."
+  },
+  "ESC-04": {
+    "category": "Complejidad",
+    "name": "Crecimiento de memoria",
+    "unit": "MiB vs tamaño",
+    "definition": "Curva de pico de memoria, incluyendo estructuras auxiliares y cachés."
+  },
+  "ESC-05": {
+    "category": "Complejidad",
+    "name": "Escalabilidad del throughput",
+    "unit": "tareas/s vs tamaño",
+    "definition": "Evolución de trabajo válido por segundo al variar tamaño o concurrencia."
+  },
+  "CAL-01": {
+    "category": "Calidad",
+    "name": "Valor de función objetivo",
+    "unit": "según problema",
+    "definition": "Makespan, coste de ruta, utilidad, trabajo perdido, etc., con sentido de optimización explícito."
+  },
+  "CAL-02": {
+    "category": "Calidad",
+    "name": "Optimality gap",
+    "unit": "%",
+    "definition": "Con óptimo exacto J*: minimización 100*(J-J*)/max(abs(J*),epsilon); maximización 100*(J*-J)/max(abs(J*),epsilon); N/A sin óptimo certificado."
+  },
+  "CAL-03": {
+    "category": "Calidad",
+    "name": "Regret acumulado",
+    "unit": "recompensa",
+    "definition": "`Σ_t [U_t(a*_t) − U_t(a_t)]` cuando existe acción óptima evaluable bajo la **misma información/estado**; no llamar regret a una mera diferencia entre políticas."
+  },
+  "CAL-04": {
+    "category": "Calidad",
+    "name": "Precisión / error",
+    "unit": "según problema",
+    "definition": "Exactitud numérica, errores de predicción o desviación de referencia, con tolerancia especificada."
+  },
+  "EST-01": {
+    "category": "Estructura",
+    "name": "Esferas y regiones activas",
+    "unit": "cantidad / %",
+    "definition": "Estructuras auténticamente activadas/consultadas; reportar ocupación, no regiones ficticias del escenario como si fueran esferas Trinity."
+  },
+  "EST-02": {
+    "category": "Estructura",
+    "name": "Profundidad recursiva efectiva",
+    "unit": "niveles",
+    "definition": "Máximo y distribución de niveles atravesados realmente por una operación."
+  },
+  "EST-03": {
+    "category": "Estructura",
+    "name": "Intersecciones exploradas",
+    "unit": "cantidad",
+    "definition": "Intersecciones geométricas evaluadas o consultadas; si topología compilada, distinguir precálculo de ejecución."
+  },
+  "EST-04": {
+    "category": "Estructura",
+    "name": "Candidatos generados y evaluados",
+    "unit": "cantidad",
+    "definition": "Total por fase y ratio evaluados/generados."
+  },
+  "EST-05": {
+    "category": "Estructura",
+    "name": "Tasa de filtrado",
+    "unit": "%",
+    "definition": "`100·(generados−evaluados)/generados` cuando la definición de candidato es homogénea."
+  },
+  "EST-06": {
+    "category": "Estructura",
+    "name": "Mensajes locales e interregionales",
+    "unit": "cantidad / bytes",
+    "definition": "Tráfico lógico de la simulación; distinguir tráfico real de IPC/red si existe."
+  },
+  "EST-07": {
+    "category": "Estructura",
+    "name": "Tasa de aciertos de caché",
+    "unit": "%",
+    "definition": "Reutilizaciones válidas / solicitudes reutilizables o consultas cacheables, con política y denominador publicados. Contar invalidaciones."
+  },
+  "EST-08": {
+    "category": "Estructura",
+    "name": "Conflictos de responsabilidad",
+    "unit": "cantidad / tasa",
+    "definition": "Propuestas incompatibles entre regiones/agentes detectadas y resueltas; separar conflictos potenciales de violaciones reales."
+  },
+  "EST-09": {
+    "category": "Estructura",
+    "name": "Coste de coordinación",
+    "unit": "ms / %",
+    "definition": "Tiempo atribuible a propuestas/mediación/contratos; porcentaje del tiempo end-to-end, con criterios de atribución."
+  },
+  "EST-10": {
+    "category": "Estructura",
+    "name": "Coste de operaciones geométricas",
+    "unit": "ms / %",
+    "definition": "Construcción, consulta y actualización, **separados**; porcentaje de tiempo total."
+  },
+  "ROB-01": {
+    "category": "Robustez",
+    "name": "Variabilidad de resultados",
+    "unit": "desviación estándar / IQR",
+    "definition": "Dispersión entre instancias/semillas; describir la unidad de independencia."
+  },
+  "ROB-02": {
+    "category": "Robustez",
+    "name": "Intervalos de confianza",
+    "unit": "IC 95 %",
+    "definition": "IC de métricas primarias y, preferentemente, de **diferencias pareadas** Trinity–control."
+  },
+  "ROB-03": {
+    "category": "Robustez",
+    "name": "Degradación bajo perturbaciones",
+    "unit": "%",
+    "definition": "Variación respecto de instancia emparejada sin perturbación, para métrica con signo y escala identificados."
+  },
+  "ROB-04": {
+    "category": "Robustez",
+    "name": "Tasa de recuperación",
+    "unit": "%",
+    "definition": "Eventos fallidos cuya capacidad/servicio se restablece válidamente antes del plazo establecido / eventos recuperables."
+  },
+  "ROB-05": {
+    "category": "Robustez",
+    "name": "Sensibilidad a parámetros",
+    "unit": "cambio de métricas",
+    "definition": "Diferencia/elasticidad al modificar un parámetro a la vez o mediante diseño factorial acotado."
+  },
+  "ABL-01": {
+    "category": "Ablaciones",
+    "name": "Impacto de CRC, SID y QCD",
+    "unit": "%",
+    "definition": "Efecto pareado de activar cada módulo manteniendo idéntico el resto del sistema y la legalidad."
+  },
+  "ABL-02": {
+    "category": "Ablaciones",
+    "name": "Impacto de geometría y recursividad",
+    "unit": "%",
+    "definition": "Efecto neto, incluido coste de preparación y consultas; separar ambas si se pueden conmutar independientemente."
+  },
+  "ABL-03": {
+    "category": "Ablaciones",
+    "name": "Interacciones entre componentes",
+    "unit": "efectos cuantificados",
+    "definition": "Diferencias de diferencias, p. ej. `ΔCRC×QCD = [J(ambos)−J(QCD)]−[J(CRC)−J(ninguno)]`."
+  },
+  "ABL-04": {
+    "category": "Ablaciones",
+    "name": "Diferencia frente a controles",
+    "unit": "absoluta / relativa",
+    "definition": "Delta sobre métrica primaria + coste y corrección; indicar sentido favorable/desfavorable."
+  }
+}

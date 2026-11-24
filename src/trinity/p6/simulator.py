@@ -43,7 +43,9 @@ def precondition(state: TaskState, p: Provider, context: int = 0) -> bool:
     )
 
 
-def admissibility(observation: Observation, action: ActionProposal) -> str | None:
+def admissibility(
+    observation: Observation, action: ActionProposal, *, reachability=None
+) -> str | None:
     """This gate is mandatory for every arm, immediately before each primitive effect."""
     if action.revision != observation.revision:
         return "stale_snapshot"
@@ -67,20 +69,23 @@ def admissibility(observation: Observation, action: ActionProposal) -> str | Non
     ):
         return "precondition"
     point = observation.destination if observation.state.transported else observation.origin
-    if not observation.no_locality and not covers(provider, point):
+    if not observation.no_locality and not (reachability or covers)(provider, point):
         return "out_of_reach"
     return None
 
 
 class Runtime:
-    def __init__(self, scenario: Scenario):
+    def __init__(self, scenario: Scenario, *, topology=None):
+        self.topology = topology
         self.scenario = scenario
         self.providers = scenario.providers
         self.state = TaskState()
         self.revision = self.context = 0
         self.applied: set[int] = set()
         self.events: list[dict] = []
-        self.geometry = registry(self.providers)
+        self.geometry = (
+            topology.synchronize(self.providers, 0) if topology else registry(self.providers)
+        )
 
     def observe(self, step: int) -> Observation:
         return Observation(
@@ -122,7 +127,11 @@ class Runtime:
                 self.context = int(event.value)
             self.providers = tuple(changed)
             self.revision += 1
-            self.geometry = registry(self.providers, self.revision)
+            self.geometry = (
+                self.topology.synchronize(self.providers, self.revision)
+                if self.topology
+                else registry(self.providers, self.revision)
+            )
             self.applied.add(i)
             self.events.append(
                 {
@@ -135,7 +144,9 @@ class Runtime:
             )
 
     def execute(self, action: ActionProposal, step: int) -> StepOutcome:
-        reason = admissibility(self.observe(step), action)
+        reason = admissibility(
+            self.observe(step), action, reachability=self.topology.covers if self.topology else None
+        )
         before = self.state
         if reason is None:
             self.state = transition(self.state, action.kind)

@@ -1,0 +1,2356 @@
+{
+  "schema_version": 1,
+  "program_id": "TU-main-scalability-20261113-v001",
+  "created_utc": "2026-11-14T05:55:20.204878+00:00",
+  "status_at_cut": "RUNNING",
+  "definition": {
+    "path": "results/tu_main_program_20261113_v001/program.json",
+    "sha256": "2687b53fd3606c4d9056a635723a189b52367c34fb9c465d7d6d4e7f7d8bdef2"
+  },
+  "mutable_registry": "results/tu_main_program_20261113_v001/registry.json",
+  "source_bundle": {
+    "path": "results/tu_main_program_20261113_v001/engine/sources.zip",
+    "sha256": "e5af6f91966638e8be49fb68dde7371a3e009cf78299b831b684be963c31b18a",
+    "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207"
+  },
+  "software_verification": {
+    "path": "results/tu_main_program_20261113_v001/software-verification.json",
+    "sha256": "d6631a073273af84b020de830d223a2776ed17941c2e7e4cf8ad50968cef5936",
+    "tests_passed": 740,
+    "pass": true
+  },
+  "initial_pilot_audit": {
+    "path": "results/tu_main_program_20261113_v001/initial-evidence-audit.json",
+    "sha256": "f50f14ae58c29c89d6a11eb269df3788f7d1eac3247e26d694dab2013b7d53df"
+  },
+  "launch": {
+    "path": "results/tu_main_program_20261113_v001/coordinator-launch.json",
+    "sha256": "1323167992157c3ed83c57d5ecf32d3fb471742bdf315ee3252746bca3cdb04a"
+  },
+  "initial_main_attempts_planned": 4920,
+  "initial_warmups_planned": 1230,
+  "initial_measured_repetitions_planned": 3690,
+  "registered_conditions": 143,
+  "local_preservation": true,
+  "external_backup_verified": false,
+  "state_authority": "Program registry and campaign manifests; original launch index remains historical",
+  "confirmation": false,
+  "qcd_kernel_files_unchanged": 16,
+  "preflight_revisions_without_scientific_attempts": [
+    "tu_main_program_20261113_run01",
+    "tu_main_program_20261113_run02",
+    "tu_main_program_20261113_run03"
+  ],
+  "conditions": [
+    {
+      "id": "TU-P03-4-additive-f853b8c7bb",
+      "experiment": "TU-P03",
+      "size": 4,
+      "family": "additive",
+      "kind": "base",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "f853b8c7bb63aa94709177deb9fa6321ece5f4d03c754ad5d50fc21a609dca7b",
+      "source_hash": "2b495292755047dde0a701116e2e34e45568f33e9ef837f317997adef847b5b7",
+      "requires_previous_main": null,
+      "sensitivities": []
+    },
+    {
+      "id": "TU-P03-B-4-additive-70b91e9eea",
+      "experiment": "TU-P03",
+      "size": 4,
+      "family": "additive",
+      "kind": "base",
+      "numeric_type": "integer",
+      "selection_phase": true,
+      "seed_master": 20261112,
+      "condition_hash": "70b91e9eea405567e3bd40ac49cb8c403a4bb7c802239f761eca4b0b83916490",
+      "source_hash": "2b495292755047dde0a701116e2e34e45568f33e9ef837f317997adef847b5b7",
+      "requires_previous_main": null,
+      "sensitivities": []
+    },
+    {
+      "id": "TU-P04-A-64-uniform-6314f09492",
+      "experiment": "TU-P04-A",
+      "size": 64,
+      "family": "uniform",
+      "kind": "base",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "6314f094928a98583d05e977d9bbaff61c491fd2eab37f525d3da41677082761",
+      "source_hash": "2b495292755047dde0a701116e2e34e45568f33e9ef837f317997adef847b5b7",
+      "requires_previous_main": null,
+      "sensitivities": []
+    },
+    {
+      "id": "TU-P04-B-64-sparse-f7cd7bb50e",
+      "experiment": "TU-P04-B",
+      "size": 64,
+      "family": "sparse",
+      "kind": "base",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "f7cd7bb50e1cb6c2bea57defb5355725e6ec16bc3579f780c9c498002ed5976b",
+      "source_hash": "2b495292755047dde0a701116e2e34e45568f33e9ef837f317997adef847b5b7",
+      "requires_previous_main": null,
+      "sensitivities": []
+    },
+    {
+      "id": "TU-P05-8-low-3fa45e8b80",
+      "experiment": "TU-P05",
+      "size": 8,
+      "family": "low",
+      "kind": "base",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "3fa45e8b8031fd55b03c036f0c37de598914b89cb2fce1c83ac2627e82e3729c",
+      "source_hash": "2b495292755047dde0a701116e2e34e45568f33e9ef837f317997adef847b5b7",
+      "requires_previous_main": null,
+      "sensitivities": []
+    },
+    {
+      "id": "TU-P02-1000-layered-7592de4856",
+      "experiment": "TU-P02",
+      "size": 1000,
+      "family": "layered",
+      "kind": "base",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "7592de485620fef349ad5d35190ed9e72f0c16dfcf34b86de72c5c979e33da59",
+      "source_hash": "d13693a337cab79c376408a9070c191f66bd032d7d035c66012624eb80131588",
+      "requires_previous_main": null,
+      "sensitivities": []
+    },
+    {
+      "id": "TU-P06-100-mild-fe25ca0335",
+      "experiment": "TU-P06",
+      "size": 100,
+      "family": "mild",
+      "kind": "base",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "fe25ca0335321e658e7ae7f52e17a47aba6957a71da2d6b25a952987b733d880",
+      "source_hash": "2b495292755047dde0a701116e2e34e45568f33e9ef837f317997adef847b5b7",
+      "requires_previous_main": null,
+      "sensitivities": []
+    },
+    {
+      "id": "TU-T07-50-low-6459ffb6ec",
+      "experiment": "TU-T07",
+      "size": 50,
+      "family": "low",
+      "kind": "base",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "6459ffb6ec577a403734e0baa0a80a97468931fb35133e34bcb764cd669f6100",
+      "source_hash": "2b495292755047dde0a701116e2e34e45568f33e9ef837f317997adef847b5b7",
+      "requires_previous_main": null,
+      "sensitivities": []
+    },
+    {
+      "id": "TU-P01-32-layered-e45fe2b9c7",
+      "experiment": "TU-P01",
+      "size": 32,
+      "family": "layered",
+      "kind": "base",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "e45fe2b9c7cc957b457b5b70c472f7f82eab41f7aefa3d184306ea1e6a2656f8",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": null,
+      "sensitivities": []
+    },
+    {
+      "id": "TU-P01-32-fork-9cbd86928b",
+      "experiment": "TU-P01",
+      "size": 32,
+      "family": "fork",
+      "kind": "base",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "9cbd86928b0a792692e155728e8a3a6d168a5876995c3cc6908ec87630b92362",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": null,
+      "sensitivities": []
+    },
+    {
+      "id": "TU-P01-32-reconvergent-0e592b5e85",
+      "experiment": "TU-P01",
+      "size": 32,
+      "family": "reconvergent",
+      "kind": "base",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "0e592b5e85862715c26c3e1367526b524d44a40db9a5f9b237fd336577b507d2",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": null,
+      "sensitivities": []
+    },
+    {
+      "id": "TU-P01-1000-layered-62d9205c13",
+      "experiment": "TU-P01",
+      "size": 1000,
+      "family": "layered",
+      "kind": "base",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "62d9205c1381dcaaeccd2f610017d503537cce77652a93e2ef445594e5eb8418",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P01-32-layered-e45fe2b9c7",
+      "sensitivities": [
+        {
+          "factor": "processors",
+          "level": 4
+        },
+        {
+          "factor": "fan_in",
+          "level": 2
+        },
+        {
+          "factor": "duration_max",
+          "level": 20
+        }
+      ]
+    },
+    {
+      "id": "TU-P01-1000-fork-fd38658e02",
+      "experiment": "TU-P01",
+      "size": 1000,
+      "family": "fork",
+      "kind": "base",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "fd38658e021b497adffac860318828e629f518ef4ac387517ac1767574927999",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P01-32-fork-9cbd86928b",
+      "sensitivities": [
+        {
+          "factor": "processors",
+          "level": 4
+        },
+        {
+          "factor": "duration_max",
+          "level": 20
+        }
+      ]
+    },
+    {
+      "id": "TU-P01-1000-reconvergent-6e4e0c6316",
+      "experiment": "TU-P01",
+      "size": 1000,
+      "family": "reconvergent",
+      "kind": "base",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "6e4e0c6316a11a7580c70139937e5f478ae309cb70dee581104e51cd1b98d9de",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P01-32-reconvergent-0e592b5e85",
+      "sensitivities": [
+        {
+          "factor": "processors",
+          "level": 4
+        },
+        {
+          "factor": "fan_in",
+          "level": 2
+        },
+        {
+          "factor": "duration_max",
+          "level": 20
+        }
+      ]
+    },
+    {
+      "id": "TU-P01-10000-layered-a746143391",
+      "experiment": "TU-P01",
+      "size": 10000,
+      "family": "layered",
+      "kind": "base",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "a746143391f7b13e25ebde4fec1c1d928a499e5c55ff645453c796562ccab636",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P01-1000-layered-62d9205c13",
+      "sensitivities": []
+    },
+    {
+      "id": "TU-P01-10000-fork-6f84b0aaf3",
+      "experiment": "TU-P01",
+      "size": 10000,
+      "family": "fork",
+      "kind": "base",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "6f84b0aaf357c3f2ced0a95938a6e9dc7d236f78a0f5f08d7bf5ff40814defc6",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P01-1000-fork-fd38658e02",
+      "sensitivities": []
+    },
+    {
+      "id": "TU-P01-10000-reconvergent-3270025912",
+      "experiment": "TU-P01",
+      "size": 10000,
+      "family": "reconvergent",
+      "kind": "base",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "3270025912126cb00fb6c84e98f3dd4c40b3a789d1c7db332d9a2ca38c23f3b1",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P01-1000-reconvergent-6e4e0c6316",
+      "sensitivities": []
+    },
+    {
+      "id": "TU-P01-100000-layered-fb91495d7d",
+      "experiment": "TU-P01",
+      "size": 100000,
+      "family": "layered",
+      "kind": "base",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "fb91495d7d602bda1db09e293dc19c40b3b1e645a60030de02ff4d02f7d45c34",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P01-10000-layered-a746143391",
+      "sensitivities": []
+    },
+    {
+      "id": "TU-P01-100000-fork-2735ce9e2d",
+      "experiment": "TU-P01",
+      "size": 100000,
+      "family": "fork",
+      "kind": "base",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "2735ce9e2d78d30880eb646d64af568b1fdc462913b256d6c332a2848442e9d5",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P01-10000-fork-6f84b0aaf3",
+      "sensitivities": []
+    },
+    {
+      "id": "TU-P01-100000-reconvergent-ca55debaf8",
+      "experiment": "TU-P01",
+      "size": 100000,
+      "family": "reconvergent",
+      "kind": "base",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "ca55debaf8534bb35b7b074b477b01d7439e6f1b43c6c8c4c752190b52fa961c",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P01-10000-reconvergent-3270025912",
+      "sensitivities": []
+    },
+    {
+      "id": "TU-P02-1000-layered-d7694aadf7",
+      "experiment": "TU-P02",
+      "size": 1000,
+      "family": "layered",
+      "kind": "base",
+      "numeric_type": "float64",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "d7694aadf77fe34ed8dc166d75fb5fa9191738023046351045eac8207d48679f",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": null,
+      "sensitivities": []
+    },
+    {
+      "id": "TU-P02-1000-fork-b4f6c9919f",
+      "experiment": "TU-P02",
+      "size": 1000,
+      "family": "fork",
+      "kind": "base",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "b4f6c9919fd9e321c974ea3f33ac4927bf438ba138c97dfa1907a49bf45b1f12",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": null,
+      "sensitivities": [
+        {
+          "factor": "change_fraction",
+          "level": 0.05
+        }
+      ]
+    },
+    {
+      "id": "TU-P02-1000-fork-415997a53d",
+      "experiment": "TU-P02",
+      "size": 1000,
+      "family": "fork",
+      "kind": "base",
+      "numeric_type": "float64",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "415997a53d09140eb71b3339489ef8de5e035b9f5d9f4642be82f21aa527907c",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": null,
+      "sensitivities": []
+    },
+    {
+      "id": "TU-P02-1000-reconvergent-4ad2316583",
+      "experiment": "TU-P02",
+      "size": 1000,
+      "family": "reconvergent",
+      "kind": "base",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "4ad231658382b7005d73c8430e42723a05bde23775ebd07cc0fefa162321e537",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": null,
+      "sensitivities": [
+        {
+          "factor": "change_fraction",
+          "level": 0.05
+        }
+      ]
+    },
+    {
+      "id": "TU-P02-1000-reconvergent-f5039239b3",
+      "experiment": "TU-P02",
+      "size": 1000,
+      "family": "reconvergent",
+      "kind": "base",
+      "numeric_type": "float64",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "f5039239b39d14cf0d8f92461429dbc5082997535c6017ad97f570ee3defe958",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": null,
+      "sensitivities": []
+    },
+    {
+      "id": "TU-P02-10000-layered-dc57ecf1dd",
+      "experiment": "TU-P02",
+      "size": 10000,
+      "family": "layered",
+      "kind": "base",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "dc57ecf1ddead6880aedd1e734990572984fc891e191de179e7a9de63dce7934",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P02-1000-layered-7592de4856",
+      "sensitivities": []
+    },
+    {
+      "id": "TU-P02-10000-layered-0250cc6357",
+      "experiment": "TU-P02",
+      "size": 10000,
+      "family": "layered",
+      "kind": "base",
+      "numeric_type": "float64",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "0250cc635740403e3d1894cf30ea90d0e67192e74aec44d6886bcd76672634c1",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P02-1000-layered-d7694aadf7",
+      "sensitivities": []
+    },
+    {
+      "id": "TU-P02-10000-fork-e7d737a9dc",
+      "experiment": "TU-P02",
+      "size": 10000,
+      "family": "fork",
+      "kind": "base",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "e7d737a9dc332d3452cbf7a86c640e497b93143fbe791f8a44f5f19badb51d14",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P02-1000-fork-b4f6c9919f",
+      "sensitivities": []
+    },
+    {
+      "id": "TU-P02-10000-fork-a5ab95eb59",
+      "experiment": "TU-P02",
+      "size": 10000,
+      "family": "fork",
+      "kind": "base",
+      "numeric_type": "float64",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "a5ab95eb593028166f49ec0c93e46aa5d3f1bdf335500ce4ecca262588010701",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P02-1000-fork-415997a53d",
+      "sensitivities": []
+    },
+    {
+      "id": "TU-P02-10000-reconvergent-acd7f7300f",
+      "experiment": "TU-P02",
+      "size": 10000,
+      "family": "reconvergent",
+      "kind": "base",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "acd7f7300fb0a09bf434fbec5cf01b841b95ba493c76b119c635452f25d9e7a5",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P02-1000-reconvergent-4ad2316583",
+      "sensitivities": []
+    },
+    {
+      "id": "TU-P02-10000-reconvergent-92f723e971",
+      "experiment": "TU-P02",
+      "size": 10000,
+      "family": "reconvergent",
+      "kind": "base",
+      "numeric_type": "float64",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "92f723e971e2f5391b1674011cacbb6e1f700460fe97091600210a58e9785f7c",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P02-1000-reconvergent-f5039239b3",
+      "sensitivities": []
+    },
+    {
+      "id": "TU-P02-100000-layered-e750f20042",
+      "experiment": "TU-P02",
+      "size": 100000,
+      "family": "layered",
+      "kind": "base",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "e750f20042cb6a93f9b4957afc8f50b7e7762b9f6778396975114497d2059ec9",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P02-10000-layered-dc57ecf1dd",
+      "sensitivities": []
+    },
+    {
+      "id": "TU-P02-100000-layered-f48dfdfc5f",
+      "experiment": "TU-P02",
+      "size": 100000,
+      "family": "layered",
+      "kind": "base",
+      "numeric_type": "float64",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "f48dfdfc5f5135f9b5e8f19828ecd052687b2abc932f52945efae2f5b2755d39",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P02-10000-layered-0250cc6357",
+      "sensitivities": []
+    },
+    {
+      "id": "TU-P02-100000-fork-e30773129f",
+      "experiment": "TU-P02",
+      "size": 100000,
+      "family": "fork",
+      "kind": "base",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "e30773129fa19cafdd1d17ee13579942f179ab14c4f4dffc9a13b0b41da35e40",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P02-10000-fork-e7d737a9dc",
+      "sensitivities": []
+    },
+    {
+      "id": "TU-P02-100000-fork-2f4e1bbe17",
+      "experiment": "TU-P02",
+      "size": 100000,
+      "family": "fork",
+      "kind": "base",
+      "numeric_type": "float64",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "2f4e1bbe17122bade950ba85e0036a4dc406c2fd0e3b873cdcc6b4de84498933",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P02-10000-fork-a5ab95eb59",
+      "sensitivities": []
+    },
+    {
+      "id": "TU-P02-100000-reconvergent-ad77d2b760",
+      "experiment": "TU-P02",
+      "size": 100000,
+      "family": "reconvergent",
+      "kind": "base",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "ad77d2b760214a1d53c0a1f14b41f786e670a5183d4f907ce4d4abeef341ffe9",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P02-10000-reconvergent-acd7f7300f",
+      "sensitivities": []
+    },
+    {
+      "id": "TU-P02-100000-reconvergent-61c10527a8",
+      "experiment": "TU-P02",
+      "size": 100000,
+      "family": "reconvergent",
+      "kind": "base",
+      "numeric_type": "float64",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "61c10527a8a73d7a0b4809dd4f30d79183be6847150e830519bd0d5f3f79a956",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P02-10000-reconvergent-92f723e971",
+      "sensitivities": []
+    },
+    {
+      "id": "TU-P03-4-interactive-6eccc66d27",
+      "experiment": "TU-P03",
+      "size": 4,
+      "family": "interactive",
+      "kind": "base",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "6eccc66d273ce8513856593f6e36fb489c64f91627e343b4ab5e267d5e157a55",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": null,
+      "sensitivities": []
+    },
+    {
+      "id": "TU-P03-4-interactive-cfb4957ef6",
+      "experiment": "TU-P03",
+      "size": 4,
+      "family": "interactive",
+      "kind": "base",
+      "numeric_type": "integer",
+      "selection_phase": true,
+      "seed_master": 20261112,
+      "condition_hash": "cfb4957ef67f33a5cb51409e71e35690d046b917280e17a46b52c709d21a5fe9",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": null,
+      "sensitivities": []
+    },
+    {
+      "id": "TU-P03-4-near_ties-a7c5ccd3d3",
+      "experiment": "TU-P03",
+      "size": 4,
+      "family": "near_ties",
+      "kind": "base",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "a7c5ccd3d39861f0049d44186c192ef1f2b7f8f4211d68ee2515bf8585b0fa0d",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": null,
+      "sensitivities": []
+    },
+    {
+      "id": "TU-P03-4-near_ties-30cb9ec549",
+      "experiment": "TU-P03",
+      "size": 4,
+      "family": "near_ties",
+      "kind": "base",
+      "numeric_type": "integer",
+      "selection_phase": true,
+      "seed_master": 20261112,
+      "condition_hash": "30cb9ec549465d4b54685f8608cebf157d78d02a5dd8387445d3ada40dbf1cf9",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": null,
+      "sensitivities": []
+    },
+    {
+      "id": "TU-P03-16-additive-bff7718b72",
+      "experiment": "TU-P03",
+      "size": 16,
+      "family": "additive",
+      "kind": "base",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "bff7718b72a4217440e7fb929354167f78a1abd18f8484e6f0afe129d16eb128",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P03-4-additive-f853b8c7bb",
+      "sensitivities": []
+    },
+    {
+      "id": "TU-P03-16-additive-acca80826c",
+      "experiment": "TU-P03",
+      "size": 16,
+      "family": "additive",
+      "kind": "base",
+      "numeric_type": "integer",
+      "selection_phase": true,
+      "seed_master": 20261112,
+      "condition_hash": "acca80826c90020e1b5a300fd17973296d32f9c2dd9a9f01bede0ad8c1fb165c",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P03-B-4-additive-70b91e9eea",
+      "sensitivities": []
+    },
+    {
+      "id": "TU-P03-16-interactive-89ee5d584f",
+      "experiment": "TU-P03",
+      "size": 16,
+      "family": "interactive",
+      "kind": "base",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "89ee5d584f68125298c458b721fbfa54a1addeece695672727adf739603e8f2c",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P03-4-interactive-6eccc66d27",
+      "sensitivities": []
+    },
+    {
+      "id": "TU-P03-16-interactive-8c3abcf4a9",
+      "experiment": "TU-P03",
+      "size": 16,
+      "family": "interactive",
+      "kind": "base",
+      "numeric_type": "integer",
+      "selection_phase": true,
+      "seed_master": 20261112,
+      "condition_hash": "8c3abcf4a923f8e092906df4108cdead489312b41d0245e562b636b57d25a872",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P03-4-interactive-cfb4957ef6",
+      "sensitivities": []
+    },
+    {
+      "id": "TU-P03-16-near_ties-1e2eb55f0d",
+      "experiment": "TU-P03",
+      "size": 16,
+      "family": "near_ties",
+      "kind": "base",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "1e2eb55f0da0acb817c4d69dbc964063e4e2f0a088edf96834b9a0d1e9f7bb75",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P03-4-near_ties-a7c5ccd3d3",
+      "sensitivities": []
+    },
+    {
+      "id": "TU-P03-16-near_ties-a354bea13f",
+      "experiment": "TU-P03",
+      "size": 16,
+      "family": "near_ties",
+      "kind": "base",
+      "numeric_type": "integer",
+      "selection_phase": true,
+      "seed_master": 20261112,
+      "condition_hash": "a354bea13fe99eeab3231c4d34f53cbf0d12a29572e00e2c105db579354df4b4",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P03-4-near_ties-30cb9ec549",
+      "sensitivities": []
+    },
+    {
+      "id": "TU-P03-64-additive-0d448a78fb",
+      "experiment": "TU-P03",
+      "size": 64,
+      "family": "additive",
+      "kind": "base",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "0d448a78fbce7c5e595baa254f1db86bbf231252e9150c65a8f65c62e53777d6",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P03-16-additive-bff7718b72",
+      "sensitivities": []
+    },
+    {
+      "id": "TU-P03-64-additive-3614b69d7d",
+      "experiment": "TU-P03",
+      "size": 64,
+      "family": "additive",
+      "kind": "base",
+      "numeric_type": "integer",
+      "selection_phase": true,
+      "seed_master": 20261112,
+      "condition_hash": "3614b69d7db31c0b412c6e1b8118c257b87f551996a13cdd9993b14eb5445c01",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P03-16-additive-acca80826c",
+      "sensitivities": []
+    },
+    {
+      "id": "TU-P03-64-interactive-3017f4a6cc",
+      "experiment": "TU-P03",
+      "size": 64,
+      "family": "interactive",
+      "kind": "base",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "3017f4a6cc034277c6320d6db2e4edef3c6a33f532fbdfa5911e1b499f0ffbf5",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P03-16-interactive-89ee5d584f",
+      "sensitivities": []
+    },
+    {
+      "id": "TU-P03-64-interactive-6927d80698",
+      "experiment": "TU-P03",
+      "size": 64,
+      "family": "interactive",
+      "kind": "base",
+      "numeric_type": "integer",
+      "selection_phase": true,
+      "seed_master": 20261112,
+      "condition_hash": "6927d80698f4b5a8f7c4836d5f1b2d84ebf5d611bb306c6542af97cdf8c8e85d",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P03-16-interactive-8c3abcf4a9",
+      "sensitivities": []
+    },
+    {
+      "id": "TU-P03-64-near_ties-585fa7d6b0",
+      "experiment": "TU-P03",
+      "size": 64,
+      "family": "near_ties",
+      "kind": "base",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "585fa7d6b081f7a214cd3e196b6345f04660efa14503d82618e8428a7a37bc84",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P03-16-near_ties-1e2eb55f0d",
+      "sensitivities": []
+    },
+    {
+      "id": "TU-P03-64-near_ties-12ff74bab7",
+      "experiment": "TU-P03",
+      "size": 64,
+      "family": "near_ties",
+      "kind": "base",
+      "numeric_type": "integer",
+      "selection_phase": true,
+      "seed_master": 20261112,
+      "condition_hash": "12ff74bab77821b8445a487534bc26065c5d0c6d037b1d2b3c2295bced5a60fd",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P03-16-near_ties-a354bea13f",
+      "sensitivities": []
+    },
+    {
+      "id": "TU-P03-128-additive-ca0a52c1a9",
+      "experiment": "TU-P03",
+      "size": 128,
+      "family": "additive",
+      "kind": "base",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "ca0a52c1a9566260a6bffa1eb8b905c831bc1d498b636779a18230ef07b999c8",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P03-64-additive-0d448a78fb",
+      "sensitivities": []
+    },
+    {
+      "id": "TU-P03-128-additive-abaf8f9607",
+      "experiment": "TU-P03",
+      "size": 128,
+      "family": "additive",
+      "kind": "base",
+      "numeric_type": "integer",
+      "selection_phase": true,
+      "seed_master": 20261112,
+      "condition_hash": "abaf8f960763e6ef074c0e92bd8f38ee552101a953a5e6918945e5b71a231f8e",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P03-64-additive-3614b69d7d",
+      "sensitivities": []
+    },
+    {
+      "id": "TU-P03-128-interactive-39c3098314",
+      "experiment": "TU-P03",
+      "size": 128,
+      "family": "interactive",
+      "kind": "base",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "39c30983142d3af3e574654f2b4d1e99e38e4e451c7951b423ae74ef7bf8ca3d",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P03-64-interactive-3017f4a6cc",
+      "sensitivities": []
+    },
+    {
+      "id": "TU-P03-128-interactive-6fe08132ac",
+      "experiment": "TU-P03",
+      "size": 128,
+      "family": "interactive",
+      "kind": "base",
+      "numeric_type": "integer",
+      "selection_phase": true,
+      "seed_master": 20261112,
+      "condition_hash": "6fe08132aceba431822a6f0f21085d7aad09ad5024dfb4c73e1c92342cd6c5fa",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P03-64-interactive-6927d80698",
+      "sensitivities": []
+    },
+    {
+      "id": "TU-P03-128-near_ties-84667c7caa",
+      "experiment": "TU-P03",
+      "size": 128,
+      "family": "near_ties",
+      "kind": "base",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "84667c7caa79d158a16b8c31c3722fd1e6748b59f0c6cabff42450bbafb284d2",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P03-64-near_ties-585fa7d6b0",
+      "sensitivities": []
+    },
+    {
+      "id": "TU-P03-128-near_ties-f49ed49d06",
+      "experiment": "TU-P03",
+      "size": 128,
+      "family": "near_ties",
+      "kind": "base",
+      "numeric_type": "integer",
+      "selection_phase": true,
+      "seed_master": 20261112,
+      "condition_hash": "f49ed49d06ff8bddd6c59544a64bb0e218b99641cf4b7279f41d4ef3de35f74b",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P03-64-near_ties-12ff74bab7",
+      "sensitivities": []
+    },
+    {
+      "id": "TU-P04-A-64-clustered-6a70aa9671",
+      "experiment": "TU-P04-A",
+      "size": 64,
+      "family": "clustered",
+      "kind": "base",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "6a70aa967199ba1228ba97d5fe4834771b5241a3ad7f7f43bddb3cf6830918c4",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": null,
+      "sensitivities": []
+    },
+    {
+      "id": "TU-P04-A-64-boundary-d4e3bbfcb1",
+      "experiment": "TU-P04-A",
+      "size": 64,
+      "family": "boundary",
+      "kind": "base",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "d4e3bbfcb15d452b2a16277b212972e5980480fd2360ac497053a63842385374",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": null,
+      "sensitivities": []
+    },
+    {
+      "id": "TU-P04-A-256-uniform-d57e41f782",
+      "experiment": "TU-P04-A",
+      "size": 256,
+      "family": "uniform",
+      "kind": "base",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "d57e41f7822b0fa8762fdc2c1e6aeefd3bbebd0a8e8626a9bd9c75ac5ce3be36",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P04-A-64-uniform-6314f09492",
+      "sensitivities": [
+        {
+          "factor": "change_fraction",
+          "level": 0.05
+        }
+      ]
+    },
+    {
+      "id": "TU-P04-A-256-clustered-b511d07a48",
+      "experiment": "TU-P04-A",
+      "size": 256,
+      "family": "clustered",
+      "kind": "base",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "b511d07a48f8034c05ed637c6d49a60b3aeb2130022e00eead8be949dddd0e02",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P04-A-64-clustered-6a70aa9671",
+      "sensitivities": [
+        {
+          "factor": "change_fraction",
+          "level": 0.05
+        }
+      ]
+    },
+    {
+      "id": "TU-P04-A-256-boundary-899c3ab5fc",
+      "experiment": "TU-P04-A",
+      "size": 256,
+      "family": "boundary",
+      "kind": "base",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "899c3ab5fc734c5497ef0c8ca7b6bfeb43c4ce4ddfdc024db2a25a43a2c95ecb",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P04-A-64-boundary-d4e3bbfcb1",
+      "sensitivities": [
+        {
+          "factor": "change_fraction",
+          "level": 0.05
+        }
+      ]
+    },
+    {
+      "id": "TU-P04-A-1024-uniform-3aa3adf471",
+      "experiment": "TU-P04-A",
+      "size": 1024,
+      "family": "uniform",
+      "kind": "base",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "3aa3adf47129e467abde82f75dad0b5f03ac73716b3e7e9e7a48a26dd66ebfb7",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P04-A-256-uniform-d57e41f782",
+      "sensitivities": []
+    },
+    {
+      "id": "TU-P04-A-1024-clustered-efb83bc775",
+      "experiment": "TU-P04-A",
+      "size": 1024,
+      "family": "clustered",
+      "kind": "base",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "efb83bc775aac545b8b291d421fdf837f71674dc581b5f2c4a001c0612cc3f73",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P04-A-256-clustered-b511d07a48",
+      "sensitivities": []
+    },
+    {
+      "id": "TU-P04-A-1024-boundary-c13d20466c",
+      "experiment": "TU-P04-A",
+      "size": 1024,
+      "family": "boundary",
+      "kind": "base",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "c13d20466cf9318b9527580cb76e6717b1e153e790dfd0dc58612f8260cb1da9",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P04-A-256-boundary-899c3ab5fc",
+      "sensitivities": []
+    },
+    {
+      "id": "TU-P04-A-4096-uniform-b552a6f8c7",
+      "experiment": "TU-P04-A",
+      "size": 4096,
+      "family": "uniform",
+      "kind": "base",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "b552a6f8c7c9e44ee30e48a102866fd5a3c8b6b902319b5eb0c2d9465a9f4867",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P04-A-1024-uniform-3aa3adf471",
+      "sensitivities": []
+    },
+    {
+      "id": "TU-P04-A-4096-clustered-74fc85c8b5",
+      "experiment": "TU-P04-A",
+      "size": 4096,
+      "family": "clustered",
+      "kind": "base",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "74fc85c8b526c536b13cc211e46cd888c114b2cae42121ae9ba54f5b2ba46578",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P04-A-1024-clustered-efb83bc775",
+      "sensitivities": []
+    },
+    {
+      "id": "TU-P04-A-4096-boundary-4dd1395f2a",
+      "experiment": "TU-P04-A",
+      "size": 4096,
+      "family": "boundary",
+      "kind": "base",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "4dd1395f2a7f7f8e38e0f27be3aa9016406db496fb5492e4a8a7d99cb76c96f2",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P04-A-1024-boundary-c13d20466c",
+      "sensitivities": []
+    },
+    {
+      "id": "TU-P04-B-64-dense-60a3953c07",
+      "experiment": "TU-P04-B",
+      "size": 64,
+      "family": "dense",
+      "kind": "base",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "60a3953c07668d52471e0ddac90810f3574b9a490be71ba1cf31e47d7a7640b7",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": null,
+      "sensitivities": []
+    },
+    {
+      "id": "TU-P04-B-256-sparse-a556fcb424",
+      "experiment": "TU-P04-B",
+      "size": 256,
+      "family": "sparse",
+      "kind": "base",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "a556fcb424b77431a7b375ab48b48e3ba19258f0738a026bedf16a37fc173498",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P04-B-64-sparse-f7cd7bb50e",
+      "sensitivities": [
+        {
+          "factor": "change_fraction",
+          "level": 0.05
+        }
+      ]
+    },
+    {
+      "id": "TU-P04-B-256-dense-07904430ba",
+      "experiment": "TU-P04-B",
+      "size": 256,
+      "family": "dense",
+      "kind": "base",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "07904430bae608473935b7f4862420f5946fc3b070f86b8d59d3207ca76c655e",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P04-B-64-dense-60a3953c07",
+      "sensitivities": [
+        {
+          "factor": "change_fraction",
+          "level": 0.05
+        }
+      ]
+    },
+    {
+      "id": "TU-P04-B-1024-sparse-a096f50e8e",
+      "experiment": "TU-P04-B",
+      "size": 1024,
+      "family": "sparse",
+      "kind": "base",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "a096f50e8e3ba1f054de2b827b16b2cecaa55f57615dde73a5dfa7b5c8c55d23",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P04-B-256-sparse-a556fcb424",
+      "sensitivities": []
+    },
+    {
+      "id": "TU-P04-B-1024-dense-c49e2747ef",
+      "experiment": "TU-P04-B",
+      "size": 1024,
+      "family": "dense",
+      "kind": "base",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "c49e2747ef4892fbd52cdeb65886d431c75872b3eb7acf09fc7eae07d70dacef",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P04-B-256-dense-07904430ba",
+      "sensitivities": []
+    },
+    {
+      "id": "TU-P04-B-4096-sparse-64d3e0d184",
+      "experiment": "TU-P04-B",
+      "size": 4096,
+      "family": "sparse",
+      "kind": "base",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "64d3e0d1849ff2b9183672bd51391a94872f40dcd1278c63c268a396aec911e5",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P04-B-1024-sparse-a096f50e8e",
+      "sensitivities": []
+    },
+    {
+      "id": "TU-P04-B-4096-dense-7a59d339f4",
+      "experiment": "TU-P04-B",
+      "size": 4096,
+      "family": "dense",
+      "kind": "base",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "7a59d339f42137733f7e9279500097d2d284320f296eca5f1248685ec597ee51",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P04-B-1024-dense-c49e2747ef",
+      "sensitivities": []
+    },
+    {
+      "id": "TU-P05-8-medium-2c4edec0bf",
+      "experiment": "TU-P05",
+      "size": 8,
+      "family": "medium",
+      "kind": "base",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "2c4edec0bf3d22a921516f9fe8bd7d3b6f61a8227b4c243fa90e9d54bcbe4b17",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": null,
+      "sensitivities": []
+    },
+    {
+      "id": "TU-P05-8-high-d2c173090f",
+      "experiment": "TU-P05",
+      "size": 8,
+      "family": "high",
+      "kind": "base",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "d2c173090ff59eb5291a57bb44bacb3f735da948d81d961c2e31e5d7e472a9bd",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": null,
+      "sensitivities": []
+    },
+    {
+      "id": "TU-P05-32-low-f0981c6c25",
+      "experiment": "TU-P05",
+      "size": 32,
+      "family": "low",
+      "kind": "base",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "f0981c6c25f73cb9ca07ee6f13cca60ffe19aa1ed02f57a9dbafccd3f91236e2",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P05-8-low-3fa45e8b80",
+      "sensitivities": []
+    },
+    {
+      "id": "TU-P05-32-medium-6d8077a33c",
+      "experiment": "TU-P05",
+      "size": 32,
+      "family": "medium",
+      "kind": "base",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "6d8077a33cf1747f57e69a3410d13bf56c4ce0b466b45682c4a1a58b92e29942",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P05-8-medium-2c4edec0bf",
+      "sensitivities": []
+    },
+    {
+      "id": "TU-P05-32-high-9933a733b2",
+      "experiment": "TU-P05",
+      "size": 32,
+      "family": "high",
+      "kind": "base",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "9933a733b2db132f1a9021b05144661608f4632942e099e922494a203f29951b",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P05-8-high-d2c173090f",
+      "sensitivities": []
+    },
+    {
+      "id": "TU-P05-128-low-1ec3e09e2d",
+      "experiment": "TU-P05",
+      "size": 128,
+      "family": "low",
+      "kind": "base",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "1ec3e09e2d3d0ae67da8fea1243768b2ba911e393ed9861f47edc46f31b56aed",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P05-32-low-f0981c6c25",
+      "sensitivities": []
+    },
+    {
+      "id": "TU-P05-128-medium-0cd77f9976",
+      "experiment": "TU-P05",
+      "size": 128,
+      "family": "medium",
+      "kind": "base",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "0cd77f9976159a0debd638ff7e9e7d301883b646e23591be98fe5a173f1e02c8",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P05-32-medium-6d8077a33c",
+      "sensitivities": []
+    },
+    {
+      "id": "TU-P05-128-high-34651c9b65",
+      "experiment": "TU-P05",
+      "size": 128,
+      "family": "high",
+      "kind": "base",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "34651c9b652f3d61fe27dbb03f3e38b1708ad884a2398cebaa3fc1478dff0679",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P05-32-high-9933a733b2",
+      "sensitivities": []
+    },
+    {
+      "id": "TU-P06-100-intense-f703f20c5f",
+      "experiment": "TU-P06",
+      "size": 100,
+      "family": "intense",
+      "kind": "base",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "f703f20c5f61ec2c7c9e1abbaae4755f1cb6f3b3683d10cbabb516948209b06b",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": null,
+      "sensitivities": []
+    },
+    {
+      "id": "TU-P06-1000-mild-e4238d3ece",
+      "experiment": "TU-P06",
+      "size": 1000,
+      "family": "mild",
+      "kind": "base",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "e4238d3ecef8cff5cc5a60312aebe92c7b39e94dd4b7af9291e003d0b05d447d",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P06-100-mild-fe25ca0335",
+      "sensitivities": []
+    },
+    {
+      "id": "TU-P06-1000-intense-e56e1fab63",
+      "experiment": "TU-P06",
+      "size": 1000,
+      "family": "intense",
+      "kind": "base",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "e56e1fab6384791717c5201cda79116612cc797609dd41d071cb3898c2c4dbef",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P06-100-intense-f703f20c5f",
+      "sensitivities": []
+    },
+    {
+      "id": "TU-P06-10000-mild-084770dd6b",
+      "experiment": "TU-P06",
+      "size": 10000,
+      "family": "mild",
+      "kind": "base",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "084770dd6b6c4d5610173d859867de444b143ee28c61d74c34ec603e7021288f",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P06-1000-mild-e4238d3ece",
+      "sensitivities": []
+    },
+    {
+      "id": "TU-P06-10000-intense-06121290f2",
+      "experiment": "TU-P06",
+      "size": 10000,
+      "family": "intense",
+      "kind": "base",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "06121290f29db8a12ef15884279667da24d5aeb790ee87e85af9fb1a48d6fa8e",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P06-1000-intense-e56e1fab63",
+      "sensitivities": []
+    },
+    {
+      "id": "TU-T07-50-high-fbabe5ac12",
+      "experiment": "TU-T07",
+      "size": 50,
+      "family": "high",
+      "kind": "base",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "fbabe5ac12fd407ca6d9528107544d5fee66a79bdbe4294aff067db5fa2536df",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": null,
+      "sensitivities": []
+    },
+    {
+      "id": "TU-T07-200-low-8d88ece58f",
+      "experiment": "TU-T07",
+      "size": 200,
+      "family": "low",
+      "kind": "base",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "8d88ece58fcb7b60ebfdcbc53ba395e03895db434030db28072e58ee2b29f82e",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-T07-50-low-6459ffb6ec",
+      "sensitivities": []
+    },
+    {
+      "id": "TU-T07-200-high-6af883cd17",
+      "experiment": "TU-T07",
+      "size": 200,
+      "family": "high",
+      "kind": "base",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "6af883cd1711c82cbabfe31a5552f92a03a69ebe74221649dde3cf004f9ff750",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-T07-50-high-fbabe5ac12",
+      "sensitivities": []
+    },
+    {
+      "id": "TU-T07-2000-low-7449891b64",
+      "experiment": "TU-T07",
+      "size": 2000,
+      "family": "low",
+      "kind": "base",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "7449891b647cb97120b2fcb5ce073af17ad0b24f5926f0adf0b5b2a91c7ec800",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-T07-200-low-8d88ece58f",
+      "sensitivities": []
+    },
+    {
+      "id": "TU-T07-2000-high-0da5b6d2b9",
+      "experiment": "TU-T07",
+      "size": 2000,
+      "family": "high",
+      "kind": "base",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "0da5b6d2b955f07e7ca13d22168ae978706ad3d8e385cd2d5d7b1d3e19fd8ae8",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-T07-200-high-6af883cd17",
+      "sensitivities": []
+    },
+    {
+      "id": "TU-T07-10000-low-c29300a474",
+      "experiment": "TU-T07",
+      "size": 10000,
+      "family": "low",
+      "kind": "base",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "c29300a474e5556908686190faae7141292eb9f99cec55d835c9ac8a02bd3e87",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-T07-2000-low-7449891b64",
+      "sensitivities": []
+    },
+    {
+      "id": "TU-T07-10000-high-c7f31385bd",
+      "experiment": "TU-T07",
+      "size": 10000,
+      "family": "high",
+      "kind": "base",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "c7f31385bdb2a6bdb56c6456f0aeaa5845c87cfeee350e44d038e87d83b246d1",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-T07-2000-high-0da5b6d2b9",
+      "sensitivities": []
+    },
+    {
+      "id": "TU-P01-1000-layered-b431b4ff1c",
+      "experiment": "TU-P01",
+      "size": 1000,
+      "family": "layered",
+      "kind": "sensitivity",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "b431b4ff1c8416593589b84384926d7005b00fcac15e58973b634da39a484ec9",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P01-32-layered-e45fe2b9c7",
+      "sensitivities": [
+        {
+          "factor": "processors",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "id": "TU-P01-1000-layered-25b96e70eb",
+      "experiment": "TU-P01",
+      "size": 1000,
+      "family": "layered",
+      "kind": "sensitivity",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "25b96e70ebc44e41041c229cc4095afc0dddb60e9f6cb27d3bc0a2ef234d7c86",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P01-32-layered-e45fe2b9c7",
+      "sensitivities": [
+        {
+          "factor": "processors",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "id": "TU-P01-1000-layered-85d5507714",
+      "experiment": "TU-P01",
+      "size": 1000,
+      "family": "layered",
+      "kind": "sensitivity",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "85d5507714145d11b3a569863af3829e02ad51783976a99dde39e9a382b7513d",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P01-32-layered-e45fe2b9c7",
+      "sensitivities": [
+        {
+          "factor": "processors",
+          "level": 8
+        }
+      ]
+    },
+    {
+      "id": "TU-P01-1000-layered-bd23507df0",
+      "experiment": "TU-P01",
+      "size": 1000,
+      "family": "layered",
+      "kind": "sensitivity",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "bd23507df07cda928058cfa31c423cf7a76f3fe968df8aa9c2204e25addfc67d",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P01-32-layered-e45fe2b9c7",
+      "sensitivities": [
+        {
+          "factor": "fan_in",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "id": "TU-P01-1000-layered-9de4181856",
+      "experiment": "TU-P01",
+      "size": 1000,
+      "family": "layered",
+      "kind": "sensitivity",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "9de418185674b16710c79efc65ddc4dd1f305ebb374868c10524b826a064fc29",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P01-32-layered-e45fe2b9c7",
+      "sensitivities": [
+        {
+          "factor": "fan_in",
+          "level": 4
+        }
+      ]
+    },
+    {
+      "id": "TU-P01-1000-layered-0acc800172",
+      "experiment": "TU-P01",
+      "size": 1000,
+      "family": "layered",
+      "kind": "sensitivity",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "0acc80017249994a354dfc94faf1f416630e3c573fed7143b37f386287608808",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P01-32-layered-e45fe2b9c7",
+      "sensitivities": [
+        {
+          "factor": "duration_max",
+          "level": 5
+        }
+      ]
+    },
+    {
+      "id": "TU-P01-1000-fork-72f1c35368",
+      "experiment": "TU-P01",
+      "size": 1000,
+      "family": "fork",
+      "kind": "sensitivity",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "72f1c35368c9b96e53321c22947cfd0c8fd3d98cb8b147b230edfc032c8d78eb",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P01-32-fork-9cbd86928b",
+      "sensitivities": [
+        {
+          "factor": "processors",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "id": "TU-P01-1000-fork-0debe71d18",
+      "experiment": "TU-P01",
+      "size": 1000,
+      "family": "fork",
+      "kind": "sensitivity",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "0debe71d18d1006a54409e22ae114be6caa3d512cc02db4751418f14446ae04f",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P01-32-fork-9cbd86928b",
+      "sensitivities": [
+        {
+          "factor": "processors",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "id": "TU-P01-1000-fork-d49dd59764",
+      "experiment": "TU-P01",
+      "size": 1000,
+      "family": "fork",
+      "kind": "sensitivity",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "d49dd597646d48875ef0480ade829d5f99d5c229dc6e5cc6386d40248c731e58",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P01-32-fork-9cbd86928b",
+      "sensitivities": [
+        {
+          "factor": "processors",
+          "level": 8
+        }
+      ]
+    },
+    {
+      "id": "TU-P01-1000-fork-3778dbef10",
+      "experiment": "TU-P01",
+      "size": 1000,
+      "family": "fork",
+      "kind": "sensitivity",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "3778dbef104dc94af8232c75c3f6713341d8322bfc5c9e29fb9dd4f565a6846f",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P01-32-fork-9cbd86928b",
+      "sensitivities": [
+        {
+          "factor": "duration_max",
+          "level": 5
+        }
+      ]
+    },
+    {
+      "id": "TU-P01-1000-reconvergent-5fe44e10bf",
+      "experiment": "TU-P01",
+      "size": 1000,
+      "family": "reconvergent",
+      "kind": "sensitivity",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "5fe44e10bf27947ebca659f34552420e279d424d41fb92018acedbf60bc04d92",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P01-32-reconvergent-0e592b5e85",
+      "sensitivities": [
+        {
+          "factor": "processors",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "id": "TU-P01-1000-reconvergent-71a134115d",
+      "experiment": "TU-P01",
+      "size": 1000,
+      "family": "reconvergent",
+      "kind": "sensitivity",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "71a134115dd6ad0e4fad4d994d93c3998f05b928231277eb0710a001b39a10c0",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P01-32-reconvergent-0e592b5e85",
+      "sensitivities": [
+        {
+          "factor": "processors",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "id": "TU-P01-1000-reconvergent-9656c1c673",
+      "experiment": "TU-P01",
+      "size": 1000,
+      "family": "reconvergent",
+      "kind": "sensitivity",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "9656c1c673852a49e9ab354efaf9e4564cf92bc23cf5f7289e82448008ad10f7",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P01-32-reconvergent-0e592b5e85",
+      "sensitivities": [
+        {
+          "factor": "processors",
+          "level": 8
+        }
+      ]
+    },
+    {
+      "id": "TU-P01-1000-reconvergent-dadaefb1e6",
+      "experiment": "TU-P01",
+      "size": 1000,
+      "family": "reconvergent",
+      "kind": "sensitivity",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "dadaefb1e6dd5dddee911b5783d1e741072df4e0d8754036c678207dacd3b830",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P01-32-reconvergent-0e592b5e85",
+      "sensitivities": [
+        {
+          "factor": "fan_in",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "id": "TU-P01-1000-reconvergent-a746980fb7",
+      "experiment": "TU-P01",
+      "size": 1000,
+      "family": "reconvergent",
+      "kind": "sensitivity",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "a746980fb75fc0afe06c5c8da03a1124822ca961d1a9b881514282c918faef2d",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P01-32-reconvergent-0e592b5e85",
+      "sensitivities": [
+        {
+          "factor": "fan_in",
+          "level": 4
+        }
+      ]
+    },
+    {
+      "id": "TU-P01-1000-reconvergent-59d7a80541",
+      "experiment": "TU-P01",
+      "size": 1000,
+      "family": "reconvergent",
+      "kind": "sensitivity",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "59d7a8054128c5095b666f3fcfd61b2a568870709a23ea2bee402ae16a2e475e",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P01-32-reconvergent-0e592b5e85",
+      "sensitivities": [
+        {
+          "factor": "duration_max",
+          "level": 5
+        }
+      ]
+    },
+    {
+      "id": "TU-P02-1000-layered-2d7c7f1204",
+      "experiment": "TU-P02",
+      "size": 1000,
+      "family": "layered",
+      "kind": "sensitivity",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "2d7c7f1204dbdee588d975b4ce5002b3d47fd610d0c8601dfb44398afafcd810",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": null,
+      "sensitivities": [
+        {
+          "factor": "change_fraction",
+          "level": 0.01
+        }
+      ]
+    },
+    {
+      "id": "TU-P02-1000-layered-7592de4856-recalibrated",
+      "experiment": "TU-P02",
+      "size": 1000,
+      "family": "layered",
+      "kind": "sensitivity",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "7592de485620fef349ad5d35190ed9e72f0c16dfcf34b86de72c5c979e33da59",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": null,
+      "sensitivities": [
+        {
+          "factor": "change_fraction",
+          "level": 0.05
+        }
+      ]
+    },
+    {
+      "id": "TU-P02-1000-layered-11e7c3838c",
+      "experiment": "TU-P02",
+      "size": 1000,
+      "family": "layered",
+      "kind": "sensitivity",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "11e7c3838c5e16066a12025803497926bb760c84d02b08cf4e6a4b18879ec20d",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": null,
+      "sensitivities": [
+        {
+          "factor": "change_fraction",
+          "level": 0.15
+        }
+      ]
+    },
+    {
+      "id": "TU-P02-1000-layered-135284fb71",
+      "experiment": "TU-P02",
+      "size": 1000,
+      "family": "layered",
+      "kind": "sensitivity",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "135284fb71314f5526fea9d27e3b699e592cedbfda4865e9321624d9c830c250",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": null,
+      "sensitivities": [
+        {
+          "factor": "change_fraction",
+          "level": 0.3
+        }
+      ]
+    },
+    {
+      "id": "TU-P02-1000-fork-743d776f74",
+      "experiment": "TU-P02",
+      "size": 1000,
+      "family": "fork",
+      "kind": "sensitivity",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "743d776f74a880089764c13416e8bfdfcc8c2a2c2aa4f3a46e545711f1e041ee",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": null,
+      "sensitivities": [
+        {
+          "factor": "change_fraction",
+          "level": 0.01
+        }
+      ]
+    },
+    {
+      "id": "TU-P02-1000-fork-d204616cf1",
+      "experiment": "TU-P02",
+      "size": 1000,
+      "family": "fork",
+      "kind": "sensitivity",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "d204616cf1b8e8d4fc9053afd0fe526cdf8c6e7ec7216744cc9ce9d07413af78",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": null,
+      "sensitivities": [
+        {
+          "factor": "change_fraction",
+          "level": 0.15
+        }
+      ]
+    },
+    {
+      "id": "TU-P02-1000-fork-a55140b526",
+      "experiment": "TU-P02",
+      "size": 1000,
+      "family": "fork",
+      "kind": "sensitivity",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "a55140b526cbb9f5b1677176c5ca5a0934d0a4f166f4466e42be1c59a3caddb9",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": null,
+      "sensitivities": [
+        {
+          "factor": "change_fraction",
+          "level": 0.3
+        }
+      ]
+    },
+    {
+      "id": "TU-P02-1000-reconvergent-ad5b2fd28b",
+      "experiment": "TU-P02",
+      "size": 1000,
+      "family": "reconvergent",
+      "kind": "sensitivity",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "ad5b2fd28b3533639446eea58c8a6d1b808d0a88aced5f027c24788a399cf714",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": null,
+      "sensitivities": [
+        {
+          "factor": "change_fraction",
+          "level": 0.01
+        }
+      ]
+    },
+    {
+      "id": "TU-P02-1000-reconvergent-9c53d80561",
+      "experiment": "TU-P02",
+      "size": 1000,
+      "family": "reconvergent",
+      "kind": "sensitivity",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "9c53d80561283c95b115f7a096584329bb3ceeda6085181a6c9717eee4af80cc",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": null,
+      "sensitivities": [
+        {
+          "factor": "change_fraction",
+          "level": 0.15
+        }
+      ]
+    },
+    {
+      "id": "TU-P02-1000-reconvergent-23108c9051",
+      "experiment": "TU-P02",
+      "size": 1000,
+      "family": "reconvergent",
+      "kind": "sensitivity",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "23108c905138ae275e50481b0eb15e88294f6f07dbcb6d67a26b75f2e775b735",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": null,
+      "sensitivities": [
+        {
+          "factor": "change_fraction",
+          "level": 0.3
+        }
+      ]
+    },
+    {
+      "id": "TU-P04-A-256-uniform-f97eec7909",
+      "experiment": "TU-P04-A",
+      "size": 256,
+      "family": "uniform",
+      "kind": "sensitivity",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "f97eec7909b252d9d3f79337c1ee70585047862ef6d7edeed15368d50779468c",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P04-A-64-uniform-6314f09492",
+      "sensitivities": [
+        {
+          "factor": "change_fraction",
+          "level": 0.01
+        }
+      ]
+    },
+    {
+      "id": "TU-P04-A-256-uniform-85f5417a8a",
+      "experiment": "TU-P04-A",
+      "size": 256,
+      "family": "uniform",
+      "kind": "sensitivity",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "85f5417a8a12544e01f64351c5615e861e32ee9900522b961f90142fa0312c89",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P04-A-64-uniform-6314f09492",
+      "sensitivities": [
+        {
+          "factor": "change_fraction",
+          "level": 0.2
+        }
+      ]
+    },
+    {
+      "id": "TU-P04-A-256-clustered-874b564c43",
+      "experiment": "TU-P04-A",
+      "size": 256,
+      "family": "clustered",
+      "kind": "sensitivity",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "874b564c4303a26bdecf9b40af9083b09985c298ea1a16550e7dfb59d0a27680",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P04-A-64-clustered-6a70aa9671",
+      "sensitivities": [
+        {
+          "factor": "change_fraction",
+          "level": 0.01
+        }
+      ]
+    },
+    {
+      "id": "TU-P04-A-256-clustered-429adf0f12",
+      "experiment": "TU-P04-A",
+      "size": 256,
+      "family": "clustered",
+      "kind": "sensitivity",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "429adf0f12a2de28b02e046600ddee2c27d04e08b926d31f905b5b4b41e90834",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P04-A-64-clustered-6a70aa9671",
+      "sensitivities": [
+        {
+          "factor": "change_fraction",
+          "level": 0.2
+        }
+      ]
+    },
+    {
+      "id": "TU-P04-A-256-boundary-7d0c6c3496",
+      "experiment": "TU-P04-A",
+      "size": 256,
+      "family": "boundary",
+      "kind": "sensitivity",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "7d0c6c3496fe66e740db96a7636e8804359aa30800c2c48c0476c862f16b867e",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P04-A-64-boundary-d4e3bbfcb1",
+      "sensitivities": [
+        {
+          "factor": "change_fraction",
+          "level": 0.01
+        }
+      ]
+    },
+    {
+      "id": "TU-P04-A-256-boundary-e7b509b217",
+      "experiment": "TU-P04-A",
+      "size": 256,
+      "family": "boundary",
+      "kind": "sensitivity",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "e7b509b21725cd366fc3208eb79167b555fd7d4055beba39c57e4e627a9bd8eb",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P04-A-64-boundary-d4e3bbfcb1",
+      "sensitivities": [
+        {
+          "factor": "change_fraction",
+          "level": 0.2
+        }
+      ]
+    },
+    {
+      "id": "TU-P04-B-256-sparse-477328dcb1",
+      "experiment": "TU-P04-B",
+      "size": 256,
+      "family": "sparse",
+      "kind": "sensitivity",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "477328dcb112a9b2e3090c92ecf034ee8e63c328f835a492c7dc77ef32d5dffe",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P04-B-64-sparse-f7cd7bb50e",
+      "sensitivities": [
+        {
+          "factor": "change_fraction",
+          "level": 0.01
+        }
+      ]
+    },
+    {
+      "id": "TU-P04-B-256-sparse-01c5418f58",
+      "experiment": "TU-P04-B",
+      "size": 256,
+      "family": "sparse",
+      "kind": "sensitivity",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "01c5418f58936610f0716dacf2b55a82956220e278cf51f2a4d8e29070604100",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P04-B-64-sparse-f7cd7bb50e",
+      "sensitivities": [
+        {
+          "factor": "change_fraction",
+          "level": 0.2
+        }
+      ]
+    },
+    {
+      "id": "TU-P04-B-256-dense-6e37bf080e",
+      "experiment": "TU-P04-B",
+      "size": 256,
+      "family": "dense",
+      "kind": "sensitivity",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "6e37bf080ee916ee7e79f8c6ab5000ab5b5ad1a659e5eeaae84e23ca549a47ae",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P04-B-64-dense-60a3953c07",
+      "sensitivities": [
+        {
+          "factor": "change_fraction",
+          "level": 0.01
+        }
+      ]
+    },
+    {
+      "id": "TU-P04-B-256-dense-7ebb44c0ee",
+      "experiment": "TU-P04-B",
+      "size": 256,
+      "family": "dense",
+      "kind": "sensitivity",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "7ebb44c0eec19fada910538463a408e658459e3b8fcbe9c82b67a9704f9e969f",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P04-B-64-dense-60a3953c07",
+      "sensitivities": [
+        {
+          "factor": "change_fraction",
+          "level": 0.2
+        }
+      ]
+    },
+    {
+      "id": "TU-P06-1000-mild-3c60a0d256",
+      "experiment": "TU-P06",
+      "size": 1000,
+      "family": "mild",
+      "kind": "sensitivity",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "3c60a0d256bcdda58569f7fc2c71720b778a257ada671da8c81b27f6cd438f26",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P06-100-mild-fe25ca0335",
+      "sensitivities": [
+        {
+          "factor": "failure_fraction",
+          "level": 0
+        }
+      ]
+    },
+    {
+      "id": "TU-P06-1000-mild-e4a325a81d",
+      "experiment": "TU-P06",
+      "size": 1000,
+      "family": "mild",
+      "kind": "sensitivity",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "e4a325a81d98e50bb045c6b7d3bda553cac60edc1fb94cd7271d999150cbb58e",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P06-100-mild-fe25ca0335",
+      "sensitivities": [
+        {
+          "factor": "failure_fraction",
+          "level": 0.05
+        }
+      ]
+    },
+    {
+      "id": "TU-P06-1000-mild-4c7f014d79",
+      "experiment": "TU-P06",
+      "size": 1000,
+      "family": "mild",
+      "kind": "sensitivity",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "4c7f014d796c296bd8e50040cfeef6d6645474fccafd805bf7f33b27f7249435",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P06-100-mild-fe25ca0335",
+      "sensitivities": [
+        {
+          "factor": "failure_fraction",
+          "level": 0.15
+        },
+        {
+          "factor": "change_fraction",
+          "level": 0.1
+        }
+      ]
+    },
+    {
+      "id": "TU-P06-1000-mild-11affbc52e",
+      "experiment": "TU-P06",
+      "size": 1000,
+      "family": "mild",
+      "kind": "sensitivity",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "11affbc52e07c9d33a38886449fefefa804f537af103b88ab850d2513470d130",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P06-100-mild-fe25ca0335",
+      "sensitivities": [
+        {
+          "factor": "failure_fraction",
+          "level": 0.3
+        }
+      ]
+    },
+    {
+      "id": "TU-P06-1000-mild-1aac29f220",
+      "experiment": "TU-P06",
+      "size": 1000,
+      "family": "mild",
+      "kind": "sensitivity",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "1aac29f2206ddfa9eaab5e52614acda331d48d958389ce6fa640874779d19338",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P06-100-mild-fe25ca0335",
+      "sensitivities": [
+        {
+          "factor": "change_fraction",
+          "level": 0.01
+        }
+      ]
+    },
+    {
+      "id": "TU-P06-1000-intense-0c0dc7281b",
+      "experiment": "TU-P06",
+      "size": 1000,
+      "family": "intense",
+      "kind": "sensitivity",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "0c0dc7281b76e00cc49f98f1d3054d0af17cf32a902c5ed3cff9e04489104a18",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P06-100-intense-f703f20c5f",
+      "sensitivities": [
+        {
+          "factor": "failure_fraction",
+          "level": 0
+        }
+      ]
+    },
+    {
+      "id": "TU-P06-1000-intense-621920850e",
+      "experiment": "TU-P06",
+      "size": 1000,
+      "family": "intense",
+      "kind": "sensitivity",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "621920850e0e3d641e8524ea484346b710d60656a39856cb2c71d4dad2534646",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P06-100-intense-f703f20c5f",
+      "sensitivities": [
+        {
+          "factor": "failure_fraction",
+          "level": 0.05
+        }
+      ]
+    },
+    {
+      "id": "TU-P06-1000-intense-6c3632cfac",
+      "experiment": "TU-P06",
+      "size": 1000,
+      "family": "intense",
+      "kind": "sensitivity",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "6c3632cfacd39c1903cb01d4122b0cd286d27ebc8f2a341d5b056c30660f9f3d",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P06-100-intense-f703f20c5f",
+      "sensitivities": [
+        {
+          "factor": "failure_fraction",
+          "level": 0.15
+        },
+        {
+          "factor": "change_fraction",
+          "level": 0.1
+        }
+      ]
+    },
+    {
+      "id": "TU-P06-1000-intense-93f2ab3aa5",
+      "experiment": "TU-P06",
+      "size": 1000,
+      "family": "intense",
+      "kind": "sensitivity",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "93f2ab3aa56d8718643a597ffec823e8d509838f01777acac090a9a9c4c4a1d3",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P06-100-intense-f703f20c5f",
+      "sensitivities": [
+        {
+          "factor": "failure_fraction",
+          "level": 0.3
+        }
+      ]
+    },
+    {
+      "id": "TU-P06-1000-intense-2c0b1098c3",
+      "experiment": "TU-P06",
+      "size": 1000,
+      "family": "intense",
+      "kind": "sensitivity",
+      "numeric_type": "integer",
+      "selection_phase": false,
+      "seed_master": 20261112,
+      "condition_hash": "2c0b1098c3cff1be8a90be9d9bc949df84b40f88270804ad29fc81948edde9d0",
+      "source_hash": "920109f666dc32e5ddb116302af2fcce8f5b6287238f66683a463d7df9cc3207",
+      "requires_previous_main": "TU-P06-100-intense-f703f20c5f",
+      "sensitivities": [
+        {
+          "factor": "change_fraction",
+          "level": 0.01
+        }
+      ]
+    }
+  ]
+}

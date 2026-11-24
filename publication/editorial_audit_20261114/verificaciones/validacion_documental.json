@@ -1,0 +1,40 @@
+{
+  "scope": "Local links, Markdown table structure, recorded source integrity and existing evidence outputs; no external URL availability test.",
+  "pass_all": true,
+  "checks": {
+    "ten_documents": true,
+    "local_links_exist": true,
+    "heading_anchors_resolve": true,
+    "table_columns_consistent": true,
+    "utf8_no_replacement_characters": true,
+    "recorded_source_hashes_unchanged": true,
+    "evidence_failures_empty": true,
+    "evidence_inputs_unchanged": true,
+    "pdf_hash_matches_catalog": true,
+    "four_inspected_files_match_snapshot": true,
+    "summary_count_617": true,
+    "raw_samples_59": true,
+    "all_raw_sample_checks_pass": true,
+    "native_counts_match": true
+  },
+  "document_count": 10,
+  "local_link_count": 177,
+  "recorded_source_count": 317,
+  "broken_links": [],
+  "unresolved_anchors": [],
+  "table_issues": [],
+  "encoding_errors": [],
+  "changed_sources": [],
+  "document_sha256": {
+    "00_Resumen_Ejecutivo.md": "d1c4984309a085fb8fa633363e269acfe63fe265e1a4856d55b6963cf49fc152",
+    "01_Matriz_Maestra_Contribuciones.md": "0cce8992be80dcf02550d287f0989a4a387234723be63234d83e93821b7dbc19",
+    "02_Paper_I_Geometria.md": "955cbed51021c627e23d71e2928781f496bc764617db9dfeec964c3ef23f78ad",
+    "03_Paper_II_SID_CRC.md": "859dde73eab05447693264bb1e540113e604cf9608ee28a711e18ece5102bbcd",
+    "04_Paper_III_QCD.md": "1a0d7ae0190c5bab2368363e308b8327b994e00be20f1f6f1f4300283cf13009",
+    "05_Paper_IV_Trinity_Unificado.md": "91492dbf80cae85445ea304f6c003c0f20830ff00558c7b550a7c08706a295dc",
+    "06_Matriz_Solapamientos_Dependencias.md": "6ac9f2b8d66d23e73e0abf4d72ee8adf12e68a8115112115c8d9157c4a91c49f",
+    "07_Estado_Del_Arte_Pendiente.md": "8d281065f3fa6ba2fb1085e1e79f924ba6587e97fd26ade305a1fea2440075d3",
+    "08_Plan_Editorial.md": "f23427625e04ae911c9673ce34b0ce5e1b4162f63920aaf893c94b77bf556d72",
+    "09_Indice_De_Evidencias.md": "cd5746754aada53ec580e662b3dcedb94b5e1c40d84055154cfd23335b002a59"
+  }
+}

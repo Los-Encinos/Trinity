@@ -1,0 +1,279 @@
+---
+title: "Trinity unificado: resultados piloto"
+lang: es
+bibliography: references.bib
+fig-cap-location: bottom
+tbl-cap-location: top
+---
+
+```{=typst}
+#counter(page).update(1)
+```
+
+::: {.content-visible when-format="html"}
+
+[Versión paginada en PDF](Trinity_TU_Resultados_Pilotos_v1.pdf)
+
+:::
+
+# Resumen {.unnumbered}
+
+::: {.tvs-preliminary}
+
+La primera evaluación de Trinity unificado demuestra ejecución integrada y trazable en los perfiles piloto estudiados, pero no establece una mejora general de rendimiento. Nueve perfiles, que incluyen las fases A y B de selección QCD, completaron 940 intentos: 235 calentamientos y 705 repeticiones medidas. De ellos, 933 fueron válidos y siete terminaron por límite de tiempo del MILP de planificación. Las 705 repeticiones medidas incluyen 700 válidas y cinco timeouts; los calentamientos aportan 233 válidos y dos timeouts. Cada condición contiene cinco instancias; las tres repeticiones temporales se agregan dentro de cada instancia. Auditoría y replay fueron conformes en su alcance declarado. La revisión de software posterior aprobó 721 pruebas desde fuentes congeladas.
+
+Los resultados separan funcionalidad, trabajo y coste real. En incrementalidad, SID redujo las evaluaciones medias de 21000 a 20457.6, mientras su tiempo completo aumentó de 1.5308 a 34.112 s frente a recomputación completa. En selección contextual, los ejecutores coherente y escalar reprodujeron la misma función QCD; ambos obtuvieron regret medio de 0.019977 por episodio en la familia aditiva evaluada. La cobertura espacial conservó respuestas exactas con costes operativos distintos, sin que ello permita extrapolar escalabilidad. En recuperación leve, SID+CRC redujo trabajo desperdiciado y tiempo simulado de recuperación respecto del reinicio completo. En el entorno integral, C2 alcanzó la mayor utilidad media observada; C6, la configuración completa, quedó por debajo de B0 y tuvo mayor coste de política.
+
+Estas observaciones justifican conservar controles simples y estudiar cada mecanismo por dominio. Ocho configuraciones principales de 30 instancias y tres repeticiones quedaron preparadas, sin ejecutarse. La principal de planificación permanece pendiente por cobertura incompleta del MILP. La cobertura de este informe se limita al primer tamaño y familia de los perfiles existentes; sus resultados son exploratorios y no acreditan ventaja cuántica, rentabilidad universal del crecimiento ni un óptimo dinámico global de T07.
+
+:::
+
+# Convenciones de lectura {.unnumbered}
+
+::: {.tvs-preliminary}
+
+**Evidencia observada.** Las cifras proceden de CSV, resultados y manifiestos archivados de los pilotos. Los círculos de los gráficos representan medias de las repeticiones de una instancia; los rombos indican la media entre instancias, salvo indicación expresa. Los intervalos inferenciales provienen del análisis pareado ya conservado. Los 940 intentos no son 940 unidades independientes.
+
+**Representación.** El esquema de arquitectura es conceptual. La geometría tridimensional reproduce una entrada archivada de P04-A; no constituye un nuevo experimento ni una imagen de hardware. Las proyecciones de campañas principales son escenarios de ingeniería, no observaciones ni intervalos de confianza. El trabajo y el tiempo simulados se distinguen del tiempo real en segundos.
+
+**Alcance.** Un resultado válido pasó el contrato y el validador de su dominio. Auditoría, cobertura y fuerza de evidencia se informan por separado. Los timeouts, controles no soportados y métricas ausentes conservan su condición; no se convierten en cero. La composición sigue el sistema editorial Trinity TVS r4 y la norma oficial 3.3 [@editorial; @tvs].
+
+:::
+
+```{=typst}
+#pagebreak()
+#outline(title: [Contenido], depth: 1)
+#pagebreak()
+```
+
+# Diseño y alcance de la evaluación {#sec-diseno}
+
+La unificación se planteó como una plataforma común con adaptadores de dominio, conservando la autoridad de validación y los contratos específicos. Esta decisión permite ejecutar mecanismos compartidos sin suponer que un calendario, un cálculo incremental y una selección contextual representen el mismo problema. El protocolo TU-0.1 organiza esa evaluación mediante planificación, incrementalidad, selección QCD, cobertura, rutas, contratos, recuperación y un entorno integral [@protocol]. El objetivo de estos pilotos fue comprobar viabilidad y obtener evidencia útil para fijar campañas posteriores; no convertir la integración de componentes en una hipótesis de superioridad.
+
+La @tbl-cobertura delimita exactamente qué se ejecutó. P03-A y P03-B se distinguen porque la primera pregunta por equivalencia numérica y la segunda por calidad de selección. Comparten el tamaño de catálogo y la familia aditiva; su separación no duplica las unidades científicas de un mismo problema. En los demás perfiles se conservó el primer tamaño y familia de las configuraciones piloto existentes. Los generadores permiten otras condiciones, pero la disponibilidad de un generador no constituye evidencia experimental sobre esas condiciones [@pilots].
+
+{{< include tables/cobertura.qmd >}}
+
+Se utiliza punto decimal. Cada condición contiene cinco instancias independientes, un calentamiento separado y tres repeticiones medidas por instancia y control. Los controles se comparan sobre las mismas instancias, con semillas reproducibles. Un proceso aislado ejecuta cada trabajo medido; la configuración física mantiene un hilo numérico y un trabajo medido simultáneo. Los procesadores y recursos del mundo simulado son variables del problema y no equivalen a procesos del sistema operativo. Los límites de campaña son 24 h y 16 GiB, con el 10 % del tiempo reservado para auditoría y replay; los trabajos disponen de 300 s y los oráculos pequeños de 60 s.
+
+La @fig-cobertura muestra por qué la integridad de la corrida no debe confundirse con cobertura completa. Los siete timeouts pertenecen al MILP de P01. Se conservan sus estados y resultados disponibles; no se sustituyen por makespans ficticios ni se eliminan del denominador de cobertura. Los perfiles restantes completaron sus intentos previstos. La regresión de 721 pruebas es evidencia de software y se mantiene fuera de los conteos de instancias experimentales [@regression].
+
+![Cobertura de los nueve perfiles piloto, incluidos calentamientos. Las zonas rayadas representan los siete timeouts del MILP de P01; las cifras a la derecha indican intentos válidos sobre previstos. Fuente: manifiestos congelados y `data/coverage-summary.csv`.](figures/01-cobertura.png){#fig-cobertura width=155mm fig-alt="Nueve barras de cobertura. Todos los perfiles completan sus intentos válidos salvo P01, con 113 válidos y siete timeouts de 120 previstos."}
+
+# Qué se comparó y cómo se midió {#sec-metodo}
+
+## Propuesta, autoridad y dos relojes
+
+El esquema de @fig-arquitectura resume la separación que hace interpretable la comparación. Una política propone trabajo; el dominio comprueba dependencias, versiones, permisos, rutas y recursos antes de comprometer efectos. La validación posterior determina qué puede publicarse. Los eventos futuros y la información privada del evaluador no forman parte de la observación de la política. Así, una puntuación alta no reemplaza una autorización y la geometría no concede derechos de transporte.
+
+![Separación conceptual entre observación pública, propuesta, admisión y evaluación. Las conexiones indican relaciones del flujo; no representan velocidades ni cantidades medidas. Fuente: contratos TU-0.1 y código de los adaptadores.](figures/02-arquitectura.png){#fig-arquitectura width=140mm fig-alt="Esquema conceptual con instancia pública, política que propone, dominio que admite, resultado validado, eventos observables y evaluador independiente."}
+
+El tiempo simulado ordena liberaciones, ocupación, fallos y finalizaciones. En cada instante se completan trabajos, se aplican eventos externos, se actualiza el estado y se publica la observación antes de revalidar nuevas propuestas. Los intervalos de ocupación son semiabiertos: $[t_{\mathrm{inicio}},t_{\mathrm{fin}})$. Por tanto, un makespan de 120 unidades no significa 120 s de ejecución del programa. El tiempo real mide el coste del software que resuelve o simula el problema.
+
+En este informe se distinguen el tiempo completo del proceso, que incluye su arranque y el trabajo supervisado, y el tiempo operativo interno registrado por el worker. El oráculo y la evaluación externa se temporizan por separado cuando el adaptador los expone. La diferencia entre ambos tiempos no se atribuye íntegramente al arranque: también puede incluir preparación, importación, evaluación y cierre. Esta distinción resulta decisiva cuando una consulta útil tarda microsegundos y el proceso que la ejecuta dura segundos.
+
+## Agregación, incertidumbre y datos ausentes
+
+Sea $Y_{icr}$ la medición de la instancia $i$, el control $c$ y la repetición temporal $r$. Las unidades publicadas se construyen como
+
+$$
+\bar Y_{ic}=\frac{1}{3}\sum_{r=1}^{3}Y_{icr},\qquad
+\widehat\Delta=\frac{1}{n}\sum_{i=1}^{n}(\bar Y_{i,v}-\bar Y_{i,b}).
+$$ {#eq-pares}
+
+Solo se agregan grupos con las tres repeticiones válidas. Esta regla conserva cinco unidades por control en los perfiles completos y dos grupos completos para el MILP de P01. Las filas válidas de un grupo incompleto siguen archivadas, pero no se presentan como si constituyeran una repetición completa. La calidad condicionada a finalización válida se lee junto con cobertura y fallos.
+
+Los intervalos del 95 % utilizan 10000 remuestreos pareados de instancias. Para razones temporales se trabaja en escala logarítmica:
+
+$$
+\widehat R=\exp\!\left[\frac{1}{n}\sum_{i=1}^{n}
+\log\!\left(\frac{\bar T_{i,b}}{\bar T_{i,v}}\right)\right].
+$$ {#eq-razon}
+
+Un valor mayor que uno favorece a la variante en el tiempo especificado. No se mezclan ratios de consulta con ratios del proceso completo. Los análisis archivados clasifican estos contrastes piloto como exploratorios; el campo de ajuste Holm no aporta valores aplicados a estos contrastes. Por ello, este informe no los reclasifica retrospectivamente como confirmatorios. Los diseños guardados antes de los pilotos y las preregistraciones preparadas para las principales conservan sus propias identidades y hashes [@analysis].
+
+Con cinco instancias, la incertidumbre es importante aun cuando los tiempos parezcan estables. La repetición temporal mejora la descripción del coste de una instancia, pero no aumenta a quince el tamaño muestral independiente. Tampoco un intervalo bootstrap que excluya cero debe leerse por sí solo como confirmación: intervienen el pequeño número de unidades, los supuestos del procedimiento y la multiplicidad de comparaciones. La @tbl-contrastes conserva diferencias pareadas de magnitudes concretas; no ordena dominios heterogéneos mediante una puntuación universal.
+
+{{< include tables/contrastes.qmd >}}
+
+CPU y memoria se interpretan con una cautela adicional. El supervisor registra CPU acumulada observada del proceso y sus descendientes; los intervalos no observados de procesos que terminan pueden dejarla por debajo del consumo real. RSS es el mayor valor observado por muestreo, no un máximo continuo garantizado. Sus valores, frecuencia y cobertura de muestreo permanecen en los supervisores. Las métricas sin medición aplicable conservan valor nulo y motivo; no aportan evidencia de coste cero.
+
+# Planificación: factibilidad conservada y óptimo incompleto {#sec-p01}
+
+P01 evalúa un RCPSP con 32 tareas por capas. La decisión ocurre en tiempo simulado y el entorno administra precedencias, liberaciones y recursos. FIFO, ruta crítica restante, prioridad por sucesores, SID y SID+CRC proponen órdenes admisibles; el MILP actúa como referencia pequeña bajo su límite. La @fig-calendario reproduce una traza concreta de la política crítica en la primera instancia. Sus barras proceden de eventos de despacho y finalización, y permiten ver el problema que se optimiza antes de discutir sus promedios.
+
+![Calendario de la instancia 0 de P01 con política crítica, primera repetición medida. Cada barra es un intervalo de ocupación del procesador simulado; los números visibles abrevian el identificador de tarea y se omiten cuando la barra es estrecha. El CSV conserva todos los IDs. Fuente: traza archivada y `data/p01-schedule.csv`.](figures/03-calendario.png){#fig-calendario width=155mm fig-alt="Diagrama de Gantt de cuatro procesadores simulados, con intervalos de ocupación extraídos de la primera instancia de planificación."}
+
+Las medias de makespan fueron 128.4 para FIFO, 123.4 para crítica y SID, y 126.6 para sucesores y SID+CRC. Estas diferencias describen las instancias evaluadas: activar una capa adicional no mejoró automáticamente el calendario. La @fig-planificacion hace visible la dispersión entre instancias y separa la media de cada control de sus casos individuales.
+
+![Makespan por control en P01. Círculos: cinco medias de instancia, excepto MILP, con dos grupos completos; rombos: media entre los grupos disponibles. La media MILP de 118 está condicionada a esa cobertura y no es una comparación sobre los cinco casos. Fuente: `data/instance-means.csv`.](figures/04-planificacion.png){#fig-planificacion width=155mm fig-alt="Puntos de makespan para FIFO, crítica, sucesores, SID, SID más CRC y MILP. Los cinco primeros controles tienen cinco instancias; MILP solo dos grupos completos."}
+
+Los siete timeouts del MILP impiden tratar su media de 118 como el óptimo de toda la condición. Las cotas, incumbentes, brechas y estados disponibles se conservaron; únicamente un óptimo certificado autoriza una brecha respecto del óptimo en el caso correspondiente. La auditoría conforme acredita integridad, no reemplaza la falta de cobertura. Por esta razón, P01 no habilitó una principal. Un piloto posterior puede estudiar una condición más viable o la formulación del optimizador, pero debe conservar el resultado negativo de esta condición y documentar su nuevo diseño.
+
+# Incrementalidad: menos evaluaciones, mayor coste real {#sec-p02}
+
+P02 utiliza DAG de 1000 nodos, veinte actualizaciones y una fracción de cambio del 5 %. La recomputación completa realiza 21000 evaluaciones medias, contando la evaluación inicial y las posteriores a cada actualización. Dirty-bit, memoización, SID y SID+CRC ejecutan 20457.6; SID sin reutilización vuelve a 21000. La reducción relativa de evaluaciones es, por tanto, aproximadamente 2.583 %. La reutilización existe y coincide con los controles incrementales, pero la propagación de las dependencias deja poco trabajo evitable en esta carga.
+
+La @fig-incrementalidad muestra por qué este resultado funcional no se traduce en ahorro temporal. La recomputación completa tarda 1.5308 s de media por proceso; SID, 34.112 s, y SID+CRC, 36.295 s. El tiempo interno de actualización es 0.13260 s para completa y 32.518 s para SID. Aunque los costes completos incluyen preparación y arranque, la diferencia también está presente dentro del cálculo instrumentado: no puede explicarse únicamente por iniciar un proceso nuevo.
+
+![Trabajo y coste de P02. Izquierda: evaluaciones normalizadas por las 21000 de recomputación completa; se usan puntos y no barras truncadas. Derecha: tiempo completo real en escala logarítmica. Cada círculo representa una instancia y cada rombo su media entre instancias. Fuente: `data/instance-means.csv`.](figures/05-incrementalidad.png){#fig-incrementalidad width=155mm fig-alt="Dos paneles de P02: los controles incrementales ahorran una fracción pequeña de evaluaciones, mientras SID y SID más CRC tardan mucho más que los controles convencionales."}
+
+El piloto también reveló un límite de infraestructura. La primera revisión agotó la cuota lógica histórica de 256 MiB del almacén SID. Se conservó ese intento fallido y se añadió una cuota explícita para P02, derivada de una cuarta parte de su presupuesto físico: 4 GiB lógicos bajo un límite global de 16 GiB. La revisión completa posterior terminó con 120 intentos válidos. Esa cuota contabiliza historial lógico y no equivale a RSS; la instancia de reproducción pasó con aproximadamente 151 MiB de pico RSS observado. El valor histórico de 256 MiB se mantuvo para usos que no solicitan la nueva cuota [@pilots].
+
+La consecuencia experimental es acotada. SID demuestra reutilización correcta, pero no rentabilidad en este DAG por capas y este patrón de actualización. Los resultados justifican probar cambios más localizados, medir el mantenimiento de manifiestos e historial y conservar dirty-bit y memoización como controles. No justifican extrapolar una desventaja universal ni compensar el coste observado mediante una reducción del trabajo que no ocurrió.
+
+# QCD: representación equivalente y selección dependiente del modelo {#sec-p03}
+
+## Equivalencia coherente y escalar
+
+P03-A pregunta si dos realizaciones numéricas de la misma función producen las mismas puntuaciones. No compara un modelo aprendido con otro. El encoder suministra dos características normalizadas por candidato y el checkpoint fija los parámetros. El núcleo QCD conserva su simulación coherente, incluidas amplitudes y fases; el ejecutor escalar evalúa una función equivalente bajo esos mismos parámetros.
+
+La diferencia funcional media archivada fue $3.7748\times10^{-16}$, por debajo de la tolerancia $10^{-10}$. La @fig-paridad muestra 2000 pares de scores de la primera repetición medida de las cinco instancias. Esos 2000 pares sirven para comprobar equivalencia numérica; no se presentan como 2000 unidades independientes de una hipótesis de aprendizaje. La concordancia de la representación tampoco aporta una prueba de ventaja en hardware cuántico.
+
+![P03-A: equivalencia coherente/escalar de 2000 scores en cinco instancias. Izquierda: scores; derecha: máximo error y tolerancia. La escala simétrica logarítmica conserva ceros. Fuente: resultados archivados y `data/qcd-score-pairs.csv`.](figures/06-paridad-qcd.png){#fig-paridad width=155mm fig-alt="Los scores coherentes y escalares se superponen sobre la diagonal; los máximos errores por instancia permanecen muy por debajo de la tolerancia de diez elevado a menos diez."}
+
+## Selección contextual y controles
+
+Una vez superada A, P03-B estudia calidad de selección en catálogos de cuatro candidatos y cien episodios por instancia, con la familia aditiva. Las políticas reciben las mismas características, recompensas, costes y máscara de validez. Las probabilidades verdaderas permanecen en el evaluador. Si $a_e$ es la elección del episodio y $A_e$ el conjunto elegible, el regret esperado se interpreta como
+
+$$
+\mathcal R_e=\max_{a\in A_e}\bigl(p_a r_a-c_a\bigr)
+-\bigl(p_{a_e}r_{a_e}-c_{a_e}\bigr).
+$$ {#eq-regret}
+
+El promedio por episodio fue 0.019977 tanto para QCD como para escalar, 1.0147 para lineal, 0.22039 para heurística y 0.68490 para softmax. La @fig-seleccion sitúa esos resultados junto al coste operativo. Los ejecutores equivalentes empatan en calidad; sus diferencias temporales describen realizaciones del mismo modelo. Frente a los demás controles cambia el modelo o la política, además del procedimiento de entrenamiento.
+
+![P03-B: regret esperado por episodio y tiempo operativo interno. Los puntos corresponden a cinco instancias; las repeticiones y los cien episodios permanecen anidados. QCD y escalar comparten modelo y parámetros. Fuente: `data/instance-means.csv`.](figures/07-seleccion-qcd.png){#fig-seleccion width=155mm fig-alt="Dos paneles comparan QCD, escalar, lineal, heurística y softmax: los ejecutores QCD equivalentes tienen el mismo regret bajo, y sus costes operativos se muestran por separado."}
+
+Esta distinción limita la interpretación del resultado favorable al modelo QCD en la familia estudiada. QCD se ajustó con Adam y tres inicializaciones, mientras el control lineal utilizó su procedimiento de gradiente y presupuesto fijados. Por ello, una calibración insuficiente del lineal es una explicación posible que debe investigarse en una revisión separada, sin modificar retrospectivamente este piloto. La evidencia permite afirmar que el modelo congelado seleccionado obtuvo menor regret observado en esta condición; no permite atribuir toda la diferencia a una representación cuántica ni declarar superioridad general.
+
+# Cobertura y rutas: equivalencia primero, coste después {#sec-p04}
+
+## La geometría que efectivamente se consultó
+
+P04-A estudia 64 módulos esféricos de radios variables en una distribución uniforme. Son estructuras del banco de cobertura; no amplían el contrato físico de parejas de radios iguales. La @fig-geometria reproduce la primera instancia y las dos primeras consultas declaradas: el centro de m0 y un punto de su frontera. La vista tridimensional se generó con PyVista a partir de los centros y radios archivados; el corte se calculó analíticamente con esas mismas entradas.
+
+![Entrada geométrica archivada de P04-A. Izquierda: vista tridimensional de 64 módulos, con m0 destacado por trazo; derecha: corte por el plano de las dos primeras consultas, q0 en el centro y q1 en la frontera de m0. Las distancias usan unidades del generador. La figura ilustra datos de entrada, no rendimiento ni permisos. Fuente: instancia 0, revisión inicial; cámara y coordenadas en `data/p04-camera.json` y los CSV asociados.](figures/08-geometria.png){#fig-geometria width=155mm fig-alt="Vista PyVista de las 64 esferas de una entrada real del piloto y un corte plano ampliado de m0 con consultas en el centro y la frontera."}
+
+Los cuatro controles conservaron los conjuntos de cobertura esperados. La igualdad de respuestas se verificó frente a enumeración independiente en las revisiones del caso. El escaneo, BVH y mapa/hash responden bajo sus contratos de consulta; la representación compilada de este piloto almacena el conjunto finito de consultas declarado. Su velocidad no acredita, por sí sola, un índice capaz de contestar cualquier punto nuevo.
+
+El coste operativo amortizado fue 367.41 µs por consulta para escaneo, 110.75 µs para BVH, 39.931 µs para compilada y 18.761 µs para mapa/hash. Se incluyen preparación y mantenimiento operativos, además de consulta, y se excluye el oráculo independiente según el contrato del adaptador. Las reconstrucciones después de actualizaciones no se ocultan. La @fig-espacio compara esos costes y, por separado, el proceso completo de rutas.
+
+![P04-A y P04-B: coste con contratos distintos. Arriba, coste operativo amortizado de cobertura, incluida preparación y mantenimiento. Abajo, tiempo completo del proceso de rutas; ambos métodos conservaron el mismo coste medio de ruta validado. Círculos: instancias; rombos: medias. Fuente: `data/instance-means.csv`.](figures/09-espacio-rutas.png){#fig-espacio width=155mm fig-alt="Cobertura espacial con cuatro métodos y rutas con Dijkstra y búsqueda jerárquica. Los ejes distinguen microsegundos por consulta de segundos por proceso."}
+
+## Rutas autorizadas y costes contractuales
+
+P04-B evalúa un grafo disperso de 64 nodos con pesos no negativos y actualizaciones. Dijkstra y la búsqueda jerárquica convencional obtuvieron el mismo coste medio de ruta, 11.408 en unidades de peso de enlace. La referencia independiente verifica distancias y los casos pequeños de conformidad utilizan además enumeración de caminos simples. Una ruta válida se define por el grafo y el snapshot contractual, no por proximidad de coordenadas.
+
+La comparación distingue así dos logros: conservar la respuesta y reducir un coste concreto. En cobertura se observa una diferencia operativa importante bajo el conjunto de consultas fijado. En rutas, la igualdad de calidad no implica igualdad de preparación o de tiempo completo. Con un solo tamaño y familia no se estima un exponente empírico ni una clase de complejidad. Las siguientes escalas deberán medir construcción, actualizaciones y consultas dentro del mismo presupuesto.
+
+# Contratos: una carga que discrimina poco {#sec-p05}
+
+P05 estudia ocho agentes y carga baja, con solicitudes, recursos y permisos administrados por el entorno. La revocación impide nuevas admisiones; una tarea ya admitida puede terminar bajo el permiso capturado, mientras una cancelación explícita la aborta. Esta semántica se conserva en todos los controles. La comparación de utilidad solo es interpretable después de comprobar admisión y publicación válidas.
+
+FIFO, EDF, valor/duración y SID+CRC alcanzaron una utilidad media de 34.594; el MILP pequeño obtuvo 34.600. La @fig-contratos presenta diferencias dentro de cada instancia contra su referencia MILP, para evitar que la dispersión de utilidades entre problemas oculte la pequeñez de las brechas. Las diferencias medias de los controles operativos respecto del MILP son de −0.006 unidades en esta carga.
+
+![P05: utilidad de cada control menos la del MILP de la misma instancia. La referencia cero es igualdad con esa referencia pequeña; no representa un óptimo dinámico general. Las brechas reducidas corresponden al perfil de carga baja. Fuente: `data/p05-gaps-to-milp.csv`.](figures/10-contratos.png){#fig-contratos width=155mm fig-alt="Diferencias pareadas de utilidad frente al MILP para FIFO, EDF, valor por duración, SID más CRC y MILP, concentradas cerca de cero."}
+
+El empate de los controles operativos acredita que resolvieron de forma semejante este conjunto de solicitudes, pero deja poco margen para distinguir prioridades. No demuestra que las políticas sean intercambiables bajo congestión. El siguiente paso útil es un nuevo piloto con mayor presión de recursos y plazos, manteniendo permisos y validación comunes. Las propuestas preventivamente rechazadas deben seguir separadas de las violaciones efectivamente cometidas; un rechazo no se cuenta como ejecución ilegal.
+
+# Recuperación: beneficio simulado y coste físico separados {#sec-p06}
+
+P06 introduce perturbaciones leves sobre problemas de cien nodos. Compara reinicio completo, checkpoint fijo, incremental convencional, SID, SID+CRC y SID sin reutilización. Los fallos pertenecen a procesadores simulados; no representan caída del coordinador real ni recuperación durable distribuida. Una tarea interrumpida pierde progreso no publicado y vuelve a ser admisible cuando existen entradas y recursos válidos. Los resultados publicados y aún vigentes pueden reutilizarse.
+
+El trabajo desperdiciado medio fue 182.4 para reinicio, 163.6 para checkpoint, 124.6 para incremental convencional, SID y SID sin reutilización, y 115.2 para SID+CRC. Los tiempos simulados de recuperación fueron, respectivamente, 90.3, 33.4, 28.3, 28.3, 28.3 y 18.6. La @fig-recuperacion mantiene ambas magnitudes en ejes separados. La ausencia de diferencia entre algunos controles es un resultado que se conserva: en estas instancias, añadir SID al incremental convencional no cambió esos dos promedios.
+
+![P06: trabajo desperdiciado y recuperación observada bajo perturbación leve. Los ejes usan unidades del mundo simulado. Cada círculo es una instancia; los rombos son medias. En estos cinco casos no hubo recuperaciones censuradas. Fuente: `data/instance-means.csv`.](figures/11-recuperacion.png){#fig-recuperacion width=155mm fig-alt="Dos paneles de recuperación: SID más CRC tiene menor trabajo desperdiciado y menor tiempo simulado medio que el reinicio completo en las cinco instancias leves."}
+
+Frente al reinicio, SID+CRC redujo W aproximadamente un 36.842 % y el tiempo simulado de recuperación un 79.402 %. Estos porcentajes comparan medias de la condición y no sustituyen sus diferencias pareadas ni la incertidumbre. El tiempo completo real fue 4.1192 s para reinicio y 4.2735 s para SID+CRC. En consecuencia, mejorar la trayectoria del mundo simulado no implicó acelerar el software que lo simula.
+
+La recuperación se mide desde el evento hasta una finalización válida posterior de trabajo afectado que dispone de recursos y dependencias. Ningún caso de este piloto quedó censurado, pero la regla de censura sigue vigente: si no ocurre recuperación dentro del horizonte, su tiempo no se reemplaza por cero. Estudiar perturbaciones intensas y tamaños mayores puede cambiar tanto la posibilidad de recuperación como su coste; esos estratos permanecen sin medir en esta edición.
+
+# T07: la integración completa no domina los controles {#sec-t07}
+
+El entorno integral S50 combina tareas, eventos, recursos, rutas, contratos y utilidad al horizonte. La @tbl-brazos identifica sus configuraciones efectivas. Todas disponen de los mismos recursos simulados y la autoridad permanece en el entorno. La presencia de regiones no crea procesadores gratuitos. B2, limitado a optimización instantánea pequeña, no es admisible para S50 y no consume un intento; tampoco constituye el óptimo global dinámico del problema.
+
+{{< include tables/brazos.qmd >}}
+
+Las utilidades medias fueron 91.082 para B0; 84.667 para B1 y C1; 94.798 para C2; 88.023 para C3; 93.747 para C4; 92.297 para C5 y 90.844 para C6. La configuración completa no obtuvo el mayor valor. La @fig-integral sitúa la utilidad junto al tiempo de política y muestra diferencias pareadas respecto de B0: la ordenación de las medias no elimina la incertidumbre entre mundos.
+
+![T07-S50, carga baja. Izquierda: utilidad media frente al tiempo real de política; cada etiqueta identifica un brazo y el eje temporal es logarítmico. Derecha: diferencias pareadas respecto de B0 e IC 95 % exploratorios ya archivados. C6 no domina la calidad ni el coste. Fuente: medias por instancia y comparaciones canónicas.](figures/12-integral.png){#fig-integral width=155mm fig-alt="Gráfico de utilidad frente a milisegundos de política para ocho brazos de T07 y un panel de intervalos pareados de utilidad frente a B0."}
+
+C6 utilizó 0.18631 s medios de política, frente a 0.011954 s de B0; C2 empleó 0.029857 s. B1 y C1 produjeron resultados científicos idénticos en los cinco pares, aunque su tiempo pueda cambiar. Entre C4 y C6 se observaron tres pares idénticos de cinco. Esta información evita atribuir un efecto de resultado a una capa que, en parte de los casos, no intervino en él.
+
+Los cuatro brazos C1–C4 permiten una interacción local CRC por QCD con SID fijo. El análisis archivado estima −4.4073 unidades de utilidad, con IC 95 % [−27.333; 12.811]. El intervalo amplio incluye cero y la evaluación es exploratoria. Se puede estudiar esa interacción dentro de la condición, pero no afirmar una sinergia general. C5 y C6 modifican geometría y crecimiento conjuntamente; sus diferencias no identifican por separado el efecto causal de cada capacidad.
+
+El modelo contextual de T07 está entrenado sobre una prioridad sintética, no validado como predictor de la utilidad real del entorno. Por ello, participación funcional de QCD y mejora del objetivo son preguntas distintas. Los resultados permiten comparar B0, B1 y C1–C6 bajo el mismo entorno; no permiten calcular una brecha respecto de un óptimo dinámico desconocido. La falta de ese óptimo no invalida las comparaciones disponibles, pero limita la fuerza de las conclusiones.
+
+# El coste de la plataforma en una escala común {#sec-coste}
+
+Los dominios anteriores muestran que una mejora localizada puede desaparecer al cambiar el denominador temporal. La @fig-coste reúne razones del tiempo completo del proceso, calculadas sobre pares de instancias y sin combinar tamaños ni familias. A la izquierda de uno la variante tarda más que su control. La magnitud debe leerse dentro de cada fila: las distintas filas no constituyen una comparación de dificultad entre dominios.
+
+![Razones pareadas de tiempo completo del proceso y sus IC 95 % exploratorios. Cada fila conserva el control de referencia de su experimento, disponible en el CSV/JSON fuente. Un valor mayor que uno favorece a la variante; no se transforma un timeout en speedup. Fuente: `data/plotted-wall-ratios.json`, derivado sin modificar las comparaciones canónicas.](figures/13-coste-completo.png){#fig-coste width=155mm fig-alt="Diagrama de intervalos de razones temporales por dominio. La desventaja temporal de SID en P02 destaca frente a diferencias mucho menores del proceso completo en otros perfiles."}
+
+P02 muestra la mayor penalización de las variantes SID en esta selección. En otros perfiles, los segundos de arranque, preparación y cierre reducen el peso relativo de la operación útil. Por ello, el ahorro de microsegundos por consulta de P04 no se presenta como el mismo factor de aceleración del proceso completo. El coste de política de T07 tampoco se confunde con el coste total de simular el mundo y validarlo.
+
+Esta separación orienta una decisión práctica: la plataforma permite localizar dónde se consume tiempo y qué objetivo mejora, antes de optimizar. Reducir validación o eliminar controles para ganar velocidad cambiaría la comparación. Una revisión de rendimiento deberá conservar resultados, contratos, cobertura y rutas de referencia, y medir explícitamente el coste de la integración.
+
+# Viabilidad y campañas preparadas {#sec-principales}
+
+Ocho configuraciones principales quedaron preparadas con 30 instancias y tres repeticiones por condición, modelos congelados y hashes reales de piloto y preregistración. Las ocho preregistraciones coinciden byte a byte con los diseños guardados antes de sus respectivos pilotos. Se comprobó `plan` desde las fuentes congeladas de cada piloto y se reprodujo su hash al volver a congelarlas. No se ejecutó ninguna principal. P01 permanece pendiente por cobertura MILP insuficiente [@pilots].
+
+La @fig-presupuestos muestra dos cálculos de ingeniería: la proyección oficial y una sensibilidad al crecimiento cuadrático del sobrecoste de archivo al multiplicar por seis los intentos. El tramo entre ambos puntos no es un intervalo estadístico. La proyección oficial acumulada de las ocho campañas es 15.56 h en serie; el escenario de sensibilidad suma 51.20 h. El límite de 24 h se aplica a cada campaña, no a la suma de campañas independientes.
+
+![Presupuestos de las ocho configuraciones principales preparadas. Círculo: proyección oficial; cruz: escenario de sensibilidad al archivo. La línea de 21.6 h marca la fracción operativa de 24 h con reserva del 10 %. Son proyecciones, no duraciones observadas ni IC. Fuente: `evidence/main-budgets.json`.](figures/14-presupuestos.png){#fig-presupuestos width=155mm fig-alt="Ocho campañas preparadas con puntos de proyección oficial y sensibilidad de archivo, todas por debajo del límite operativo de 21.6 horas en los escenarios mostrados."}
+
+P02 tiene la mayor proyección oficial, aproximadamente 5.4097 h; su sensibilidad llega a 12.302 h. La viabilidad bajo este escenario no garantiza que una campaña principal termine dentro del presupuesto. El coste de archivo puede crecer con el número de intentos, y los nuevos problemas no tienen por qué reproducir exactamente los tiempos piloto. Una ejecución futura deberá conservar todos sus intentos, incluidos los que consuman el presupuesto, sin reducir silenciosamente una condición a menos de treinta instancias.
+
+# Discusión y límites de la evidencia {#sec-discusion}
+
+El resultado común a los dominios es la posibilidad de separar qué se ejecutó, qué cambió y cuánto costó. Los datos muestran mecanismos funcionales, pero su contribución depende del problema. SID reutiliza resultados en P02 y, aun así, pierde tiempo frente a controles simples. QCD conserva su comportamiento coherente simulado y reproduce su control escalar, mientras la comparación entre modelos depende del ajuste. CRC modifica decisiones en perfiles de planificación y recuperación, sin convertir su activación en una garantía de calidad. La organización espacial ofrece consultas equivalentes en P04 y una configuración integral costosa en T07.
+
+Esta lectura integra los resultados negativos sin convertirlos en fallos de la evaluación. Los timeouts del MILP acotan qué puede afirmarse sobre el óptimo de P01. El techo de P05 explica por qué un empate tiene escaso poder discriminante. Los resultados idénticos de B1 y C1 indican ausencia de efecto observable sobre el resultado en esos cinco pares, no una equivalencia universal. El mayor coste de C6 y su utilidad inferior a B0 impiden presentar la suma de componentes como superior por construcción.
+
+La principal limitación estadística es el número de instancias y la cobertura restringida. Se estudió una familia y un tamaño por perfil, no las escalas amplias del protocolo. No se estima Big O, no se deriva un exponente de una sola escala y no se generalizan los resultados de la familia aditiva a familias interactivas o de candidatos próximos. Los episodios y las repeticiones permanecen anidados. Una confirmación posterior requerirá los tamaños, contrastes y criterios congelados antes de observar sus datos principales.
+
+La principal limitación de atribución es que varios brazos cambian más de una dimensión o conservan el mismo resultado pese a modificar su ejecución. La comparación QCD frente a escalar aísla una realización de la función; no aísla una mejora de aprendizaje. Los procedimientos de entrenamiento diferentes del lineal y QCD impiden atribuir sus diferencias únicamente a representación. La pareja geometría-crecimiento de C5/C6 tampoco permite separar esos mecanismos. Las comparaciones deben formularse con el alcance que sus controles efectivamente soportan.
+
+La principal limitación computacional es el coste de mantener evidencia y estado, además del cómputo útil. Historial, manifiestos, arranque, consultas, validación y archivo forman parte de la implementación observada. La cuota lógica SID no es memoria física; el RSS observado no es máximo continuo; el consumo de CPU muestreado puede omitir intervalos. Ninguna de estas limitaciones se resuelve reemplazando una métrica ausente por cero.
+
+Los siguientes estudios deben responder a esas limitaciones de forma concreta: asegurar cobertura del optimizador de P01 en una condición declarada; introducir cambios más localizados en P02; calibrar un control lineal más fuerte mediante una revisión independiente; aumentar congestión en P05; estudiar perturbaciones intensas y censura en P06; y medir más familias y escalas de T07 antes de atribuir valor general a su organización. La evidencia actual no exige promover automáticamente ninguna política.
+
+# Conclusiones {#sec-conclusiones}
+
+La etapa piloto acredita una plataforma experimental integrada y reproducible en los perfiles iniciales, con auditorías conformes y resultados reconstruibles en el alcance del replay. Esa integración permite observar beneficios y costes sin imponer una conclusión favorable: P02 muestra reutilización con fuerte sobrecoste; P03 separa equivalencia de representación y calidad del modelo; P04 conserva consultas y rutas; P05 discrimina poco bajo carga baja; P06 presenta menores medias de recuperación simulada en su condición leve; y T07 no muestra dominancia de la configuración completa.
+
+La continuación científicamente justificada es ejecutar las condiciones principales preparadas cuando se decida hacerlo y extender los pilotos a los estratos aún no estudiados. P01 mantiene una puerta pendiente; B2 global dinámico continúa fuera de lo implementado. El núcleo QCD permanece intacto y su evidencia corresponde a simulación clásica de amplitudes, sin demostración de ventaja cuántica. La aceptación de la plataforma descansa en poder evaluar esas preguntas con fuentes, costes y límites explícitos, no en obtener una mejora de rendimiento obligatoria.
+
+```{=typst}
+#pagebreak()
+```
+
+# Apéndice A. Recursos y trazabilidad {#sec-recursos .unnumbered}
+
+La @tbl-recursos amplía la comparación de tiempo completo con CPU y RSS de perfiles seleccionados. Se conservan cinco instancias salvo el MILP de P01, que aporta dos grupos completos. Las columnas informan medias de observaciones por instancia, no máximos absolutos de campaña. El inventario de entrada fija los hashes de los CSV, manifiestos, escenas y resultados utilizados en las figuras.
+
+{{< include tables/recursos.qmd >}}
+
+La @tbl-procedencia identifica las fuentes congeladas de cada perfil mediante prefijos. Los hashes completos y las ubicaciones originales se encuentran en el inventario y los manifiestos incluidos. P02 utiliza una revisión posterior por la corrección de cuota; no se mezclan sus intentos preliminares fallidos con la corrida completa de la revisión corregida. Los resultados tampoco se atribuyen al hash posterior de la regresión de software.
+
+{{< include tables/procedencia.qmd >}}
+
+El replay conservado es `one_per_condition`: primera repetición medida de una instancia válida por condición y control. No repite cada intento de la campaña. En P01 se reconstruye únicamente el subconjunto válido disponible. Se mantuvieron intactas las corridas previas, las causas de interrupción y los fallos de desarrollo. La conservación local está verificada; este informe no acredita un respaldo externo.
+
+La preparación del software corrigió una evaluación anticipada de estados tipados, permitió una cuota SID explícita y resolvió una carrera del verificador histórico: una tarea que caducaba antes de entrega podía dejarlo esperando una señal imposible. La comprobación de expiración autónoma conserva sus plazos originales; únicamente el margen del test de CLI para producir archivos pasó de 30 a 120 s. Los fallos anteriores y el diagnóstico se conservaron. La revisión final aprobó 721 pruebas; ese cierre de software no modifica las fuentes ni los resultados de los pilotos [@regression].
+
+# Apéndice B. Catálogo de métricas {#sec-metricas .unnumbered}
+
+La @tbl-metricas conserva la disponibilidad de los 41 códigos por perfil. M significa que existe al menos un valor publicado por trabajo, con su método y denominador; no implica que el código esté medido para cada control ni que todas sus instancias sean aplicables. Un guion significa ausencia de valor por trabajo en ese código. Las razones temporales, interacciones e intervalos comparativos se leen en los análisis derivados y no se imputan a cada worker como observaciones adicionales.
+
+{{< include tables/metricas.qmd >}}
+
+Los documentos de referencia son el [protocolo](evidence/protocol.md), el [catálogo de evidencia](evidence/catalog.json), la [regresión](evidence/regression.json) y el [sistema editorial](evidence/editorial-system.md).
+
+El archivo [catálogo completo](data/metric-catalog.csv) conserva nombre, definición y unidad de cada código; [disponibilidad](data/metric-availability.csv) publica los conteos. Los [valores por instancia](data/instance-means.csv) y las [repeticiones medidas](data/measured-attempts.csv) permiten verificar denominadores y agrupaciones. El archivo de fuentes de la edición incluye scripts, recursos TVS, datos consumidos y parámetros de cámara. Reconstruir esta publicación no equivale a volver a ejecutar una campaña científica.
+
+# Referencias {.unnumbered}
+
+::: {#refs .tvs-references}
+:::

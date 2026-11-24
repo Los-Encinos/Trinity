@@ -58,11 +58,25 @@ class Predictor:
 class Planner:
     """Every arm shares action enumeration, state deduplication, costs and gate."""
 
-    def __init__(self, arm: str, models: dict, *, ttl: int = 2):
+    def __init__(
+        self,
+        arm: str,
+        models: dict,
+        *,
+        ttl: int = 2,
+        scoring=None,
+        topology=None,
+        coordination=None,
+    ):
         kind = "qcd" if arm in ("T-FULL", "T-noG", "T-noH") else models["control"]
-        self.predictor = Predictor(kind, models.get(kind, []))
+        self.predictor = scoring if scoring is not None else Predictor(kind, models.get(kind, []))
+        self.scoring, self.topology = scoring, topology
         self.index_type = BVHIndex if arm in ("C-MOD", "T-noG") else SphereIndex
-        self.mediator = (FlatMediator if arm in ("C-MOD", "T-noH") else HCoordinator)()
+        self.mediator = (
+            FlatMediator
+            if coordination == "flat" or (coordination is None and arm in ("C-MOD", "T-noH"))
+            else HCoordinator
+        )()
         self.ttl = ttl
         self.revision = -1
         self.index = None
@@ -74,9 +88,11 @@ class Planner:
     def synchronize(self, obs: Observation) -> None:
         if obs.revision != self.revision:
             started = time.perf_counter()
-            if self.index is not None:
+            if self.index is not None and self.topology is None:
                 self.previous_spatial_checks += self.index.checks
-            self.index = self.index_type(obs.providers)
+            self.index = self.topology if self.topology else self.index_type(obs.providers)
+            if self.topology:
+                self.topology.synchronize(obs.providers, obs.revision)
             self.revision = obs.revision
             self.updates += 1
             self.update_s += time.perf_counter() - started
@@ -124,13 +140,27 @@ class Planner:
                     continue
                 action = ActionProposal(p.kind, p.id, obs.revision, p.version, (p.host,))
                 self.checks += 1
-                if admissibility(current, action) is None:
+                if (
+                    admissibility(
+                        current,
+                        action,
+                        reachability=self.topology.covers if self.topology else None,
+                    )
+                    is None
+                ):
                     candidates.append((p, action))
             if not candidates:
                 continue
-            x = [feature_pair(current, p) for p, _ in candidates]
+            x = [
+                (self.topology.features(current, p) if self.topology else feature_pair(current, p))
+                for p, _ in candidates
+            ]
             start = time.perf_counter()
-            trace = self.predictor.trace(x)
+            trace = (
+                self.scoring.trace_batch(x, [p.id for p, _ in candidates])
+                if self.scoring
+                else self.predictor.trace(x)
+            )
             self.inference_s += time.perf_counter() - start
             order = sorted(
                 range(len(candidates)),

@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "program": "TU-main-scalability-v001",
+  "protocol": "TU-0.1",
+  "initial_launch_index": "results/tu_pilots_20261113_run03/main_launches.json",
+  "initial_order": ["TU-P03", "TU-P03-B", "TU-P04-A", "TU-P04-B", "TU-P05", "TU-P02", "TU-P06", "TU-T07"],
+  "pilot_instances": 5,
+  "main_instances": 30,
+  "measured_repetitions": 3,
+  "warmups": 1,
+  "campaign_budget_s": 86400,
+  "audit_fraction": 0.1,
+  "memory_bytes": 17179869184,
+  "concurrent_measured_jobs": 1,
+  "numerical_threads": 1,
+  "bootstrap_resamples": 10000,
+  "multiplicity": "Holm per experiment; planned missing primary contrasts retained",
+  "sensitivities": "one factor at a time; exploratory and stratified",
+  "main_evidence_strength": "exploratory; not automatically confirmatory",
+  "history_policy": "no scientific retries; source revisions and attempts retained",
+  "report_profile": "TVS-1.1-editorial-r4 autoral",
+  "scientific_campaigns_executed_by_this_definition": false
+}

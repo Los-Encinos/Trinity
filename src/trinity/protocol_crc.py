@@ -60,7 +60,9 @@ async def behavior():
             )
             check(
                 "CRC/terminal-mass/" + policy,
-                all(s.total == 0 for s in engine._crc[2].snapshots.values()),
+                all(s.total == 0 for s in engine._crc[2].snapshots.values())
+                if engine._crc is not None
+                else engine._ordering is not None,
             )
             evidence[policy] = {
                 "events": engine.events,

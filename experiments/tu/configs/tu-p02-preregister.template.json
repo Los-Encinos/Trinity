@@ -1,0 +1,122 @@
+{
+  "protocol_version": "TU-0.1",
+  "experiment_id": "TU-P02",
+  "generator_version": "tu-generator-v1",
+  "condition_hash": "7592de485620fef349ad5d35190ed9e72f0c16dfcf34b86de72c5c979e33da59",
+  "resolved_conditions": {
+    "sizes": [
+      1000
+    ],
+    "families": [
+      "layered"
+    ],
+    "controls": [
+      "full",
+      "dirty",
+      "memo",
+      "sid",
+      "sid_crc",
+      "sid_no_reuse"
+    ],
+    "simulation": {
+      "processors": 4,
+      "resources": 4,
+      "capacity": 2,
+      "horizon": 500,
+      "regions": 16,
+      "levels": 2,
+      "queries": 100,
+      "episodes": 100,
+      "updates": 20,
+      "change_fraction": 0.05,
+      "failure_fraction": 0.15,
+      "checkpoint_interval": 20,
+      "query_update_ratio": 10,
+      "fan_in": 2,
+      "duration_max": 20,
+      "alpha": 1.0,
+      "beta": 1.0,
+      "delta": 1.0,
+      "recursion": false
+    },
+    "training": {
+      "train_n": 256,
+      "validation_n": 64,
+      "updates": 100,
+      "initializations": 3,
+      "learning_rate": 0.03,
+      "selection_phase": false
+    },
+    "numeric_type": "integer",
+    "evidence": {
+      "replay": "one_per_condition",
+      "trace": "full"
+    }
+  },
+  "primary_metrics": [
+    "update_s",
+    "evaluations"
+  ],
+  "contrasts": [
+    {
+      "baseline": "full",
+      "variant": "dirty",
+      "metric": "update_s",
+      "primary": true
+    },
+    {
+      "baseline": "full",
+      "variant": "dirty",
+      "metric": "evaluations",
+      "primary": true
+    },
+    {
+      "baseline": "full",
+      "variant": "memo",
+      "metric": "update_s",
+      "primary": true
+    },
+    {
+      "baseline": "full",
+      "variant": "memo",
+      "metric": "evaluations",
+      "primary": true
+    },
+    {
+      "baseline": "full",
+      "variant": "sid",
+      "metric": "update_s",
+      "primary": true
+    },
+    {
+      "baseline": "full",
+      "variant": "sid",
+      "metric": "evaluations",
+      "primary": true
+    },
+    {
+      "baseline": "full",
+      "variant": "sid_crc",
+      "metric": "update_s",
+      "primary": true
+    },
+    {
+      "baseline": "full",
+      "variant": "sid_crc",
+      "metric": "evaluations",
+      "primary": true
+    },
+    {
+      "baseline": "full",
+      "variant": "sid_no_reuse",
+      "metric": "update_s",
+      "primary": true
+    },
+    {
+      "baseline": "full",
+      "variant": "sid_no_reuse",
+      "metric": "evaluations",
+      "primary": true
+    }
+  ]
+}

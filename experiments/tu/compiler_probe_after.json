@@ -1,0 +1,18 @@
+{
+  "scope": "single exploratory chain probe; not a scientific campaign",
+  "algorithm": "sid-kahn-layers-v2",
+  "measurements": [
+    {
+      "nodes": 500,
+      "compile_store_s": 0.016567399998166366
+    },
+    {
+      "nodes": 1000,
+      "compile_store_s": 0.02873909999834723
+    },
+    {
+      "nodes": 2000,
+      "compile_store_s": 0.06484139999884064
+    }
+  ]
+}

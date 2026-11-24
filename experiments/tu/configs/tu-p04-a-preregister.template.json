@@ -1,0 +1,77 @@
+{
+  "protocol_version": "TU-0.1",
+  "experiment_id": "TU-P04-A",
+  "generator_version": "tu-generator-v1",
+  "condition_hash": "6314f094928a98583d05e977d9bbaff61c491fd2eab37f525d3da41677082761",
+  "resolved_conditions": {
+    "sizes": [
+      64
+    ],
+    "families": [
+      "uniform"
+    ],
+    "controls": [
+      "scan",
+      "bvh",
+      "compiled",
+      "region_map"
+    ],
+    "simulation": {
+      "processors": 4,
+      "resources": 4,
+      "capacity": 2,
+      "horizon": 500,
+      "regions": 16,
+      "levels": 2,
+      "queries": 100,
+      "episodes": 100,
+      "updates": 20,
+      "change_fraction": 0.05,
+      "failure_fraction": 0.15,
+      "checkpoint_interval": 20,
+      "query_update_ratio": 10,
+      "fan_in": 2,
+      "duration_max": 20,
+      "alpha": 1.0,
+      "beta": 1.0,
+      "delta": 1.0,
+      "recursion": false
+    },
+    "training": {
+      "train_n": 256,
+      "validation_n": 64,
+      "updates": 100,
+      "initializations": 3,
+      "learning_rate": 0.03,
+      "selection_phase": false
+    },
+    "numeric_type": "integer",
+    "evidence": {
+      "replay": "one_per_condition",
+      "trace": "full"
+    }
+  },
+  "primary_metrics": [
+    "amortized_query_s"
+  ],
+  "contrasts": [
+    {
+      "baseline": "scan",
+      "variant": "bvh",
+      "metric": "amortized_query_s",
+      "primary": true
+    },
+    {
+      "baseline": "scan",
+      "variant": "compiled",
+      "metric": "amortized_query_s",
+      "primary": true
+    },
+    {
+      "baseline": "scan",
+      "variant": "region_map",
+      "metric": "amortized_query_s",
+      "primary": true
+    }
+  ]
+}

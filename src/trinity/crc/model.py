@@ -3,7 +3,7 @@
 import math
 from dataclasses import dataclass
 
-from trinity.sid.snapshot import WorkKey
+from trinity.scheduling import WorkKey
 
 
 def nonnegative(value):

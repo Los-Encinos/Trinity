@@ -58,6 +58,9 @@ class SidEngine:
         selection_policy=None,
         executor=None,
         reuse_results=True,
+        responsibility_provider=None,
+        signal_estimator=None,
+        work_policy=None,
     ):
         if any(type(v) is not int or v < 1 for v in (max_events, max_event_bytes)):
             raise ValueError("positive event history budgets required")
@@ -76,19 +79,28 @@ class SidEngine:
         self._group_sessions, self._group_packets = {}, {}
         if selection_policy not in {None, "sid", "fifo", "adaptive", "crc", "graph"}:
             raise ValueError("unknown selection policy")
+        if selection_policy is None and any(
+            v is not None for v in (responsibility_provider, signal_estimator, work_policy)
+        ):
+            raise ValueError("injected planning requires an explicit selection policy")
         self.selection_policy = selection_policy
         self.executor = executor
         self.reuse_results = bool(reuse_results)
         self._owned_executor = False
         self._crc = None
-        if selection_policy is not None:
+        self._ordering = None
+        if selection_policy in {"sid", "fifo"} and work_policy is None:
+            from trinity.scheduling import ConventionalPolicy
+
+            self._ordering = ConventionalPolicy(selection_policy)
+        elif selection_policy is not None:
             from trinity.crc import CRCPlanner, RegionMapper, RelevanceField, SignalEstimator
 
             self._crc = (
-                RegionMapper(),
-                SignalEstimator(),
+                responsibility_provider if responsibility_provider is not None else RegionMapper(),
+                signal_estimator if signal_estimator is not None else SignalEstimator(),
                 RelevanceField(),
-                CRCPlanner(mode=selection_policy),
+                work_policy if work_policy is not None else CRCPlanner(mode=selection_policy),
             )
         self.dispatcher = (
             None
@@ -164,6 +176,8 @@ class SidEngine:
     def _rank(self, candidates, resources):
         started = perf_counter()
         try:
+            if self._ordering is not None:
+                return self._ordering.rank(candidates, None, resources)
             return self._crc_rank(candidates, resources)
         finally:
             self.crc_seconds += perf_counter() - started
@@ -173,14 +187,14 @@ class SidEngine:
         from trinity.crc.model import FieldSnapshot
 
         mapper, estimator, field, policy = self._crc
-        if policy.mode in {"sid", "fifo"}:
+        if self.selection_policy in {"sid", "fifo"}:
             return policy.rank(candidates, None, resources)
         masses, signals, assignments, regions = {}, [], [], set()
         expires_at = 1e300
         for eid in sorted({c.key.epoch_id for c in candidates}):
             run = self.runs[eid]
             snapshot = self.snapshot(eid)
-            if policy.mode == "adaptive":
+            if self.selection_policy == "adaptive":
                 signals.extend(estimator.estimate(snapshot, run.observations.items()).signals)
                 continue
             mapping = mapper.compile(run.compiled, self.registry.state, snapshot=snapshot)
@@ -191,7 +205,7 @@ class SidEngine:
             regions.update(mapping.regions)
             for region, mass in observed.masses:
                 masses[region] = masses.get(region, 0.0) + mass
-        if policy.mode == "adaptive":
+        if self.selection_policy == "adaptive":
             masses = {"logical-work": sum(s.relevance for s in signals)}
         combined = FieldSnapshot(
             "engine",
@@ -820,7 +834,7 @@ class SidEngine:
                 mapper, estimator, field, policy = self._crc
                 snap = self.snapshot(eid)
                 try:
-                    if policy.mode in {"crc", "graph"}:
+                    if self.selection_policy in {"crc", "graph"}:
                         mapping = mapper.compile(run.compiled, self.registry.state, snapshot=snap)
                     else:
                         from trinity.crc.mapping import RegionMapping

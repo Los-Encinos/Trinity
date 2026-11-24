@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "protocol_version": "TU-0.1",
+  "experiment_id": "TU-P03",
+  "phase": "validate",
+  "sizes": [
+    4
+  ],
+  "families": [
+    "additive"
+  ],
+  "controls": [
+    "qcd",
+    "scalar",
+    "linear",
+    "heuristic",
+    "softmax"
+  ],
+  "repetitions": 3,
+  "instances": 1
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": 2,
+  "protocol_version": "TU-0.1",
+  "experiment_id": "TU-P06",
+  "phase": "validate",
+  "sizes": [
+    100
+  ],
+  "families": [
+    "mild"
+  ],
+  "controls": [
+    "restart",
+    "checkpoint",
+    "incremental",
+    "sid",
+    "sid_crc",
+    "sid_no_reuse"
+  ],
+  "repetitions": 3,
+  "instances": 1
+}

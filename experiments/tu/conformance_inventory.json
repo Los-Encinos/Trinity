@@ -1,0 +1,78 @@
+{
+  "scope": "local preservation only; no external backup verified",
+  "summary_sha256": "5e82cd92b9bf2fdc2db0791e9fffbdf72886931e32cf876efa8a193f1eb7c961",
+  "records": [
+    {
+      "experiment_id": "TU-P01",
+      "pass": true,
+      "scope": "manual deterministic conformance; no pilot/main executed",
+      "bundle": "C:\\Users\\unesp\\OneDrive\\Desktop\\Proyectos\\Proyectos_Source\\Trinity\\results\\tu_conformance_v0_1_20261112_run01\\TU-P01",
+      "conformance_sha256": "83ad3660f82f7b90d12d2f5fef2ed1a339de250508414f7b09cfbff5c51e45f9",
+      "source_hash": "f1919e0ca54495bfb55e6f5267a441386ca9a52658ea482a77a342ab98a8d22d",
+      "archive_sha256": "d98bdf8a2d774b2d9cb8d8b26eec0b00c29c89069df523e40892e15a6c6108ee"
+    },
+    {
+      "experiment_id": "TU-P02",
+      "pass": true,
+      "scope": "manual deterministic conformance; no pilot/main executed",
+      "bundle": "C:\\Users\\unesp\\OneDrive\\Desktop\\Proyectos\\Proyectos_Source\\Trinity\\results\\tu_conformance_v0_1_20261112_run01\\TU-P02",
+      "conformance_sha256": "8187e4160473dfd333c1ae22e315b21259881470121630f10b16895868248f0c",
+      "source_hash": "f1919e0ca54495bfb55e6f5267a441386ca9a52658ea482a77a342ab98a8d22d",
+      "archive_sha256": "b749abc246427f873feb033610deb48abf0246ae00c98fc6da9137b39fe5183a"
+    },
+    {
+      "experiment_id": "TU-P03",
+      "pass": true,
+      "scope": "manual deterministic conformance; no pilot/main executed",
+      "bundle": "C:\\Users\\unesp\\OneDrive\\Desktop\\Proyectos\\Proyectos_Source\\Trinity\\results\\tu_conformance_v0_1_20261112_run01\\TU-P03",
+      "conformance_sha256": "93f06f2b3e41327250b85703a1b6b0e5a58d72428425f4644dab0286ac06a6c6",
+      "source_hash": "f1919e0ca54495bfb55e6f5267a441386ca9a52658ea482a77a342ab98a8d22d",
+      "archive_sha256": "29e4685d4530e4587e720dcf9011df5d24c73af5566f81649114e590f683fee1"
+    },
+    {
+      "experiment_id": "TU-P04-A",
+      "pass": true,
+      "scope": "manual deterministic conformance; no pilot/main executed",
+      "bundle": "C:\\Users\\unesp\\OneDrive\\Desktop\\Proyectos\\Proyectos_Source\\Trinity\\results\\tu_conformance_v0_1_20261112_run01\\TU-P04-A",
+      "conformance_sha256": "ee6cd81e55fde57c0046e7f7936193bb7cbc94add5b155a66df245ac88bc99d4",
+      "source_hash": "f1919e0ca54495bfb55e6f5267a441386ca9a52658ea482a77a342ab98a8d22d",
+      "archive_sha256": "6e4a247123da7950dd151fd1597150fef8d74dc21ac1f70eef904e0a6cd9d15e"
+    },
+    {
+      "experiment_id": "TU-P04-B",
+      "pass": true,
+      "scope": "manual deterministic conformance; no pilot/main executed",
+      "bundle": "C:\\Users\\unesp\\OneDrive\\Desktop\\Proyectos\\Proyectos_Source\\Trinity\\results\\tu_conformance_v0_1_20261112_run01\\TU-P04-B",
+      "conformance_sha256": "c170d3c39c2087465f69225b08f5413af3169936953cebaa3e6494f0ffc6197b",
+      "source_hash": "f1919e0ca54495bfb55e6f5267a441386ca9a52658ea482a77a342ab98a8d22d",
+      "archive_sha256": "a62792ce96d7a5414a51637bf3181885f4f62247bdf6d23f32fe5c8c9d613094"
+    },
+    {
+      "experiment_id": "TU-P05",
+      "pass": true,
+      "scope": "manual deterministic conformance; no pilot/main executed",
+      "bundle": "C:\\Users\\unesp\\OneDrive\\Desktop\\Proyectos\\Proyectos_Source\\Trinity\\results\\tu_conformance_v0_1_20261112_run01\\TU-P05",
+      "conformance_sha256": "bb6f9ccb9efae66023edfe1a0686d9ac13f3bd3742b688b17652a78a8d515c3a",
+      "source_hash": "f1919e0ca54495bfb55e6f5267a441386ca9a52658ea482a77a342ab98a8d22d",
+      "archive_sha256": "2dc7e7710afe29a826dbfa1189ad6c4d123427807ba6ae7e6b64009af34934d8"
+    },
+    {
+      "experiment_id": "TU-P06",
+      "pass": true,
+      "scope": "manual deterministic conformance; no pilot/main executed",
+      "bundle": "C:\\Users\\unesp\\OneDrive\\Desktop\\Proyectos\\Proyectos_Source\\Trinity\\results\\tu_conformance_v0_1_20261112_run01\\TU-P06",
+      "conformance_sha256": "f284beb56b4e7bdaef82467b0afeec6d0f067282367c9b954b14c3fecadf6e8e",
+      "source_hash": "f1919e0ca54495bfb55e6f5267a441386ca9a52658ea482a77a342ab98a8d22d",
+      "archive_sha256": "7d371d003f484cb4d66ce87557a300e6294314297f7f533f8934af4ae59620ce"
+    },
+    {
+      "experiment_id": "TU-T07",
+      "pass": true,
+      "scope": "manual deterministic conformance; no pilot/main executed",
+      "bundle": "C:\\Users\\unesp\\OneDrive\\Desktop\\Proyectos\\Proyectos_Source\\Trinity\\results\\tu_conformance_v0_1_20261112_run01\\TU-T07",
+      "conformance_sha256": "97a273aed3387df7749557220db0add19a91315e9eddaacfc5f041ca4f3cc0c2",
+      "source_hash": "f1919e0ca54495bfb55e6f5267a441386ca9a52658ea482a77a342ab98a8d22d",
+      "archive_sha256": "697f58f44d55c99cb4f7c71f42bbe7017b690203f69c9cbddcd8131c70337cb9"
+    }
+  ]
+}

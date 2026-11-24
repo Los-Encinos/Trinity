@@ -101,7 +101,10 @@ def test_incremental_energy_through_bounded_dispatch(policy):
                 result = await engine.wait(eid)
                 assert result.state == DemandState.COMPLETED, result.reason
                 rows.append((result.records[0].value, result.executions, result.reuses))
-                assert engine._crc[2].snapshots[eid].total == 0
+                if policy in {"sid", "fifo"}:
+                    assert engine._crc is None  # Conventional ordering allocates no field.
+                else:
+                    assert engine._crc[2].snapshots[eid].total == 0
             assert rows == [(89.0, 3, 0), (96.0, 2, 1), (144.0, 3, 0)]
             assert engine.dispatcher.peak == 1
             assert not engine.dispatcher.active and not engine.dispatcher.queue

@@ -1,0 +1,91 @@
+{
+  "protocol_version": "TU-0.1",
+  "experiment_id": "TU-P01",
+  "generator_version": "tu-generator-v1",
+  "condition_hash": "e45fe2b9c7cc957b457b5b70c472f7f82eab41f7aefa3d184306ea1e6a2656f8",
+  "resolved_conditions": {
+    "sizes": [
+      32
+    ],
+    "families": [
+      "layered"
+    ],
+    "controls": [
+      "fifo",
+      "critical",
+      "successors",
+      "sid",
+      "sid_crc",
+      "milp"
+    ],
+    "simulation": {
+      "processors": 4,
+      "resources": 4,
+      "capacity": 2,
+      "horizon": 500,
+      "regions": 16,
+      "levels": 2,
+      "queries": 100,
+      "episodes": 100,
+      "updates": 20,
+      "change_fraction": 0.05,
+      "failure_fraction": 0.15,
+      "checkpoint_interval": 20,
+      "query_update_ratio": 10,
+      "fan_in": 2,
+      "duration_max": 20,
+      "alpha": 1.0,
+      "beta": 1.0,
+      "delta": 1.0,
+      "recursion": false
+    },
+    "training": {
+      "train_n": 256,
+      "validation_n": 64,
+      "updates": 100,
+      "initializations": 3,
+      "learning_rate": 0.03,
+      "selection_phase": false
+    },
+    "numeric_type": "integer",
+    "evidence": {
+      "replay": "one_per_condition",
+      "trace": "full"
+    }
+  },
+  "primary_metrics": [
+    "makespan"
+  ],
+  "contrasts": [
+    {
+      "baseline": "fifo",
+      "variant": "critical",
+      "metric": "makespan",
+      "primary": true
+    },
+    {
+      "baseline": "fifo",
+      "variant": "successors",
+      "metric": "makespan",
+      "primary": true
+    },
+    {
+      "baseline": "fifo",
+      "variant": "sid",
+      "metric": "makespan",
+      "primary": true
+    },
+    {
+      "baseline": "fifo",
+      "variant": "sid_crc",
+      "metric": "makespan",
+      "primary": true
+    },
+    {
+      "baseline": "fifo",
+      "variant": "milp",
+      "metric": "makespan",
+      "primary": true
+    }
+  ]
+}

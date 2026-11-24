@@ -1,5 +1,11 @@
 # Trinity: núcleo verificable
 
+La [plataforma unificada v0.1](docs/Trinity_Plataforma_Unificada_v0_1.md) compone
+adaptadores por dominio, CRC/SID opcionales y un puente de inferencia QCD en P6.
+Incluye topología compilada con información equivalente, configuraciones estrictas,
+campañas aisladas, auditoría y replay. Su [protocolo](experiments/platform/protocol.md)
+separa integración funcional y resultados exploratorios de cualquier ventaja.
+
 La implementación [Trinity QCD 0.3.0](experiments/qcd/README.md) añade un núcleo
 modular de referencias, relevancia, SELECT, aprendizaje, memoria y composición,
 con una campaña exploratoria P1–P5 y evidencia separada de los protocolos históricos.
@@ -199,3 +205,21 @@ Véanse el [protocolo SID](docs/Trinity_Protocolo_SID_v0_1.md) y el
 [contrato experimental](experiments/sid_v0_1.md). El motor v0.2 conserva sus contratos.
 - [SID + CRC v0.2: planificación opcional, CPU local y contratos](docs/Trinity_SID_CRC_v0_2.md)
 - [Malla y criterios de evaluación CRC](experiments/crc_v0_2.md)
+
+## Suite experimental unificada TU-0.1
+
+La suite TU-P01–TU-T07 incorpora simulación discreta, incrementalidad, selección
+QCD, cobertura/rutas, contratos y recuperación, con controles por dominio.
+La [documentación de implementación](docs/Trinity_TU_Implementacion_v0_1.md)
+describe capacidades, bloqueos, presupuestos, conformidad y límites de evidencia.
+El [registro de verificación TU](docs/Trinity_TU_Verificacion_v0_1.md) identifica
+los snapshots y las pruebas ejecutadas.
+El [protocolo científico congelado](experiments/tu/protocol.md) conserva su hash.
+
+```powershell
+uv run --locked python -m trinity.platform plan --config experiments/tu/configs/tu-p01-validate.json
+uv run --locked python -m trinity.platform validate --config experiments/tu/configs/tu-p01-validate.json
+```
+
+Los perfiles están en `experiments/tu/configs/`. Las plantillas principales exigen
+piloto y preregistración reales; esta entrega no lanza las campañas científicas.

@@ -1,0 +1,34 @@
+{
+  "schema_version": 2,
+  "protocol_version": "TU-0.1",
+  "experiment_id": "TU-T07",
+  "phase": "validate",
+  "sizes": [
+    50
+  ],
+  "families": [
+    "low"
+  ],
+  "controls": [
+    "B0",
+    "B1",
+    "B2",
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6"
+  ],
+  "repetitions": 3,
+  "instances": 1,
+  "simulation": {
+    "regions": 4,
+    "processors": 4,
+    "resources": 8,
+    "horizon": 200,
+    "levels": 3,
+    "recursion": true,
+    "change_fraction": 0.1
+  }
+}

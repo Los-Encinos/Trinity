@@ -1,0 +1,19 @@
+{
+  "title": "Trinity unificado: resultados piloto",
+  "subtitle": "Integración funcional, coste y límites de la evidencia",
+  "classification": "INFORME DE INVESTIGACIÓN",
+  "description": "Serie experimental TU-0.1",
+  "short_title": "Trinity · Resultados piloto TU-0.1",
+  "entrypoint": "report.qmd",
+  "toc": true,
+  "number_sections": true,
+  "people": [],
+  "details": [
+    {"label": "Fecha de corte:", "value": "13 de noviembre de 2026"},
+    {"label": "Serie:", "value": "TU-P01–TU-P06 y TU-T07"},
+    {"label": "Estado:", "value": "Pilotos exploratorios; principales no ejecutadas"},
+    {"label": "Cobertura:", "value": "Cinco instancias por condición; primer tamaño y familia"},
+    {"label": "Edición:", "value": "Documento de resultados, revisión 1 · TVS r4"}
+  ],
+  "note": "Documento elaborado a partir de evidencias locales verificadas. La aprobación científica y editorial humana permanece independiente de las comprobaciones técnicas."
+}

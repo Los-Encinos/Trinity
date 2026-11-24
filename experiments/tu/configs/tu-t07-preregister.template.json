@@ -1,0 +1,161 @@
+{
+  "protocol_version": "TU-0.1",
+  "experiment_id": "TU-T07",
+  "generator_version": "tu-generator-v1",
+  "condition_hash": "6459ffb6ec577a403734e0baa0a80a97468931fb35133e34bcb764cd669f6100",
+  "resolved_conditions": {
+    "sizes": [
+      50
+    ],
+    "families": [
+      "low"
+    ],
+    "controls": [
+      "B0",
+      "B1",
+      "B2",
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C5",
+      "C6"
+    ],
+    "simulation": {
+      "processors": 4,
+      "resources": 8,
+      "capacity": 2,
+      "horizon": 200,
+      "regions": 4,
+      "levels": 3,
+      "queries": 100,
+      "episodes": 100,
+      "updates": 20,
+      "change_fraction": 0.1,
+      "failure_fraction": 0.15,
+      "checkpoint_interval": 20,
+      "query_update_ratio": 10,
+      "fan_in": 2,
+      "duration_max": 20,
+      "alpha": 1.0,
+      "beta": 1.0,
+      "delta": 1.0,
+      "recursion": true
+    },
+    "training": {
+      "train_n": 256,
+      "validation_n": 64,
+      "updates": 100,
+      "initializations": 3,
+      "learning_rate": 0.03,
+      "selection_phase": false
+    },
+    "numeric_type": "integer",
+    "evidence": {
+      "replay": "one_per_condition",
+      "trace": "full"
+    }
+  },
+  "primary_metrics": [
+    "utility",
+    "policy_s"
+  ],
+  "contrasts": [
+    {
+      "baseline": "B0",
+      "variant": "B1",
+      "metric": "utility",
+      "primary": true
+    },
+    {
+      "baseline": "B0",
+      "variant": "B1",
+      "metric": "policy_s",
+      "primary": true
+    },
+    {
+      "baseline": "B0",
+      "variant": "B2",
+      "metric": "utility",
+      "primary": true
+    },
+    {
+      "baseline": "B0",
+      "variant": "B2",
+      "metric": "policy_s",
+      "primary": true
+    },
+    {
+      "baseline": "B0",
+      "variant": "C1",
+      "metric": "utility",
+      "primary": true
+    },
+    {
+      "baseline": "B0",
+      "variant": "C1",
+      "metric": "policy_s",
+      "primary": true
+    },
+    {
+      "baseline": "B0",
+      "variant": "C2",
+      "metric": "utility",
+      "primary": true
+    },
+    {
+      "baseline": "B0",
+      "variant": "C2",
+      "metric": "policy_s",
+      "primary": true
+    },
+    {
+      "baseline": "B0",
+      "variant": "C3",
+      "metric": "utility",
+      "primary": true
+    },
+    {
+      "baseline": "B0",
+      "variant": "C3",
+      "metric": "policy_s",
+      "primary": true
+    },
+    {
+      "baseline": "B0",
+      "variant": "C4",
+      "metric": "utility",
+      "primary": true
+    },
+    {
+      "baseline": "B0",
+      "variant": "C4",
+      "metric": "policy_s",
+      "primary": true
+    },
+    {
+      "baseline": "B0",
+      "variant": "C5",
+      "metric": "utility",
+      "primary": true
+    },
+    {
+      "baseline": "B0",
+      "variant": "C5",
+      "metric": "policy_s",
+      "primary": true
+    },
+    {
+      "baseline": "B0",
+      "variant": "C6",
+      "metric": "utility",
+      "primary": true
+    },
+    {
+      "baseline": "B0",
+      "variant": "C6",
+      "metric": "policy_s",
+      "primary": true
+    }
+  ]
+}

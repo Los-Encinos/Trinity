@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "protocol_version": "TU-0.1",
+  "experiment_id": "TU-P05",
+  "phase": "validate",
+  "sizes": [
+    8
+  ],
+  "families": [
+    "low"
+  ],
+  "controls": [
+    "fifo",
+    "edf",
+    "weighted",
+    "sid_crc",
+    "milp"
+  ],
+  "repetitions": 3,
+  "instances": 1
+}

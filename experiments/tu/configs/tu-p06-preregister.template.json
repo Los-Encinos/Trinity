@@ -1,0 +1,122 @@
+{
+  "protocol_version": "TU-0.1",
+  "experiment_id": "TU-P06",
+  "generator_version": "tu-generator-v1",
+  "condition_hash": "fe25ca0335321e658e7ae7f52e17a47aba6957a71da2d6b25a952987b733d880",
+  "resolved_conditions": {
+    "sizes": [
+      100
+    ],
+    "families": [
+      "mild"
+    ],
+    "controls": [
+      "restart",
+      "checkpoint",
+      "incremental",
+      "sid",
+      "sid_crc",
+      "sid_no_reuse"
+    ],
+    "simulation": {
+      "processors": 4,
+      "resources": 4,
+      "capacity": 2,
+      "horizon": 500,
+      "regions": 16,
+      "levels": 2,
+      "queries": 100,
+      "episodes": 100,
+      "updates": 20,
+      "change_fraction": 0.05,
+      "failure_fraction": 0.15,
+      "checkpoint_interval": 20,
+      "query_update_ratio": 10,
+      "fan_in": 2,
+      "duration_max": 20,
+      "alpha": 1.0,
+      "beta": 1.0,
+      "delta": 1.0,
+      "recursion": false
+    },
+    "training": {
+      "train_n": 256,
+      "validation_n": 64,
+      "updates": 100,
+      "initializations": 3,
+      "learning_rate": 0.03,
+      "selection_phase": false
+    },
+    "numeric_type": "integer",
+    "evidence": {
+      "replay": "one_per_condition",
+      "trace": "full"
+    }
+  },
+  "primary_metrics": [
+    "wasted_work",
+    "recovery_ticks"
+  ],
+  "contrasts": [
+    {
+      "baseline": "restart",
+      "variant": "checkpoint",
+      "metric": "wasted_work",
+      "primary": true
+    },
+    {
+      "baseline": "restart",
+      "variant": "checkpoint",
+      "metric": "recovery_ticks",
+      "primary": true
+    },
+    {
+      "baseline": "restart",
+      "variant": "incremental",
+      "metric": "wasted_work",
+      "primary": true
+    },
+    {
+      "baseline": "restart",
+      "variant": "incremental",
+      "metric": "recovery_ticks",
+      "primary": true
+    },
+    {
+      "baseline": "restart",
+      "variant": "sid",
+      "metric": "wasted_work",
+      "primary": true
+    },
+    {
+      "baseline": "restart",
+      "variant": "sid",
+      "metric": "recovery_ticks",
+      "primary": true
+    },
+    {
+      "baseline": "restart",
+      "variant": "sid_crc",
+      "metric": "wasted_work",
+      "primary": true
+    },
+    {
+      "baseline": "restart",
+      "variant": "sid_crc",
+      "metric": "recovery_ticks",
+      "primary": true
+    },
+    {
+      "baseline": "restart",
+      "variant": "sid_no_reuse",
+      "metric": "wasted_work",
+      "primary": true
+    },
+    {
+      "baseline": "restart",
+      "variant": "sid_no_reuse",
+      "metric": "recovery_ticks",
+      "primary": true
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 from time import monotonic
 
-from trinity.sid.snapshot import DispatchProposal
+from trinity.scheduling import DispatchProposal
 
 
 class CRCPlanner:
