@@ -1,0 +1,5 @@
+ruta: docs/Trinity_Protocolo_SID_v0_1.md
+titulo: Protocolo Trinity SID v0.1
+clasificacion:
+  linea: SID/CRC
+  tipo: Protocolo
